@@ -66,7 +66,7 @@
         </div>
     </div>
 
-    <!-- Modal Đăng nhập Admin / Nhập mã PIN -->
+    <!-- Modal Đăng nhập Admin / Nhập mã PIN / Reset PIN -->
     <div id="admin-pin-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
         <div class="bg-white rounded-2xl shadow-xl max-w-sm w-full p-6 transform transition-all">
             <div class="flex items-center justify-between pb-3 border-b border-slate-100">
@@ -86,13 +86,22 @@
 
             <form id="admin-pin-form" class="mt-4 space-y-4">
                 <div>
-                    <label for="admin-pin-input" class="block text-xs font-semibold text-slate-700 mb-1.5">Nhập mã PIN Admin <span class="text-rose-500">*</span></label>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <label for="admin-pin-input" class="block text-xs font-semibold text-slate-700">Nhập mã PIN Admin <span class="text-rose-500">*</span></label>
+                        <button type="button" id="forgot-pin-btn" onclick="handleForgotAdminPin()" class="text-[11px] font-semibold text-brand-600 hover:text-brand-800 hover:underline inline-flex items-center gap-1 transition cursor-pointer">
+                            <i data-lucide="mail" class="w-3 h-3"></i>
+                            <span>Quên mã PIN?</span>
+                        </button>
+                    </div>
                     <input type="password" id="admin-pin-input" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required placeholder="••••••" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-center text-lg font-bold tracking-[0.4em] text-slate-800 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 transition">
                     <p class="text-[11px] text-slate-500 mt-2 flex items-center gap-1.5 bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-200/70">
                         <i data-lucide="info" class="w-3.5 h-3.5 text-brand-600 shrink-0"></i>
-                        <span>PIN gồm đúng <strong>6 chữ số</strong>, đồng bộ trên <strong class="text-slate-700">CauHinh_Admin</strong> (mặc định: <strong>123456</strong>)</span>
+                        <span>PIN gồm đúng <strong>6 chữ số</strong>, đồng bộ trên <strong class="text-slate-700">CauHinh_Admin</strong></span>
                     </p>
                 </div>
+
+                <!-- Thông báo trạng thái gửi email reset PIN -->
+                <div id="reset-pin-feedback" class="hidden text-xs p-3 rounded-xl border leading-relaxed"></div>
 
                 <div class="flex justify-end gap-2 pt-1">
                     <button type="button" onclick="closeAdminPinModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 transition">Hủy</button>
@@ -136,7 +145,6 @@
                         <option value="cái">/ cái</option>
                         <option value="bộ">/ bộ</option>
                         <option value="đôi">/ đôi</option>
-                        <option value="đơn">/ đơn</option>
                     </select>
                 </div>
                 <div class="flex justify-end">
@@ -153,7 +161,8 @@
             </div>
             <div class="mt-2 flex-1 overflow-y-auto pr-1 space-y-2" id="service-config-list"></div>
 
-            <div class="mt-4 pt-3 border-t border-slate-100">
+            <!-- Khu vực bảo mật Admin: Đổi PIN & Email nhận khôi phục PIN -->
+            <div class="mt-4 pt-3 border-t border-slate-100 space-y-2.5">
                 <form id="change-pin-form" class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-amber-50/60 border border-amber-200/70 px-3.5 py-2.5 rounded-xl">
                     <div class="flex items-center gap-2 text-xs text-amber-900">
                         <i data-lucide="key-round" class="w-4 h-4 text-amber-600 shrink-0"></i>
@@ -163,6 +172,19 @@
                         <input type="password" id="new-admin-pin-input" inputmode="numeric" minlength="6" maxlength="6" pattern="[0-9]{6}" placeholder="PIN mới (6 số)" required class="w-36 px-3 py-1.5 rounded-lg border border-amber-200 text-xs font-semibold bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500/30">
                         <button type="submit" class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold transition shrink-0">
                             Cập nhật PIN
+                        </button>
+                    </div>
+                </form>
+
+                <form id="change-admin-email-form" class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-brand-50/60 border border-brand-200/70 px-3.5 py-2.5 rounded-xl">
+                    <div class="flex items-center gap-2 text-xs text-brand-900">
+                        <i data-lucide="mail-check" class="w-4 h-4 text-brand-600 shrink-0"></i>
+                        <span class="font-semibold">Email khôi phục PIN:</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <input type="email" id="admin-recovery-email-input" placeholder="admin@gmail.com" required class="w-44 sm:w-48 px-3 py-1.5 rounded-lg border border-brand-200 text-xs font-medium bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500/30">
+                        <button type="submit" class="px-3 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold transition shrink-0">
+                            Lưu Email
                         </button>
                     </div>
                 </form>
@@ -259,13 +281,13 @@
         </div>
     </header>
 
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <main class="flex-1 w-full max-w-none mx-auto px-3 sm:px-4 xl:px-5 py-4 sm:py-6">
 
         <!-- TAB 1: BẢNG KÊ -->
         <div id="view-bangke" class="space-y-6">
-            <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 xl:gap-5 items-start">
 
-                <div id="transaction-form-card" class="lg:col-span-4 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm lg:sticky lg:top-24">
+                <div id="transaction-form-card" class="lg:col-span-3 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm lg:sticky lg:top-24">
                     <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
                         <div class="flex items-center gap-2.5">
                             <div id="form-icon-box" class="p-2 rounded-xl bg-brand-50 text-brand-600">
@@ -375,11 +397,6 @@
                             </div>
                         </div>
 
-                        <div>
-                            <label for="tx-note" class="block text-xs font-semibold text-slate-700 mb-1.5">Ghi chú chi tiết</label>
-                            <textarea id="tx-note" rows="2" placeholder="VD: Giặt 2 bộ ga giường + phân loại đồ trắng..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm text-slate-800 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 transition resize-none"></textarea>
-                        </div>
-
                         <button type="submit" id="submit-btn" class="w-full py-3 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-md shadow-brand-600/20 flex items-center justify-center gap-2 transition cursor-pointer">
                             <i data-lucide="check-circle-2" class="w-4 h-4"></i>
                             <span id="submit-btn-text">Lưu đơn giặt sấy</span>
@@ -387,7 +404,7 @@
                     </form>
                 </div>
 
-                <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden flex flex-col">
+                <div class="lg:col-span-9 bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden flex flex-col">
                     <div class="p-5 sm:p-6 border-b border-slate-100 space-y-4">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                             <div>
@@ -408,7 +425,7 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
                             <div class="relative sm:col-span-2 lg:col-span-1">
                                 <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-                                <input type="text" id="filter-search" placeholder="Tên khách, SĐT, ghi chú..." class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 text-xs text-slate-800 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 transition">
+                                <input type="text" id="filter-search" placeholder="Tên khách hoặc số điện thoại..." class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 text-xs text-slate-800 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 transition">
                             </div>
 
                             <div>
@@ -434,17 +451,17 @@
                         </div>
                     </div>
 
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left border-collapse hidden md:table">
+                    <div class="overflow-x-hidden">
+                        <table class="w-full table-fixed text-left border-collapse hidden md:table">
                             <thead>
-                                <tr class="bg-slate-50/80 border-b border-slate-200/80 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                                    <th class="py-3.5 px-4">Khách hàng</th>
-                                    <th class="py-3.5 px-4">Ngày nhận / TT</th>
-                                    <th class="py-3.5 px-4">Dịch vụ / SL</th>
-                                    <th class="py-3.5 px-4">Thanh toán</th>
-                                    <th class="py-3.5 px-4 text-right">Thành tiền</th>
-                                    <th class="py-3.5 px-4 text-center">Trạng thái</th>
-                                    <th class="py-3.5 px-4 text-right">Thao tác</th>
+                                <tr class="bg-slate-50/80 border-b border-slate-200/80 text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                                    <th class="py-3 px-2.5 w-[19%]">Khách hàng</th>
+                                    <th class="py-3 px-2.5 w-[17%]">Ngày nhận / TT</th>
+                                    <th class="py-3 px-2.5 w-[18%]">Dịch vụ / SL</th>
+                                    <th class="py-3 px-2.5 w-[15%]">Thanh toán</th>
+                                    <th class="py-3 px-2.5 w-[13%] text-right">Thành tiền</th>
+                                    <th class="py-3 px-2.5 w-[10%] text-center">Trạng thái</th>
+                                    <th class="py-3 px-2.5 w-[8%] text-right">Thao tác</th>
                                 </tr>
                             </thead>
                             <tbody id="tx-table-body" class="divide-y divide-slate-100 text-sm"></tbody>
@@ -638,9 +655,6 @@
             return currentUserRole === 'admin';
         }
 
-        // Kiểm tra quyền chỉnh sửa đơn hàng theo vai trò và ngày
-        // - Admin: Được phép chỉnh sửa tất cả đơn hàng
-        // - Nhân viên: Chỉ được phép chỉnh sửa đơn hàng trong ngày hiện tại
         function canEditTransaction(tx) {
             if (isAdmin()) return true;
             if (!tx) return false;
@@ -659,7 +673,6 @@
             currentUserRole = 'staff';
             sessionStorage.setItem(USER_ROLE_STORAGE_KEY, 'staff');
 
-            // Nếu đang mở sửa đơn của ngày cũ thì tự động hủy form sửa khi chuyển về Nhân viên
             const editingId = document.getElementById('edit-id').value;
             if (editingId) {
                 const editingTx = transactions.find(t => t.id === editingId);
@@ -675,7 +688,12 @@
         function openAdminPinModal() {
             const modal = document.getElementById('admin-pin-modal');
             const input = document.getElementById('admin-pin-input');
+            const feedback = document.getElementById('reset-pin-feedback');
             input.value = '';
+            if (feedback) {
+                feedback.classList.add('hidden');
+                feedback.innerHTML = '';
+            }
             modal.classList.remove('hidden');
             modal.classList.add('flex');
             setTimeout(() => input.focus(), 50);
@@ -687,9 +705,77 @@
             modal.classList.remove('flex');
         }
 
-        document.getElementById('admin-pin-form').addEventListener('submit', function(e) {
+        // XỬ LÝ QUÊN MÃ PIN -> GỬI PIN MỚI VỀ EMAIL ADMIN
+        async function handleForgotAdminPin() {
+            const btn = document.getElementById('forgot-pin-btn');
+            const feedback = document.getElementById('reset-pin-feedback');
+
+            if (!isScriptConfigured()) {
+                showToast('Chưa kết nối Google Apps Script nên không thể gửi Email khôi phục!', 'error');
+                return;
+            }
+
+            openConfirmModal(
+                'Đặt lại mã PIN Admin',
+                'Hệ thống sẽ tạo ngẫu nhiên mã PIN 6 số mới, lưu vào CauHinh_Admin và gửi trực tiếp về Email Admin. Bạn có chắc muốn tiếp tục?',
+                async () => {
+                    const origHTML = btn.innerHTML;
+                    btn.disabled = true;
+                    btn.innerHTML = '<span>Đang gửi email...</span>';
+                    feedback.classList.add('hidden');
+
+                    try {
+                        const res = await luuDuLieu({ action: 'reset_pin' });
+                        // Đồng bộ lại từ cloud để cập nhật PIN mới về localStorage
+                        await syncFromCloud(false);
+
+                        const targetEmail = (res && res.maskedEmail) ? res.maskedEmail : 'Email Admin đã đăng ký';
+                        feedback.className = 'text-xs p-3 rounded-xl border bg-emerald-50 border-emerald-200 text-emerald-800 leading-relaxed';
+                        feedback.innerHTML = `
+                            <div class="flex items-start gap-2">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                                <div>
+                                    <p class="font-semibold">Đã gửi mã PIN mới thành công!</p>
+                                    <p class="mt-0.5">Vui lòng kiểm tra hộp thư <strong>${targetEmail}</strong> (kể cả mục Spam/Quảng cáo) và nhập mã PIN 6 số mới vào ô trên.</p>
+                                </div>
+                            </div>
+                        `;
+                        feedback.classList.remove('hidden');
+                        renderIcons(feedback);
+                        showToast('Đã gửi mã PIN Admin mới về Email!', 'success');
+                        document.getElementById('admin-pin-input').focus();
+                    } catch (err) {
+                        feedback.className = 'text-xs p-3 rounded-xl border bg-rose-50 border-rose-200 text-rose-800 leading-relaxed';
+                        feedback.innerHTML = `
+                            <div class="flex items-start gap-2">
+                                <i data-lucide="alert-circle" class="w-4 h-4 text-rose-600 shrink-0 mt-0.5"></i>
+                                <div>
+                                    <p class="font-semibold">Không thể gửi Email khôi phục</p>
+                                    <p class="mt-0.5">${err.message || 'Vui lòng kiểm tra cấu hình Apps Script và quyền gửi MailApp.'}</p>
+                                </div>
+                            </div>
+                        `;
+                        feedback.classList.remove('hidden');
+                        renderIcons(feedback);
+                        showToast('Lỗi khi gửi email reset mã PIN!', 'error');
+                    } finally {
+                        btn.disabled = false;
+                        btn.innerHTML = origHTML;
+                        renderIcons(btn);
+                    }
+                }
+            );
+        }
+
+        document.getElementById('admin-pin-form').addEventListener('submit', async function(e) {
             e.preventDefault();
             const enteredPin = document.getElementById('admin-pin-input').value.trim();
+
+            // Nếu nhập không khớp local, thử đồng bộ nhanh từ Cloud phòng trường hợp vừa reset PIN từ thiết bị khác
+            if (enteredPin !== getAdminPin() && isScriptConfigured()) {
+                await syncFromCloud(false);
+            }
+
             if (enteredPin === getAdminPin()) {
                 currentUserRole = 'admin';
                 sessionStorage.setItem(USER_ROLE_STORAGE_KEY, 'admin');
@@ -1023,7 +1109,6 @@
                                 <option value="cái" ${srv.unit === 'cái' ? 'selected' : ''}>/ cái</option>
                                 <option value="bộ" ${srv.unit === 'bộ' ? 'selected' : ''}>/ bộ</option>
                                 <option value="đôi" ${srv.unit === 'đôi' ? 'selected' : ''}>/ đôi</option>
-                                <option value="đơn" ${srv.unit === 'đơn' ? 'selected' : ''}>/ đơn</option>
                             </select>
                             ${canDelete ? `
                                 <button type="button" onclick="removeServiceItem(${index})" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition shrink-0" title="Xóa dịch vụ này">
@@ -1153,6 +1238,42 @@
                 if (submitBtn) {
                     submitBtn.disabled = false;
                     submitBtn.textContent = oldText || 'Cập nhật PIN';
+                }
+            }
+        });
+
+        // Cập nhật Email nhận khôi phục mã PIN Admin
+        document.getElementById('change-admin-email-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            if (!requireAdminPermission('Cập nhật Email khôi phục PIN')) return;
+            const input = document.getElementById('admin-recovery-email-input');
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            const emailVal = input.value.trim();
+
+            if (!emailVal || !emailVal.includes('@')) {
+                showToast('Vui lòng nhập địa chỉ Email hợp lệ!', 'error');
+                return;
+            }
+
+            if (!isScriptConfigured()) {
+                showToast('Chưa kết nối Google Apps Script!', 'error');
+                return;
+            }
+
+            const oldText = submitBtn ? submitBtn.textContent : '';
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Đang lưu...';
+            }
+
+            try {
+                await pushCloudAction('update_admin_email', { adminEmail: emailVal });
+                input.value = '';
+                showToast(`Đã lưu Email khôi phục PIN (${emailVal}) lên CauHinh_Admin!`);
+            } finally {
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = oldText || 'Lưu Email';
                 }
             }
         });
@@ -1767,7 +1888,6 @@
             updateNetAmountPreview();
             document.getElementById('tx-method').value = tx.method;
             document.getElementById('tx-status').value = tx.status;
-            document.getElementById('tx-note').value = tx.note || '';
 
             document.getElementById('form-title').textContent = 'Chỉnh sửa đơn hàng';
             document.getElementById('form-subtitle').innerHTML = 'Đơn vị: <span class="font-semibold text-brand-700">Giặt sấy Nhà Kin</span>';
@@ -1801,7 +1921,7 @@
         function updateNetAmountPreview() {
             const gross = parseNumberInput(document.getElementById('tx-amount').value);
             const pct = Math.min(100, Math.max(0, Number(document.getElementById('tx-discount').value) || 0));
-            document.getElementById('tx-net-amount').textContent = formatVND(Math.round(gross * (1 - pct / 100)));
+            document.getElementById('tx-net-amount').textContent = formatVND(Math.round((gross * (1 - pct / 100)) / 1000) * 1000);
         }
 
         function renderCustomerHistory() {
@@ -1840,10 +1960,9 @@
             const service = document.getElementById('tx-service').value;
             const subtotalAmount = parseNumberInput(document.getElementById('tx-amount').value);
             const discountPercent = Math.min(100, Math.max(0, Number(document.getElementById('tx-discount').value) || 0));
-            const amount = Math.round(subtotalAmount * (1 - discountPercent / 100));
+            const amount = Math.round((subtotalAmount * (1 - discountPercent / 100)) / 1000) * 1000;
             const method = document.getElementById('tx-method').value;
             const status = document.getElementById('tx-status').value;
-            const note = document.getElementById('tx-note').value.trim();
 
             if (!customerName || !receivedDate || !date || subtotalAmount <= 0) {
                 showToast('Vui lòng nhập tên khách hàng, ngày nhận, ngày thanh toán và số tiền hợp lệ!', 'error');
@@ -1869,7 +1988,7 @@
                     }
                     transactions[idx] = {
                         ...transactions[idx],
-                        customerName, phone, receivedDate, date, weight, shop, service, amount, subtotalAmount, discountPercent, method, status, note
+                        customerName, phone, receivedDate, date, weight, shop, service, amount, subtotalAmount, discountPercent, method, status
                     };
                     targetTx = transactions[idx];
                     actionType = 'update';
@@ -1878,7 +1997,7 @@
             } else {
                 const newTx = {
                     id: 'tx_' + Date.now() + '_' + Math.random().toString(36).substring(2, 6),
-                    customerName, phone, receivedDate, date, weight, shop, service, amount, subtotalAmount, discountPercent, method, status, note
+                    customerName, phone, receivedDate, date, weight, shop, service, amount, subtotalAmount, discountPercent, method, status
                 };
                 transactions.unshift(newTx);
                 targetTx = newTx;
@@ -2006,7 +2125,7 @@
                 const dotColor = getServiceColor(tx.service);
                 const srvCfg = getServiceConfigByName(tx.service);
                 const unitLabel = srvCfg ? srvCfg.unit : 'kg';
-                const weightText = tx.weight ? `<span class="text-slate-400">• ${tx.weight} ${unitLabel}</span>` : '';
+                const weightText = tx.weight && unitLabel !== 'đơn' ? `<span class="text-slate-400">• ${tx.weight} ${unitLabel}</span>` : '';
                 const customerName = tx.customerName || 'Khách lẻ';
                 const phoneDisplay = tx.phone ? `<span class="inline-flex items-center gap-1 text-xs text-slate-500"><i data-lucide="phone" class="w-3 h-3 text-slate-400"></i>${tx.phone}</span>` : '';
 
@@ -2026,35 +2145,34 @@
 
                 return `
                     <tr class="hover:bg-slate-50/90 transition group">
-                        <td class="py-3.5 px-4 max-w-[210px]">
+                        <td class="py-3 px-2.5 max-w-[210px]">
                             <div class="font-semibold text-slate-800 truncate" title="${customerName}">${customerName}</div>
                             <div class="flex flex-col gap-0.5 mt-0.5">
                                 ${phoneDisplay}
-                                ${tx.note ? `<span class="text-[11px] text-slate-400 truncate" title="${tx.note}">${tx.note}</span>` : ''}
                             </div>
                         </td>
-                        <td class="py-3.5 px-4 whitespace-nowrap text-xs">
+                        <td class="py-3 px-2.5 whitespace-nowrap text-xs">
                             <div class="text-slate-700 font-medium" title="Ngày nhận đồ">Nhận: ${formatDateVN(tx.receivedDate || tx.date)}</div>
                             <div class="text-slate-400 mt-0.5" title="Ngày thanh toán">TT: ${formatDateVN(tx.date)}</div>
                         </td>
-                        <td class="py-3.5 px-4 whitespace-nowrap">
+                        <td class="py-3 px-2.5 whitespace-nowrap">
                             <div class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-700">
                                 <span class="w-2 h-2 rounded-full shrink-0" style="background-color: ${dotColor}"></span>
                                 <span>${tx.service}</span>
                                 ${weightText}
                             </div>
                         </td>
-                        <td class="py-3.5 px-4 whitespace-nowrap">
+                        <td class="py-3 px-2.5 whitespace-nowrap">
                             ${getMethodBadge(tx.method)}
                         </td>
-                        <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-slate-900">
+                        <td class="py-3 px-2.5 whitespace-nowrap text-right font-bold text-slate-900">
                             ${formatVND(tx.amount)}
                             ${tx.discountPercent ? `<div class="text-[10px] font-medium text-emerald-600">CK ${tx.discountPercent}%</div>` : ''}
                         </td>
-                        <td class="py-3.5 px-4 whitespace-nowrap text-center">
+                        <td class="py-3 px-2.5 whitespace-nowrap text-center">
                             ${statusBtn}
                         </td>
-                        <td class="py-3.5 px-4 whitespace-nowrap text-right">
+                        <td class="py-3 px-2.5 whitespace-nowrap text-right">
                             <div class="inline-flex items-center justify-end gap-1">
                                 ${editBtnDesktop}
                                 ${deleteBtnDesktop}
@@ -2106,7 +2224,7 @@
                                     Nhận: ${formatDateVN(tx.receivedDate || tx.date)} • TT: ${formatDateVN(tx.date)}
                                 </div>
                                 <div class="text-xs font-medium text-slate-700 mt-0.5">
-                                    ${tx.service} ${tx.weight ? `(${tx.weight} ${unitLabel})` : ''}
+                                    ${tx.service} ${tx.weight && unitLabel !== 'đơn' ? `(${tx.weight} ${unitLabel})` : ''}
                                 </div>
                             </div>
                             <div class="text-right shrink-0">
@@ -2115,7 +2233,6 @@
                                 <div class="mt-1">${statusBadge}</div>
                             </div>
                         </div>
-                        ${tx.note ? `<p class="text-xs text-slate-500 bg-slate-50 px-2.5 py-1.5 rounded-lg">${tx.note}</p>` : ''}
                         <div class="flex items-center justify-between pt-1">
                             <div>${getMethodBadge(tx.method)}</div>
                             <div class="flex items-center gap-2">
@@ -2234,7 +2351,6 @@
             setSyncIndicator(isScriptConfigured() ? 'syncing' : 'offline', isScriptConfigured() ? 'Đang tải...' : 'Chưa cấu hình URL');
             renderIcons();
 
-            // Tự động phát hiện khi bước sang ngày mới (00:00) để khóa chỉnh sửa đơn hôm qua
             setInterval(() => {
                 const currentToday = getTodayYMD();
                 if (currentToday !== lastKnownTodayYMD) {
