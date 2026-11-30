@@ -87,10 +87,10 @@
             <form id="admin-pin-form" class="mt-4 space-y-4">
                 <div>
                     <label for="admin-pin-input" class="block text-xs font-semibold text-slate-700 mb-1.5">Nhập mã PIN Admin <span class="text-rose-500">*</span></label>
-                    <input type="password" id="admin-pin-input" inputmode="numeric" maxlength="10" required placeholder="••••" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-center text-lg font-bold tracking-[0.4em] text-slate-800 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 transition">
+                    <input type="password" id="admin-pin-input" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required placeholder="••••••" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-center text-lg font-bold tracking-[0.4em] text-slate-800 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 transition">
                     <p class="text-[11px] text-slate-500 mt-2 flex items-center gap-1.5 bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-200/70">
                         <i data-lucide="info" class="w-3.5 h-3.5 text-brand-600 shrink-0"></i>
-                        <span>PIN đồng bộ trên <strong class="text-slate-700">CauHinh_Admin</strong> (mặc định: <strong>1234</strong>)</span>
+                        <span>PIN gồm đúng <strong>6 chữ số</strong>, đồng bộ trên <strong class="text-slate-700">CauHinh_Admin</strong> (mặc định: <strong>123456</strong>)</span>
                     </p>
                 </div>
 
@@ -160,7 +160,7 @@
                         <span class="font-semibold">Đổi mã PIN Admin:</span>
                     </div>
                     <div class="flex items-center gap-2">
-                        <input type="password" id="new-admin-pin-input" inputmode="numeric" minlength="4" maxlength="10" placeholder="PIN mới (từ 4 số)" required class="w-36 px-3 py-1.5 rounded-lg border border-amber-200 text-xs font-semibold bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500/30">
+                        <input type="password" id="new-admin-pin-input" inputmode="numeric" minlength="6" maxlength="6" pattern="[0-9]{6}" placeholder="PIN mới (6 số)" required class="w-36 px-3 py-1.5 rounded-lg border border-amber-200 text-xs font-semibold bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500/30">
                         <button type="submit" class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold transition shrink-0">
                             Cập nhật PIN
                         </button>
@@ -289,7 +289,8 @@
                                 <label for="tx-customer" class="block text-xs font-semibold text-slate-700 mb-1.5">Tên khách hàng <span class="text-rose-500">*</span></label>
                                 <div class="relative">
                                     <i data-lucide="user" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-                                    <input type="text" id="tx-customer" required placeholder="VD: Chị Lan / Anh Minh" class="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-800 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 transition">
+                                    <input type="text" id="tx-customer" list="customer-history-list" required autocomplete="off" placeholder="VD: Chị Lan / Anh Minh" class="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-800 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 transition">
+                                     <datalist id="customer-history-list"></datalist>
                                 </div>
                             </div>
                             <div>
@@ -336,8 +337,19 @@
                             </button>
                         </div>
 
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label for="tx-discount" class="block text-xs font-semibold text-slate-700 mb-1.5">Chiết khấu (%)</label>
+                                <input type="number" id="tx-discount" min="0" max="100" step="0.1" value="0" placeholder="0" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-800 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 transition">
+                            </div>
+                            <div class="flex flex-col justify-end">
+                                <div class="text-xs text-slate-500 bg-emerald-50 border border-emerald-100 rounded-xl px-3 py-2.5">
+                                    Sau chiết khấu: <strong id="tx-net-amount" class="text-emerald-700">0 ₫</strong>
+                                </div>
+                            </div>
+                        </div>
                         <div>
-                            <label for="tx-amount" class="block text-xs font-semibold text-slate-700 mb-1.5">Thành tiền (VNĐ) <span class="text-rose-500">*</span></label>
+                             <label for="tx-amount" class="block text-xs font-semibold text-slate-700 mb-1.5">Tiền trước chiết khấu <span class="text-rose-500">*</span></label>
                             <div class="relative">
                                 <input type="text" id="tx-amount" inputmode="numeric" required placeholder="VD: 60,000" class="w-full pl-3.5 pr-12 py-2.5 rounded-xl border border-slate-200 text-base font-bold text-brand-700 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 transition">
                                 <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-400">VNĐ</span>
@@ -605,21 +617,21 @@
         const ADMIN_PIN_STORAGE_KEY = 'kin_laundry_admin_pin_v1';
         const USER_ROLE_STORAGE_KEY = 'kin_laundry_active_role_v1';
         const DEFAULT_SHOP_NAME = 'Giặt sấy Nhà Kin';
-        const DEFAULT_ADMIN_PIN = '1234';
+        const DEFAULT_ADMIN_PIN = '123456';
 
         let currentUserRole = 'staff';
         let isManualAmountOverride = false;
         let lastKnownTodayYMD = '';
 
         function getAdminPin() {
-            return String(localStorage.getItem(ADMIN_PIN_STORAGE_KEY) || DEFAULT_ADMIN_PIN).trim();
+            const stored = String(localStorage.getItem(ADMIN_PIN_STORAGE_KEY) || '').trim();
+            return stored === '1234' ? DEFAULT_ADMIN_PIN : (stored || DEFAULT_ADMIN_PIN);
         }
 
         function setAdminPin(newPin) {
-            const clean = String(newPin == null ? '' : newPin).replace(/^'/, '').trim();
-            if (clean) {
-                localStorage.setItem(ADMIN_PIN_STORAGE_KEY, clean);
-            }
+            let clean = String(newPin == null ? '' : newPin).replace(/^'/, '').trim();
+            if (clean === '1234') clean = DEFAULT_ADMIN_PIN;
+            if (/^\d{6}$/.test(clean)) localStorage.setItem(ADMIN_PIN_STORAGE_KEY, clean);
         }
 
         function isAdmin() {
@@ -893,14 +905,16 @@
                 })
                 .join('');
 
-            if (currentFormVal && !servicesList.some(s => s.name === currentFormVal)) {
-                const opt = document.createElement('option');
-                opt.value = currentFormVal;
-                opt.textContent = `${currentFormVal} (Đã xóa khỏi cấu hình)`;
-                formSelect.appendChild(opt);
+            if (document.getElementById('edit-id').value && currentFormVal) {
+                if (!servicesList.some(s => s.name === currentFormVal)) {
+                    const opt = document.createElement('option');
+                    opt.value = currentFormVal;
+                    opt.textContent = `${currentFormVal} (Đã xóa khỏi cấu hình)`;
+                    formSelect.appendChild(opt);
+                }
                 formSelect.value = currentFormVal;
-            } else if (currentFormVal) {
-                formSelect.value = currentFormVal;
+            } else if (servicesList.length) {
+                formSelect.value = servicesList[0].name;
             }
 
             filterSelect.innerHTML = `<option value="">Tất cả dịch vụ</option>` +
@@ -953,6 +967,7 @@
                 const total = Math.round(qty * srv.price);
                 document.getElementById('tx-amount').value = formatNumberInput(total);
                 isManualAmountOverride = false;
+                updateNetAmountPreview();
                 if (forceNotify) {
                     showToast(`Đã tính thành tiền: ${qty} ${srv.unit} × ${new Intl.NumberFormat('vi-VN').format(srv.price)}đ = ${formatVND(total)}`);
                 }
@@ -1111,8 +1126,8 @@
             const submitBtn = e.target.querySelector('button[type="submit"]');
             const newPin = input.value.trim();
 
-            if (newPin.length < 4) {
-                showToast('Mã PIN mới phải có ít nhất 4 ký tự số!', 'error');
+            if (!/^\d{6}$/.test(newPin)) {
+                showToast('Mã PIN mới phải gồm đúng 6 ký tự số!', 'error');
                 return;
             }
 
@@ -1228,6 +1243,8 @@
                 service: String(safeItem.service || safeItem.dichVu || safeItem.loaiDichVu || 'Khác').trim(),
                 weight: parsedWeight,
                 amount: parsedAmount,
+                subtotalAmount: Number(String(safeItem.subtotalAmount ?? safeItem.grossAmount ?? parsedAmount).replace(/[^\d.-]/g, '')) || parsedAmount,
+                discountPercent: Math.min(100, Math.max(0, Number(safeItem.discountPercent ?? safeItem.discount ?? 0) || 0)),
                 method: String(safeItem.method || safeItem.phuongThuc || 'Tiền mặt').trim(),
                 status: normalizedStatus,
                 note: String(safeItem.note || safeItem.ghiChu || '').trim()
@@ -1701,8 +1718,12 @@
             document.getElementById('tx-received-date').value = getTodayYMD();
             document.getElementById('tx-date').value = getTodayYMD();
             document.getElementById('tx-status').value = 'Đã thanh toán';
+            document.getElementById('tx-discount').value = '0';
             isManualAmountOverride = false;
             renderServiceDropdowns();
+            if (servicesList.length) document.getElementById('tx-service').value = servicesList[0].name;
+            updateSelectedServiceUI(false);
+            updateNetAmountPreview();
 
             document.getElementById('form-title').textContent = 'Tạo đơn giặt sấy';
             document.getElementById('form-subtitle').innerHTML = 'Đơn vị: <span class="font-semibold text-brand-700">Giặt sấy Nhà Kin</span>';
@@ -1741,7 +1762,9 @@
             updateSelectedServiceUI(false);
 
             isManualAmountOverride = true;
-            document.getElementById('tx-amount').value = formatNumberInput(tx.amount);
+            document.getElementById('tx-discount').value = Number(tx.discountPercent || 0);
+            document.getElementById('tx-amount').value = formatNumberInput(tx.subtotalAmount != null ? tx.subtotalAmount : tx.amount);
+            updateNetAmountPreview();
             document.getElementById('tx-method').value = tx.method;
             document.getElementById('tx-status').value = tx.status;
             document.getElementById('tx-note').value = tx.note || '';
@@ -1770,6 +1793,37 @@
         document.getElementById('tx-amount').addEventListener('input', function(e) {
             e.target.value = formatNumberInput(e.target.value);
             isManualAmountOverride = true;
+            updateNetAmountPreview();
+        });
+
+        document.getElementById('tx-discount').addEventListener('input', updateNetAmountPreview);
+
+        function updateNetAmountPreview() {
+            const gross = parseNumberInput(document.getElementById('tx-amount').value);
+            const pct = Math.min(100, Math.max(0, Number(document.getElementById('tx-discount').value) || 0));
+            document.getElementById('tx-net-amount').textContent = formatVND(Math.round(gross * (1 - pct / 100)));
+        }
+
+        function renderCustomerHistory() {
+            const history = new Map();
+            transactions.forEach(tx => {
+                const name = String(tx.customerName || '').trim();
+                if (!name) return;
+                const key = name.toLocaleLowerCase('vi');
+                const prev = history.get(key);
+                if (!prev || String(tx.date || '') > String(prev.date || '')) history.set(key, { name, phone: tx.phone || '', date: tx.date || '' });
+                else if (!prev.phone && tx.phone) prev.phone = tx.phone;
+            });
+            document.getElementById('customer-history-list').innerHTML = Array.from(history.values())
+                .sort((a,b) => a.name.localeCompare(b.name, 'vi'))
+                .map(c => `<option value="${c.name.replace(/&/g,'&amp;').replace(/"/g,'&quot;')}">${c.phone ? 'SĐT: ' + c.phone : ''}</option>`).join('');
+        }
+
+        document.getElementById('tx-customer').addEventListener('change', function() {
+            const key = this.value.trim().toLocaleLowerCase('vi');
+            const match = transactions.filter(tx => String(tx.customerName || '').trim().toLocaleLowerCase('vi') === key)
+                .sort((a,b) => String(b.date || '').localeCompare(String(a.date || '')))[0];
+            if (match) document.getElementById('tx-phone').value = match.phone || '';
         });
 
         document.getElementById('expense-form').addEventListener('submit', async function(e) {
@@ -1784,12 +1838,14 @@
             const weight = weightRaw !== '' ? parseFloat(weightRaw) : null;
             const shop = DEFAULT_SHOP_NAME;
             const service = document.getElementById('tx-service').value;
-            const amount = parseNumberInput(document.getElementById('tx-amount').value);
+            const subtotalAmount = parseNumberInput(document.getElementById('tx-amount').value);
+            const discountPercent = Math.min(100, Math.max(0, Number(document.getElementById('tx-discount').value) || 0));
+            const amount = Math.round(subtotalAmount * (1 - discountPercent / 100));
             const method = document.getElementById('tx-method').value;
             const status = document.getElementById('tx-status').value;
             const note = document.getElementById('tx-note').value.trim();
 
-            if (!customerName || !receivedDate || !date || amount <= 0) {
+            if (!customerName || !receivedDate || !date || subtotalAmount <= 0) {
                 showToast('Vui lòng nhập tên khách hàng, ngày nhận, ngày thanh toán và số tiền hợp lệ!', 'error');
                 return;
             }
@@ -1813,7 +1869,7 @@
                     }
                     transactions[idx] = {
                         ...transactions[idx],
-                        customerName, phone, receivedDate, date, weight, shop, service, amount, method, status, note
+                        customerName, phone, receivedDate, date, weight, shop, service, amount, subtotalAmount, discountPercent, method, status, note
                     };
                     targetTx = transactions[idx];
                     actionType = 'update';
@@ -1822,7 +1878,7 @@
             } else {
                 const newTx = {
                     id: 'tx_' + Date.now() + '_' + Math.random().toString(36).substring(2, 6),
-                    customerName, phone, receivedDate, date, weight, shop, service, amount, method, status, note
+                    customerName, phone, receivedDate, date, weight, shop, service, amount, subtotalAmount, discountPercent, method, status, note
                 };
                 transactions.unshift(newTx);
                 targetTx = newTx;
@@ -1993,6 +2049,7 @@
                         </td>
                         <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-slate-900">
                             ${formatVND(tx.amount)}
+                            ${tx.discountPercent ? `<div class="text-[10px] font-medium text-emerald-600">CK ${tx.discountPercent}%</div>` : ''}
                         </td>
                         <td class="py-3.5 px-4 whitespace-nowrap text-center">
                             ${statusBtn}
@@ -2054,6 +2111,7 @@
                             </div>
                             <div class="text-right shrink-0">
                                 <div class="font-bold text-brand-700 text-sm">${formatVND(tx.amount)}</div>
+                                ${tx.discountPercent ? `<div class="text-[10px] font-medium text-emerald-600">CK ${tx.discountPercent}%</div>` : ''}
                                 <div class="mt-1">${statusBadge}</div>
                             </div>
                         </div>
@@ -2084,7 +2142,7 @@
             const headers = [
                 'Đơn vị', 'Tên khách hàng', 'Số điện thoại', 'Ngày nhận',
                 'Ngày thanh toán', 'Loại dịch vụ', 'Số lượng / Khối lượng',
-                'Đơn vị tính', 'Thành tiền (VNĐ)', 'Phương thức', 'Trạng thái', 'Ghi chú'
+                'Đơn vị tính', 'Tiền trước chiết khấu (VNĐ)', 'Chiết khấu (%)', 'Thành tiền sau chiết khấu (VNĐ)', 'Phương thức', 'Trạng thái', 'Ghi chú'
             ];
 
             const rows = list.map(t => {
@@ -2099,6 +2157,8 @@
                     `"${(t.service || '').replace(/"/g, '""')}"`,
                     t.weight !== null && t.weight !== undefined ? t.weight : '',
                     `"${unitLabel}"`,
+                    t.subtotalAmount != null ? t.subtotalAmount : t.amount,
+                    t.discountPercent || 0,
                     t.amount,
                     `"${(t.method || '').replace(/"/g, '""')}"`,
                     `"${(t.status || '').replace(/"/g, '""')}"`,
@@ -2142,6 +2202,7 @@
         }
 
         function refreshAllViews() {
+            renderCustomerHistory();
             updateDashboard();
             if (activeTab === 'report') {
                 renderTrendChart();
