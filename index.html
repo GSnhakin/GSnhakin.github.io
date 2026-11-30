@@ -4,12 +4,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>KIN Laundry - Giặt Sấy Nhà Kin | Quản Lý & Thống Kê</title>
+    <!-- Ẩn cảnh báo Tailwind Play CDN -->
+    <script>
+        (function() {
+            const origWarn = console.warn;
+            console.warn = function(...args) {
+                if (typeof args[0] === 'string' && args[0].includes('cdn.tailwindcss.com')) return;
+                origWarn.apply(console, args);
+            };
+        })();
+    </script>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Chart.js -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Chart.js (kèm fallback nếu CDN chính bị chặn) -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"
+            onerror="this.onerror=null;this.src='https://unpkg.com/chart.js@4.4.7/dist/chart.umd.min.js';"></script>
+    <!-- Lucide Icons (kèm fallback nếu CDN chính bị chặn) -->
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"
+            onerror="this.onerror=null;this.src='https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js';"></script>
     <!-- Google Fonts: Inter -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <script>
@@ -536,13 +548,24 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
             <p>© 2026 <strong>KIN Laundry</strong> — Hệ thống quản lý tiệm <strong>Giặt sấy Nhà Kin</strong>.</p>
             <p class="flex items-center gap-1.5">
-                <i data-lucide="cloud-check" class="w-3.5 h-3.5 text-brand-600"></i>
+                <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-brand-600"></i>
                 Đồng bộ Google Apps Script & lưu đệm cục bộ (localStorage).
             </p>
         </div>
     </footer>
 
     <script>
+        // Helper render Lucide icon an toàn nếu thư viện chưa sẵn sàng
+        function renderIcons(root) {
+            if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                if (root) {
+                    window.lucide.createIcons({ root });
+                } else {
+                    window.lucide.createIcons();
+                }
+            }
+        }
+
         // =========================================================================
         // 0. CẤU HÌNH GOOGLE APPS SCRIPT
         // =========================================================================
@@ -554,12 +577,30 @@
                 headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                 body: JSON.stringify(dataObj)
             });
-            return await res.json();
+
+            if (!res.ok) {
+                throw new Error(`HTTP ${res.status}: Không thể gửi dữ liệu lên Google Sheets.`);
+            }
+
+            const result = await res.json();
+            if (result && result.ok === false) {
+                throw new Error(result.error || 'Google Apps Script báo lỗi khi lưu dữ liệu.');
+            }
+            return result;
         }
 
         async function taiDuLieu() {
-            const res = await fetch(SCRIPT_URL);
-            return await res.json();
+            const res = await fetch(SCRIPT_URL, { method: 'GET', cache: 'no-store' });
+
+            if (!res.ok) {
+                throw new Error(`HTTP ${res.status}: Không thể tải dữ liệu từ Google Sheets.`);
+            }
+
+            const result = await res.json();
+            if (result && result.ok === false) {
+                throw new Error(result.error || 'Google Apps Script báo lỗi khi tải dữ liệu.');
+            }
+            return result;
         }
 
         function isScriptConfigured() {
@@ -585,8 +626,8 @@
 
         function extractTransactionsList(payload) {
             if (Array.isArray(payload)) return payload;
-            if (payload && Array.isArray(payload.data)) return payload.data;
             if (payload && Array.isArray(payload.transactions)) return payload.transactions;
+            if (payload && Array.isArray(payload.data)) return payload.data;
             if (payload && Array.isArray(payload.rows)) return payload.rows;
             return null;
         }
@@ -607,33 +648,31 @@
             'Khác'
         ];
 
-        // Bảng màu dự phòng tự động gán cho các dịch vụ mới
         const COLOR_PALETTE = [
-            '#0284c7', // Brand 600
-            '#0ea5e9', // Sky 500
-            '#6366f1', // Indigo 500
-            '#8b5cf6', // Violet 500
-            '#14b8a6', // Teal 500
-            '#f59e0b', // Amber 500
-            '#ec4899', // Pink 500
-            '#10b981', // Emerald 500
-            '#f97316', // Orange 500
-            '#64748b'  // Slate 500
+            '#0284c7',
+            '#0ea5e9',
+            '#6366f1',
+            '#8b5cf6',
+            '#14b8a6',
+            '#f59e0b',
+            '#ec4899',
+            '#10b981',
+            '#f97316',
+            '#64748b'
         ];
 
         let servicesList = [];
         let transactions = [];
         let trendChartInstance = null;
         let serviceChartInstance = null;
-        let trendMode = 'month'; // 'month' | 'week'
-        let activeTab = 'bangke'; // 'bangke' | 'report'
+        let trendMode = 'month';
+        let activeTab = 'bangke';
 
         function getServiceColor(serviceName) {
             const idx = servicesList.indexOf(serviceName);
             if (idx !== -1) {
                 return COLOR_PALETTE[idx % COLOR_PALETTE.length];
             }
-            // Hash đơn giản nếu dịch vụ đã bị xóa khỏi danh sách nhưng vẫn còn trong lịch sử
             let hash = 0;
             const safeName = String(serviceName || '');
             for (let i = 0; i < safeName.length; i++) {
@@ -642,7 +681,6 @@
             return COLOR_PALETTE[Math.abs(hash) % COLOR_PALETTE.length];
         }
 
-        // Quản lý danh sách dịch vụ trong localStorage
         function loadServices() {
             try {
                 const raw = localStorage.getItem(SERVICES_STORAGE_KEY);
@@ -666,7 +704,6 @@
             }
         }
 
-        // Đồng bộ danh sách dịch vụ ra các thẻ <select>
         function renderServiceDropdowns() {
             const formSelect = document.getElementById('tx-service');
             const filterSelect = document.getElementById('filter-service');
@@ -678,7 +715,6 @@
                 .map(srv => `<option value="${srv}">${srv}</option>`)
                 .join('');
 
-            // Nếu đang sửa đơn có dịch vụ cũ không còn trong danh sách, vẫn giữ tùy chọn đó để tránh mất dữ liệu
             if (currentFormVal && !servicesList.includes(currentFormVal)) {
                 const opt = document.createElement('option');
                 opt.value = currentFormVal;
@@ -697,7 +733,6 @@
             }
         }
 
-        // Mở / Đóng Modal cấu hình dịch vụ
         function openServiceConfigModal() {
             renderServiceConfigList();
             const modal = document.getElementById('service-config-modal');
@@ -731,7 +766,7 @@
                     </div>
                 `;
             }).join('');
-            lucide.createIcons({ root: container });
+            renderIcons(container);
         }
 
         document.getElementById('add-service-form').addEventListener('submit', function(e) {
@@ -817,7 +852,6 @@
                 btnReportMob.className = activeMobileClass;
                 btnBangKeMob.className = inactiveMobileClass;
 
-                // Cập nhật và render lại biểu đồ khi tab Report hiển thị (đảm bảo kích thước canvas chuẩn)
                 updateDashboard();
                 renderTrendChart();
                 renderServiceChart();
@@ -904,7 +938,6 @@
                     status: 'Đã thanh toán',
                     note: 'Giặt gấp đồ công tác'
                 },
-                // Tháng trước (month - 1)
                 {
                     id: 'tx_' + Date.now() + '_5',
                     customerName: 'Chị Nguyễn Thảo Vy',
@@ -947,7 +980,6 @@
                     status: 'Đã thanh toán',
                     note: 'Giặt sấy thơm tinh dầu'
                 },
-                // 2 tháng trước (month - 2)
                 {
                     id: 'tx_' + Date.now() + '_8',
                     customerName: 'Anh Trần Quốc Bảo',
@@ -976,7 +1008,6 @@
                     status: 'Đã thanh toán',
                     note: 'Quần áo tuần'
                 },
-                // 3 tháng trước (month - 3)
                 {
                     id: 'tx_' + Date.now() + '_10',
                     customerName: 'Cô Phạm Thị Hoa',
@@ -994,6 +1025,22 @@
             ];
         }
 
+        function normalizeDateStr(val, fallback) {
+            if (!val) return fallback;
+            const str = String(val).trim().replace(/^'/, '');
+            if (/^\d{4}-\d{2}-\d{2}$/.test(str)) return str;
+            if (str.includes('T')) {
+                const parsed = new Date(str);
+                if (!Number.isNaN(parsed.getTime())) {
+                    const y = parsed.getFullYear();
+                    const m = String(parsed.getMonth() + 1).padStart(2, '0');
+                    const d = String(parsed.getDate()).padStart(2, '0');
+                    return `${y}-${m}-${d}`;
+                }
+            }
+            return str.slice(0, 10) || fallback;
+        }
+
         function normalizeTransactionItem(item, index = 0) {
             const safeItem = item && typeof item === 'object' ? item : {};
             const rawWeight = safeItem.weight !== undefined ? safeItem.weight : safeItem.soKg;
@@ -1006,10 +1053,12 @@
                 : (safeItem.thanhTien !== undefined ? safeItem.thanhTien : 0);
             const parsedAmount = Number(String(rawAmount).replace(/[^\d.-]/g, '')) || 0;
 
-            const normalizedDate = String(safeItem.date || safeItem.ngayThanhToan || getTodayYMD()).slice(0, 10);
-            const normalizedReceivedDate = String(
-                safeItem.receivedDate || safeItem.ngayNhan || normalizedDate
-            ).slice(0, 10);
+            const today = getTodayYMD();
+            const normalizedDate = normalizeDateStr(safeItem.date || safeItem.ngayThanhToan, today);
+            const normalizedReceivedDate = normalizeDateStr(
+                safeItem.receivedDate || safeItem.ngayNhan,
+                normalizedDate
+            );
 
             const rawStatus = String(safeItem.status || safeItem.trangThai || 'Đã thanh toán').trim();
             const normalizedStatus = rawStatus === 'Chờ thanh toán' ? 'Chờ thanh toán' : 'Đã thanh toán';
@@ -1017,7 +1066,7 @@
             return {
                 id: String(safeItem.id || `tx_remote_${Date.now()}_${index}`),
                 customerName: String(safeItem.customerName || safeItem.tenKhachHang || safeItem.customer || 'Khách lẻ').trim(),
-                phone: String(safeItem.phone || safeItem.soDienThoai || '').trim(),
+                phone: String(safeItem.phone || safeItem.soDienThoai || '').replace(/^'/, '').trim(),
                 receivedDate: normalizedReceivedDate,
                 date: normalizedDate,
                 shop: String(safeItem.shop || safeItem.donVi || DEFAULT_SHOP_NAME).trim(),
@@ -1168,7 +1217,7 @@
             toast.innerHTML = `<i data-lucide="${iconName}" class="w-4 h-4 shrink-0"></i><span>${message}</span>`;
 
             container.appendChild(toast);
-            lucide.createIcons({ root: toast });
+            renderIcons(toast);
 
             requestAnimationFrame(() => {
                 toast.classList.remove('translate-y-2', 'opacity-0');
@@ -1225,12 +1274,10 @@
             const monthWeight = monthTxs.reduce((sum, t) => sum + Number(t.weight || 0), 0);
             const unpaidCount = monthTxs.filter(t => t.status === 'Chờ thanh toán').length;
 
-            // Toàn thời gian
             const allCost = transactions.reduce((sum, t) => sum + Number(t.amount || 0), 0);
             const allCount = transactions.length;
             const allWeight = transactions.reduce((sum, t) => sum + Number(t.weight || 0), 0);
 
-            // Dịch vụ phổ biến nhất trong tháng
             let topService = 'Chưa có';
             if (monthCount > 0) {
                 const counts = {};
@@ -1292,6 +1339,7 @@
         }
 
         function renderTrendChart() {
+            if (typeof window.Chart !== 'function') return;
             const canvas = document.getElementById('trendChart');
             if (!canvas) return;
             const ctx = canvas.getContext('2d');
@@ -1416,6 +1464,7 @@
         }
 
         function renderServiceChart() {
+            if (typeof window.Chart !== 'function') return;
             const canvasEl = document.getElementById('serviceChart');
             if (!canvasEl) return;
             const ctx = canvasEl.getContext('2d');
@@ -1522,9 +1571,10 @@
             document.getElementById('form-subtitle').innerHTML = 'Đơn vị: <span class="font-semibold text-brand-700">Giặt sấy Nhà Kin</span>';
             document.getElementById('submit-btn-text').textContent = 'Lưu đơn giặt sấy';
             document.getElementById('cancel-edit-btn').classList.add('hidden');
-            document.getElementById('form-icon-box').className = 'p-2 rounded-xl bg-brand-50 text-brand-600';
-            document.getElementById('form-icon-box').innerHTML = '<i data-lucide="plus-circle" class="w-5 h-5"></i>';
-            lucide.createIcons({ root: document.getElementById('form-icon-box') });
+            const iconBox = document.getElementById('form-icon-box');
+            iconBox.className = 'p-2 rounded-xl bg-brand-50 text-brand-600';
+            iconBox.innerHTML = '<i data-lucide="plus-circle" class="w-5 h-5"></i>';
+            renderIcons(iconBox);
         }
 
         function editTransaction(id) {
@@ -1538,7 +1588,6 @@
             document.getElementById('tx-date').value = tx.date || getTodayYMD();
             document.getElementById('tx-weight').value = tx.weight !== null && tx.weight !== undefined ? tx.weight : '';
 
-            // Đảm bảo dropdown có option dịch vụ này
             const serviceSelect = document.getElementById('tx-service');
             if (tx.service && !Array.from(serviceSelect.options).some(o => o.value === tx.service)) {
                 const opt = document.createElement('option');
@@ -1557,9 +1606,10 @@
             document.getElementById('form-subtitle').textContent = 'Cập nhật thông tin đơn giặt sấy đã lưu';
             document.getElementById('submit-btn-text').textContent = 'Cập nhật đơn hàng';
             document.getElementById('cancel-edit-btn').classList.remove('hidden');
-            document.getElementById('form-icon-box').className = 'p-2 rounded-xl bg-amber-50 text-amber-600';
-            document.getElementById('form-icon-box').innerHTML = '<i data-lucide="edit-3" class="w-5 h-5"></i>';
-            lucide.createIcons({ root: document.getElementById('form-icon-box') });
+            const iconBox = document.getElementById('form-icon-box');
+            iconBox.className = 'p-2 rounded-xl bg-amber-50 text-amber-600';
+            iconBox.innerHTML = '<i data-lucide="edit-3" class="w-5 h-5"></i>';
+            renderIcons(iconBox);
 
             scrollToForm();
         }
@@ -1726,7 +1776,6 @@
 
             emptyState.classList.add('hidden');
 
-            // Render bảng Desktop
             tbody.innerHTML = list.map(tx => {
                 const isPaid = tx.status === 'Đã thanh toán';
                 const statusBtn = isPaid
@@ -1785,7 +1834,6 @@
                 `;
             }).join('');
 
-            // Render danh sách thẻ Mobile
             mobileList.innerHTML = list.map(tx => {
                 const isPaid = tx.status === 'Đã thanh toán';
                 const statusBadge = isPaid
@@ -1830,7 +1878,7 @@
                 `;
             }).join('');
 
-            lucide.createIcons();
+            renderIcons();
         }
 
         // =========================================================================
@@ -1927,27 +1975,23 @@
         }
 
         window.addEventListener('DOMContentLoaded', async () => {
-            // Thiết lập ngày và tháng mặc định
             document.getElementById('tx-received-date').value = getTodayYMD();
             document.getElementById('tx-date').value = getTodayYMD();
             document.getElementById('dashboard-month-select').value = getCurrentYM();
 
-            // Lắng nghe sự kiện bộ lọc
             document.getElementById('dashboard-month-select').addEventListener('change', updateDashboard);
             document.getElementById('filter-search').addEventListener('input', renderTransactionsTable);
             document.getElementById('filter-month').addEventListener('change', renderTransactionsTable);
             document.getElementById('filter-service').addEventListener('change', renderTransactionsTable);
             document.getElementById('filter-status').addEventListener('change', renderTransactionsTable);
 
-            // Tải cấu hình dịch vụ & dữ liệu giao dịch từ máy trước để hiển thị tức thì
             loadServices();
             renderServiceDropdowns();
             loadData();
             refreshAllViews();
             setSyncIndicator(isScriptConfigured() ? 'syncing' : 'offline', isScriptConfigured() ? 'Đang tải...' : 'Chưa cấu hình URL');
-            lucide.createIcons();
+            renderIcons();
 
-            // Sau đó tải dữ liệu mới nhất từ Google Apps Script
             await syncFromCloud(false);
         });
     </script>
