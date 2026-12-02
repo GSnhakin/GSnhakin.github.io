@@ -247,6 +247,25 @@
         </div>
     </div>
 
+    <!-- Modal thông tin chi tiết thành phần cần giặt -->
+    <div id="service-components-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-[60] hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-xl max-w-md w-full p-5">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                <div>
+                    <h3 class="text-base font-bold text-slate-800">Thông tin chi tiết</h3>
+                    <p id="service-components-title" class="text-xs text-slate-500 mt-0.5"></p>
+                </div>
+                <button type="button" onclick="closeServiceComponentsModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100" aria-label="Đóng">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div id="service-components-content" class="pt-4"></div>
+            <div class="flex justify-end pt-4">
+                <button type="button" onclick="closeServiceComponentsModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-white hover:bg-slate-900">Đóng</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Header -->
     <header class="bg-white border-b border-slate-200/80 sticky top-0 z-30 shadow-sm">
         <div class="w-full px-3 sm:px-5 xl:px-6 h-16 flex items-center justify-between gap-2">
@@ -511,7 +530,7 @@
                                 <tr class="bg-slate-50/80 border-b border-slate-200/80 text-[10px] font-bold uppercase tracking-wider text-slate-500">
                                     <th class="py-3 px-2.5 w-[17%]">Khách hàng</th>
                                     <th class="py-3 px-2.5 w-[14%]">Ngày nhận / TT</th>
-                                    <th class="py-3 px-2.5 w-[30%]">Dịch vụ & Đơn giá</th>
+                                    <th class="py-3 px-2.5 w-[30%]">Dịch vụ</th>
                                     <th class="py-3 px-2.5 w-[13%]">Thanh toán</th>
                                     <th class="py-3 px-2.5 w-[11%] text-right">Thành tiền</th>
                                     <th class="py-3 px-2.5 w-[8%] text-center">Trạng thái</th>
@@ -1399,7 +1418,8 @@
                     id: `srv_${Date.now()}_${index}`,
                     name: item.trim(),
                     price: matched ? matched.price : 12000,
-                    unit: matched ? matched.unit : 'kg'
+                    unit: matched ? matched.unit : 'kg',
+                    components: Array.isArray(matched?.components) ? matched.components : []
                 };
             }
             const safe = item && typeof item === 'object' ? item : {};
@@ -1407,7 +1427,8 @@
                 id: String(safe.id || `srv_${Date.now()}_${index}`),
                 name: String(safe.name || 'Dịch vụ giặt sấy').trim(),
                 price: Math.max(0, Number(safe.price) || 0),
-                unit: (String(safe.unit || 'kg').trim() === 'bộ' ? 'lần' : String(safe.unit || 'kg').trim())
+                unit: (String(safe.unit || 'kg').trim() === 'bộ' ? 'lần' : String(safe.unit || 'kg').trim()),
+                components: Array.isArray(safe.components) ? safe.components.map(x => String(x).trim()).filter(Boolean) : String(safe.components || '').split(/[\n,;]+/).map(x => x.trim()).filter(Boolean)
             };
         }
 
@@ -1628,6 +1649,33 @@
             modal.classList.remove('flex');
         }
 
+        function serviceInfoButton(serviceName) {
+            const encoded = encodeURIComponent(String(serviceName || ''));
+            return `<button type="button" onclick="viewServiceComponentsEncoded('${encoded}')" title="Xem thông tin chi tiết các thành phần cần giặt" class="inline-flex items-center justify-center w-6 h-6 rounded-md text-brand-600 hover:text-brand-800 hover:bg-brand-50 shrink-0"><i data-lucide="info" class="w-4 h-4"></i></button>`;
+        }
+
+        function viewServiceComponentsEncoded(encodedName) {
+            const serviceName = decodeURIComponent(encodedName || '');
+            const cfg = getServiceConfigByName(serviceName);
+            document.getElementById('service-components-title').textContent = serviceName;
+            const components = cfg?.components || [];
+            document.getElementById('service-components-content').innerHTML = components.length
+                ? `<ul class="space-y-2">${components.map(item => `<li class="flex items-start gap-2 text-sm text-slate-700"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-brand-500 shrink-0"></span><span>${escapeHtml(item)}</span></li>`).join('')}</ul>`
+                : '<p class="text-sm text-slate-500 bg-slate-50 rounded-xl p-3">Admin chưa cấu hình thành phần cần giặt cho dịch vụ này.</p>';
+            const modal = document.getElementById('service-components-modal');
+            modal.classList.remove('hidden'); modal.classList.add('flex');
+            renderIcons(modal);
+        }
+
+        function closeServiceComponentsModal() {
+            const modal = document.getElementById('service-components-modal');
+            modal.classList.add('hidden'); modal.classList.remove('flex');
+        }
+
+        function escapeHtml(value) {
+            return String(value ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        }
+
         function renderServiceConfigList() {
             const container = document.getElementById('service-config-list');
             container.innerHTML = servicesList.map((srv, index) => {
@@ -1670,6 +1718,14 @@
                             ` : `<span class="w-7 text-center text-[10px] text-slate-400">Min</span>`}
                         </div>
                     </div>
+                    <div class="w-full sm:pl-4">
+                        <label class="block text-[10px] font-semibold text-slate-500 mb-1">Thành phần cần giặt (phân cách bằng dấu phẩy)</label>
+                        <input type="text" value="${(srv.components || []).join(', ').replace(/&/g, '&amp;').replace(/"/g, '&quot;')}"
+                            onchange="updateServiceItem(${index}, 'components', this.value)"
+                            placeholder="VD: Áo, quần, khăn, vỏ gối"
+                            class="w-full px-2 py-1.5 rounded-md border border-slate-200 text-[11px] text-slate-700 bg-white focus:outline-none focus:border-brand-500"
+                            title="Danh sách thành phần hiển thị trong Thông tin chi tiết">
+                    </div>
                 `;
             }).join('');
             renderIcons(container);
@@ -1698,7 +1754,7 @@
                 return;
             }
 
-            servicesList.push({ id: 'srv_' + Date.now(), name, price, unit });
+            servicesList.push({ id: 'srv_' + Date.now(), name, price, unit, components: [] });
 
             await saveServices(true);
             renderServiceConfigList();
@@ -1733,6 +1789,8 @@
                 target.price = Math.max(0, parseNumberInput(rawValue));
             } else if (field === 'unit') {
                 target.unit = String(rawValue).trim() || 'kg';
+            } else if (field === 'components') {
+                target.components = String(rawValue || '').split(/[\n,;]+/).map(x => x.trim()).filter(Boolean);
             }
 
             await saveServices(true);
@@ -2822,7 +2880,7 @@
                 return sum + Math.round(qty * price);
             }, 0);
             const pct = Math.min(100, Math.max(0, Number(document.getElementById('tx-discount').value) || 0));
-            const net = Math.round(gross * (1 - pct / 100));
+            const net = Math.round((gross * (1 - pct / 100)) / 1000) * 1000;
             document.getElementById('tx-net-amount').value = formatVND(net);
             return { gross, net, discountPercent: pct };
         }
@@ -2935,14 +2993,14 @@
 
         function getFilteredTransactions() {
             const keyword = document.getElementById('filter-search').value.toLowerCase().trim();
-            const monthFilter = document.getElementById('filter-month').value || getCurrentYM();
-            document.getElementById('filter-month').value = monthFilter;
+            const monthFilter = document.getElementById('filter-month').value;
             const serviceFilter = document.getElementById('filter-service').value;
             const statusFilter = document.getElementById('filter-status').value;
 
             return transactions
                 .filter(tx => {
-                    if (monthFilter && (!tx.date || !tx.date.startsWith(monthFilter))) return false;
+                    const receivedDate = normalizeDateStr(tx.receivedDate || tx.date, '');
+                    if (monthFilter && (!receivedDate || !receivedDate.startsWith(monthFilter))) return false;
                     if (serviceFilter && !String(tx.service || '').split(' + ').includes(serviceFilter)) return false;
                     if (statusFilter && normalizePaymentStatus(tx.status) !== statusFilter) return false;
                     if (keyword) {
@@ -2951,12 +3009,12 @@
                     }
                     return true;
                 })
-                .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+                .sort((a, b) => normalizeDateStr(b.receivedDate || b.date, '').localeCompare(normalizeDateStr(a.receivedDate || a.date, '')));
         }
 
         function resetFilters() {
             document.getElementById('filter-search').value = '';
-            document.getElementById('filter-month').value = getCurrentYM();
+            document.getElementById('filter-month').value = '';
             document.getElementById('filter-service').value = '';
             document.getElementById('filter-status').value = '';
             renderTransactionsTable();
@@ -3091,18 +3149,12 @@
                         </td>
                         <td class="py-2 px-2.5 align-top">
                             <div class="space-y-1 text-[11px] leading-snug">
-                                ${(Array.isArray(tx.lineItems) && tx.lineItems.length ? tx.lineItems : [{service: tx.service || '', quantity: tx.weight || '', unit: unitLabel, unitPrice: 0}]).map((line, lineIndex) => {
+                                ${(Array.isArray(tx.lineItems) && tx.lineItems.length ? tx.lineItems : [{service: tx.service || ''}]).map(line => {
                                     const lineName = line.service || '';
-                                    const lineUnit = line.unit || 'kg';
-                                    const lineQty = Number(line.quantity ?? line.qty ?? 0);
-                                    const linePrice = Number(line.unitPrice ?? line.price ?? 0);
-                                    const hasDetail = linePrice > 0 || lineQty > 0;
-                                    return `<div class="flex items-start gap-1.5 min-w-0">
-                                        <span class="w-1.5 h-1.5 rounded-full shrink-0 mt-1" style="background-color: ${getServiceColor(lineName)}"></span>
-                                        <div class="min-w-0 flex-1">
-                                            <div class="font-semibold text-slate-700 break-words" title="${lineName}">${lineName}</div>
-                                            ${hasDetail ? `<div class="text-[10px] text-slate-500">${lineQty ? `${lineQty} ${lineUnit}` : ''}${lineQty && linePrice ? ' × ' : ''}${linePrice ? `${formatVND(linePrice)} / ${lineUnit}` : ''}</div>` : ''}
-                                        </div>
+                                    return `<div class="flex items-center gap-1.5 min-w-0">
+                                        <span class="w-1.5 h-1.5 rounded-full shrink-0" style="background-color: ${getServiceColor(lineName)}"></span>
+                                        <span class="font-semibold text-slate-700 break-words min-w-0">${escapeHtml(lineName)}</span>
+                                        ${serviceInfoButton(lineName)}
                                     </div>`;
                                 }).join('')}
                             </div>
@@ -3171,7 +3223,7 @@
                                     Nhận: ${formatDateVN(tx.receivedDate || tx.date)} • TT: ${formatDateVN(tx.date)}
                                 </div>
                                 <div class="text-xs font-medium text-slate-700 mt-0.5">
-                                    ${String(tx.service || '').replace(/ \+ /g, ', ')} ${tx.weight ? `(${tx.weight} ${unitLabel})` : ''}
+                                    <div class="flex flex-wrap items-center gap-2">${(Array.isArray(tx.lineItems) && tx.lineItems.length ? tx.lineItems : [{service: tx.service || ''}]).map(line => `<span class="inline-flex items-center gap-1">${escapeHtml(line.service || '')}${serviceInfoButton(line.service || '')}</span>`).join('')}</div>
                                     ${tx.note ? `<div class="text-[11px] text-slate-500 mt-0.5">Ghi chú: ${tx.note}</div>` : ''}
                                 </div>
                             </div>
@@ -3707,7 +3759,7 @@
 
             openConfirmModal('Xóa dữ liệu đơn hàng', desc, async () => {
                 if (selectedMonth) {
-                    transactions = transactions.filter(t => !(t.date && t.date.startsWith(selectedMonth)));
+                    transactions = transactions.filter(t => !normalizeDateStr(t.receivedDate || t.date, '').startsWith(selectedMonth));
                 } else {
                     transactions = [];
                 }
