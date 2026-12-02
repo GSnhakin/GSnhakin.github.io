@@ -66,25 +66,69 @@
         </div>
     </div>
 
-    <!-- Modal Đăng nhập Admin / Nhập mã PIN / Reset PIN -->
-    <div id="admin-pin-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-        <div class="bg-white rounded-2xl shadow-xl max-w-sm w-full p-6 transform transition-all">
-            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
-                <div class="flex items-center gap-2.5">
-                    <div class="p-2 bg-amber-50 text-amber-600 rounded-xl">
-                        <i data-lucide="shield-check" class="w-5 h-5"></i>
+    <!-- Modal Đăng nhập tài khoản (Vào thẳng Nhân viên hoặc Admin) -->
+    <div id="admin-pin-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 transform transition-all">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center text-white shadow-sm">
+                        <i data-lucide="washing-machine" class="w-5 h-5"></i>
                     </div>
                     <div>
-                        <h3 class="text-base font-bold text-slate-800">Xác thực quyền Quản lý</h3>
-                        <p class="text-xs text-slate-500">Mở khóa Sửa dữ liệu cũ, Xóa, Cấu hình & Xuất Excel</p>
+                        <h3 class="text-base font-bold text-slate-800">Đăng nhập hệ thống KIN Laundry</h3>
+                        <p class="text-xs text-slate-500">Chọn tài khoản làm việc để vào thẳng phân quyền tương ứng</p>
                     </div>
                 </div>
-                <button type="button" onclick="closeAdminPinModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition">
+                <button type="button" id="close-login-modal-btn" onclick="closeAdminPinModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
 
-            <form id="admin-pin-form" class="mt-4 space-y-4">
+            <!-- Chọn vai trò đăng nhập -->
+            <div class="mt-4 grid grid-cols-2 gap-2.5">
+                <button type="button" id="login-choice-staff" onclick="selectLoginAccountType('staff')" class="flex flex-col items-start gap-1.5 p-3.5 rounded-xl border-2 border-brand-500 bg-brand-50/60 text-left transition cursor-pointer">
+                    <div class="flex items-center justify-between w-full">
+                        <span class="p-1.5 rounded-lg bg-brand-600 text-white">
+                            <i data-lucide="user" class="w-4 h-4"></i>
+                        </span>
+                        <span id="login-staff-check" class="text-[11px] font-bold text-brand-700 bg-white px-2 py-0.5 rounded-full border border-brand-200">Đang chọn</span>
+                    </div>
+                    <div class="font-bold text-sm text-slate-800 mt-1">Tài khoản Nhân viên</div>
+                    <p class="text-[11px] text-slate-500 leading-snug">Tạo đơn, sửa đơn trong ngày & đơn Chờ TT</p>
+                </button>
+
+                <button type="button" id="login-choice-admin" onclick="selectLoginAccountType('admin')" class="flex flex-col items-start gap-1.5 p-3.5 rounded-xl border-2 border-slate-200 bg-slate-50/60 hover:border-amber-300 text-left transition cursor-pointer">
+                    <div class="flex items-center justify-between w-full">
+                        <span class="p-1.5 rounded-lg bg-amber-500 text-white">
+                            <i data-lucide="shield-check" class="w-4 h-4"></i>
+                        </span>
+                        <span id="login-admin-check" class="hidden text-[11px] font-bold text-amber-700 bg-white px-2 py-0.5 rounded-full border border-amber-200">Đang chọn</span>
+                    </div>
+                    <div class="font-bold text-sm text-slate-800 mt-1">Tài khoản Admin</div>
+                    <p class="text-[11px] text-slate-500 leading-snug">Toàn quyền Bảng kê, Chi phí, Report & Cấu hình</p>
+                </button>
+            </div>
+
+            <!-- Form đăng nhập Nhân viên -->
+            <form id="staff-login-form" class="mt-4 space-y-3.5">
+                <div>
+                    <label for="staff-name-input" class="block text-xs font-semibold text-slate-700 mb-1.5">Tên nhân viên trực ca <span class="text-slate-400 font-normal">(tùy chọn)</span></label>
+                    <input type="text" id="staff-name-input" placeholder="VD: Nhân viên ca sáng / Lan Anh" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-800 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 transition">
+                </div>
+                <div class="flex items-center justify-between text-xs text-slate-600 bg-slate-50 px-3 py-2 rounded-xl border border-slate-200/70">
+                    <label class="inline-flex items-center gap-2 cursor-pointer">
+                        <input type="checkbox" id="remember-login-checkbox" checked class="rounded border-slate-300 text-brand-600 focus:ring-brand-500">
+                        <span>Ghi nhớ đăng nhập trên thiết bị này</span>
+                    </label>
+                </div>
+                <button type="submit" class="w-full py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold bg-brand-600 hover:bg-brand-700 text-white shadow-sm transition inline-flex items-center justify-center gap-1.5 cursor-pointer">
+                    <i data-lucide="log-in" class="w-4 h-4"></i>
+                    <span>Vào thẳng giao diện Nhân viên</span>
+                </button>
+            </form>
+
+            <!-- Form đăng nhập Admin -->
+            <form id="admin-pin-form" class="hidden mt-4 space-y-3.5">
                 <div>
                     <div class="flex items-center justify-between mb-1.5">
                         <label for="admin-pin-input" class="block text-xs font-semibold text-slate-700">Nhập mã PIN Admin <span class="text-rose-500">*</span></label>
@@ -93,9 +137,9 @@
                             <span>Quên mã PIN?</span>
                         </button>
                     </div>
-                    <input type="password" id="admin-pin-input" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required placeholder="••••••" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-center text-lg font-bold tracking-[0.4em] text-slate-800 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 transition">
+                    <input type="password" id="admin-pin-input" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required placeholder="••••••" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-center text-lg font-bold tracking-[0.4em] text-slate-800 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500 transition">
                     <p class="text-[11px] text-slate-500 mt-2 flex items-center gap-1.5 bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-200/70">
-                        <i data-lucide="info" class="w-3.5 h-3.5 text-brand-600 shrink-0"></i>
+                        <i data-lucide="info" class="w-3.5 h-3.5 text-amber-600 shrink-0"></i>
                         <span>PIN gồm đúng <strong>6 chữ số</strong>, đồng bộ trên <strong class="text-slate-700">CauHinh_Admin</strong></span>
                     </p>
                 </div>
@@ -103,20 +147,24 @@
                 <!-- Thông báo trạng thái gửi email reset PIN -->
                 <div id="reset-pin-feedback" class="hidden text-xs p-3 rounded-xl border leading-relaxed"></div>
 
-                <div class="flex justify-end gap-2 pt-1">
-                    <button type="button" onclick="closeAdminPinModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 transition">Hủy</button>
-                    <button type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold bg-brand-600 hover:bg-brand-700 text-white shadow-sm transition inline-flex items-center gap-1.5">
-                        <i data-lucide="unlock" class="w-3.5 h-3.5"></i>
-                        <span>Đăng nhập Admin</span>
-                    </button>
+                <div class="flex items-center justify-between text-xs text-slate-600 bg-slate-50 px-3 py-2 rounded-xl border border-slate-200/70">
+                    <label class="inline-flex items-center gap-2 cursor-pointer">
+                        <input type="checkbox" id="remember-admin-checkbox" checked class="rounded border-slate-300 text-amber-600 focus:ring-amber-500">
+                        <span>Ghi nhớ đăng nhập Admin trên thiết bị này</span>
+                    </label>
                 </div>
+
+                <button type="submit" class="w-full py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold bg-amber-500 hover:bg-amber-600 text-white shadow-sm transition inline-flex items-center justify-center gap-1.5 cursor-pointer">
+                    <i data-lucide="unlock" class="w-4 h-4"></i>
+                    <span>Vào thẳng giao diện Admin</span>
+                </button>
             </form>
         </div>
     </div>
 
     <!-- Modal Cấu hình danh sách Loại dịch vụ & Đơn giá (Chỉ Admin) -->
     <div id="service-config-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-        <div class="bg-white rounded-2xl shadow-xl max-w-xl w-full p-6 transform transition-all flex flex-col max-h-[90vh]">
+        <div class="bg-white rounded-2xl shadow-xl max-w-2xl w-full p-4 sm:p-5 transform transition-all flex flex-col max-h-[94vh]">
             <div class="flex items-center justify-between pb-3 border-b border-slate-100">
                 <div class="flex items-center gap-2.5">
                     <div class="p-2 bg-brand-50 text-brand-600 rounded-xl">
@@ -132,7 +180,7 @@
                 </button>
             </div>
 
-            <form id="add-service-form" class="mt-4 bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 space-y-2.5">
+            <form id="add-service-form" class="mt-2.5 bg-slate-50 p-2.5 rounded-lg border border-slate-200/80 space-y-2">
                 <div class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
                     <i data-lucide="plus-circle" class="w-3.5 h-3.5 text-brand-600"></i>
                     <span>Thêm loại dịch vụ mới</span>
@@ -143,7 +191,8 @@
                     <select id="new-service-unit" class="sm:col-span-3 px-2.5 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 transition">
                         <option value="kg">/ kg</option>
                         <option value="cái">/ cái</option>
-                        <option value="bộ">/ bộ</option>
+                        <option value="lần">/ lần</option>
+                        <option value="loại">/ loại</option>
                         <option value="đôi">/ đôi</option>
                     </select>
                 </div>
@@ -155,14 +204,14 @@
                 </div>
             </form>
 
-            <div class="mt-4 flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-400 px-1">
+            <div class="mt-2.5 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-slate-400 px-1">
                 <span>Danh sách dịch vụ & bảng giá hiện hành</span>
                 <span>Tự động lưu khi cập nhật</span>
             </div>
-            <div class="mt-2 flex-1 overflow-y-auto pr-1 space-y-2" id="service-config-list"></div>
+            <div class="mt-1.5 flex-1 overflow-y-auto pr-1 space-y-1.5" id="service-config-list"></div>
 
             <!-- Khu vực bảo mật Admin: Đổi PIN & Email nhận khôi phục PIN -->
-            <div class="mt-4 pt-3 border-t border-slate-100 space-y-2.5">
+            <div class="mt-2.5 pt-2.5 border-t border-slate-100 space-y-2">
                 <form id="change-pin-form" class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-amber-50/60 border border-amber-200/70 px-3.5 py-2.5 rounded-xl">
                     <div class="flex items-center gap-2 text-xs text-amber-900">
                         <i data-lucide="key-round" class="w-4 h-4 text-amber-600 shrink-0"></i>
@@ -190,7 +239,7 @@
                 </form>
             </div>
 
-            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-end">
+            <div class="mt-2.5 pt-2 border-t border-slate-100 flex items-center justify-end">
                 <button type="button" onclick="closeServiceConfigModal()" class="px-5 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-white hover:bg-slate-900 transition">
                     Hoàn tất
                 </button>
@@ -200,90 +249,92 @@
 
     <!-- Header -->
     <header class="bg-white border-b border-slate-200/80 sticky top-0 z-30 shadow-sm">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-3">
-            <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center text-white shadow-md shadow-brand-500/20 shrink-0">
-                    <i data-lucide="washing-machine" class="w-6 h-6"></i>
+        <div class="w-full px-3 sm:px-5 xl:px-6 h-16 flex items-center justify-between gap-2">
+            <!-- Brand (không bị ép xuống dòng) -->
+            <div class="flex items-center gap-2.5 shrink-0">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center text-white shadow-md shadow-brand-500/20 shrink-0">
+                    <i data-lucide="washing-machine" class="w-5 h-5 sm:w-6 sm:h-6"></i>
                 </div>
-                <div class="min-w-0">
-                    <h1 class="text-base sm:text-xl font-bold text-slate-900 tracking-tight flex items-center gap-2 truncate">
+                <div class="shrink-0">
+                    <h1 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight flex items-center gap-2 whitespace-nowrap">
                         <span>KIN Laundry</span>
-                        <span class="inline-flex items-center gap-1 text-[11px] sm:text-xs font-semibold px-2.5 py-0.5 rounded-full bg-brand-50 text-brand-700 border border-brand-200 shrink-0">
+                        <span class="hidden sm:inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-brand-50 text-brand-700 border border-brand-200 whitespace-nowrap">
                             <i data-lucide="store" class="w-3 h-3"></i>
                             Giặt sấy Nhà Kin
                         </span>
                     </h1>
-                    <p class="text-xs text-slate-500 hidden lg:block">Hệ thống quản lý bảng kê, chi phí vận hành & báo cáo tài chính</p>
                 </div>
             </div>
 
-            <!-- Navigation Desktop: Bảng kê | Chi phí | Report -->
-            <nav class="hidden md:flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200/60 shrink-0">
-                <button id="tab-btn-bangke" onclick="switchTab('bangke')" class="flex items-center gap-2 px-4 py-1.5 rounded-lg text-sm font-semibold bg-white text-brand-700 shadow-sm transition cursor-pointer">
-                    <i data-lucide="clipboard-list" class="w-4 h-4"></i>
-                    <span>Bảng kê</span>
-                </button>
-                <button id="tab-btn-chiphi" onclick="switchTab('chiphi')" class="flex items-center gap-2 px-4 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 transition cursor-pointer">
-                    <i data-lucide="receipt-text" class="w-4 h-4"></i>
-                    <span>Chi phí</span>
-                </button>
-                <button id="tab-btn-report" onclick="switchTab('report')" class="flex items-center gap-2 px-4 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 transition cursor-pointer">
-                    <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
-                    <span>Report</span>
-                </button>
-            </nav>
-
+            <!-- Action & Nav Bar -->
             <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                <div id="user-role-switcher" class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200/80">
-                    <button type="button" id="role-btn-staff" onclick="switchUserRole('staff')" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-800 shadow-sm transition cursor-pointer" title="Chế độ Nhân viên: Tạo & sửa dữ liệu trong ngày">
-                        <i data-lucide="user" class="w-3.5 h-3.5 text-brand-600"></i>
-                        <span>Nhân viên</span>
+                <!-- Navigation Desktop: Bảng kê | Chi phí (Admin) | Report (Admin) -->
+                <nav id="desktop-main-nav" class="hidden md:flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200/60 shrink-0">
+                    <button id="tab-btn-bangke" onclick="switchTab('bangke')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-brand-700 shadow-sm transition cursor-pointer whitespace-nowrap">
+                        <i data-lucide="clipboard-list" class="w-4 h-4"></i>
+                        <span>Bảng kê</span>
                     </button>
-                    <button type="button" id="role-btn-admin" onclick="switchUserRole('admin')" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition cursor-pointer" title="Chế độ Admin: Toàn quyền Sửa dữ liệu cũ, Xóa, Cấu hình & Xuất Excel">
-                        <i data-lucide="shield" class="w-3.5 h-3.5 text-amber-600"></i>
-                        <span>Admin</span>
+                    <button id="tab-btn-chiphi" onclick="switchTab('chiphi')" class="admin-only-control hidden flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition cursor-pointer whitespace-nowrap">
+                        <i data-lucide="receipt-text" class="w-4 h-4"></i>
+                        <span>Chi phí</span>
+                    </button>
+                    <button id="tab-btn-report" onclick="switchTab('report')" class="admin-only-control hidden flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition cursor-pointer whitespace-nowrap">
+                        <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+                        <span>Report</span>
+                    </button>
+                </nav>
+
+                <!-- Hiển thị tài khoản đang đăng nhập + Nút Đổi tài khoản / Đăng nhập -->
+                <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200/80 shrink-0">
+                    <div id="active-account-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-800 shadow-sm whitespace-nowrap">
+                        <i id="active-account-icon" data-lucide="user" class="w-3.5 h-3.5 text-brand-600"></i>
+                        <span id="active-account-name">Nhân viên</span>
+                    </div>
+                    <button type="button" onclick="openAccountLoginModal()" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-brand-700 hover:bg-white/80 transition cursor-pointer whitespace-nowrap" title="Đăng nhập / Chuyển đổi tài khoản Nhân viên hoặc Admin">
+                        <i data-lucide="log-in" class="w-3.5 h-3.5"></i>
+                        <span class="hidden sm:inline">Đăng nhập</span>
                     </button>
                 </div>
 
-                <button type="button" onclick="syncFromCloud(true)" id="sync-status-btn" class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-medium text-slate-600 bg-slate-50 border border-slate-200 hover:bg-slate-100 transition cursor-pointer" title="Tải lại dữ liệu từ Google Sheets">
+                <button type="button" onclick="syncFromCloud(true)" id="sync-status-btn" class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-medium text-slate-600 bg-slate-50 border border-slate-200 hover:bg-slate-100 transition cursor-pointer whitespace-nowrap shrink-0" title="Tải lại dữ liệu từ Google Sheets">
                     <i id="sync-status-icon" data-lucide="cloud" class="w-4 h-4 text-brand-600"></i>
-                    <span id="sync-status-text" class="hidden xl:inline">Đồng bộ</span>
+                    <span id="sync-status-text" class="hidden 2xl:inline">Đồng bộ</span>
                 </button>
 
-                <button type="button" id="header-config-btn" onclick="openServiceConfigModal()" class="admin-only-control hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 hover:border-slate-300 transition shadow-sm" title="Cấu hình loại dịch vụ & đơn giá">
+                <button type="button" id="header-config-btn" onclick="openServiceConfigModal()" class="admin-only-control hidden inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 hover:border-slate-300 transition shadow-sm whitespace-nowrap shrink-0" title="Cấu hình loại dịch vụ & đơn giá">
                     <i data-lucide="settings" class="w-4 h-4 text-brand-600"></i>
-                    <span class="hidden lg:inline">Cấu hình</span>
+                    <span class="hidden xl:inline">Cấu hình</span>
                 </button>
 
-                <button type="button" id="header-export-btn" onclick="exportToCSV()" class="admin-only-control hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-emerald-700 bg-emerald-50/80 border border-emerald-200 hover:bg-emerald-100 transition shadow-sm" title="Xuất dữ liệu ra file Excel/CSV">
+                <button type="button" id="header-export-btn" onclick="exportToCSV()" class="admin-only-control hidden inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-medium text-emerald-700 bg-emerald-50/80 border border-emerald-200 hover:bg-emerald-100 transition shadow-sm whitespace-nowrap shrink-0" title="Xuất dữ liệu ra file Excel/CSV">
                     <i data-lucide="file-spreadsheet" class="w-4 h-4 text-emerald-600"></i>
-                    <span class="hidden lg:inline">Xuất Excel</span>
+                    <span class="hidden xl:inline">Xuất Excel</span>
                 </button>
 
-                <button type="button" id="header-clear-btn" onclick="confirmClearAllData()" class="admin-only-control hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-rose-600 bg-rose-50/70 border border-rose-200/70 hover:bg-rose-100 transition" title="Xóa dữ liệu theo tháng lọc hoặc toàn bộ">
+                <button type="button" id="header-clear-btn" onclick="confirmClearAllData()" class="admin-only-control hidden inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-medium text-rose-600 bg-rose-50/70 border border-rose-200/70 hover:bg-rose-100 transition whitespace-nowrap shrink-0" title="Xóa dữ liệu theo tháng lọc hoặc toàn bộ">
                     <i data-lucide="trash-2" class="w-4 h-4"></i>
-                    <span class="hidden xl:inline">Xóa hết</span>
+                    <span class="hidden 2xl:inline">Xóa hết</span>
                 </button>
 
-                <button type="button" onclick="goToQuickAdd()" class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-brand-600 hover:bg-brand-700 shadow-sm shadow-brand-600/20 transition">
+                <button type="button" onclick="goToQuickAdd()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-white bg-brand-600 hover:bg-brand-700 shadow-sm shadow-brand-600/20 transition whitespace-nowrap shrink-0">
                     <i data-lucide="plus" class="w-4 h-4"></i>
                     <span id="quick-add-btn-label" class="hidden sm:inline">Thêm đơn</span>
                 </button>
             </div>
         </div>
 
-        <!-- Navigation Mobile: Bảng kê | Chi phí | Report -->
-        <div class="md:hidden border-t border-slate-100 bg-slate-50/80 px-4 py-2 flex items-center justify-between gap-2">
-            <div class="grid grid-cols-3 w-full bg-slate-200/70 p-1 rounded-xl">
+        <!-- Navigation Mobile: Bảng kê | Chi phí (Admin) | Report (Admin) -->
+        <div id="mobile-main-nav" class="md:hidden border-t border-slate-100 bg-slate-50/80 px-4 py-2 flex items-center justify-between gap-2">
+            <div id="mobile-nav-grid" class="grid grid-cols-1 w-full bg-slate-200/70 p-1 rounded-xl">
                 <button id="tab-btn-bangke-mobile" onclick="switchTab('bangke')" class="flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-brand-700 shadow-sm transition">
                     <i data-lucide="clipboard-list" class="w-3.5 h-3.5"></i>
                     <span>Bảng kê</span>
                 </button>
-                <button id="tab-btn-chiphi-mobile" onclick="switchTab('chiphi')" class="flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 transition">
+                <button id="tab-btn-chiphi-mobile" onclick="switchTab('chiphi')" class="admin-only-control hidden flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 transition">
                     <i data-lucide="receipt-text" class="w-3.5 h-3.5"></i>
                     <span>Chi phí</span>
                 </button>
-                <button id="tab-btn-report-mobile" onclick="switchTab('report')" class="flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 transition">
+                <button id="tab-btn-report-mobile" onclick="switchTab('report')" class="admin-only-control hidden flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 transition">
                     <i data-lucide="bar-chart-3" class="w-3.5 h-3.5"></i>
                     <span>Report</span>
                 </button>
@@ -297,15 +348,15 @@
         <div id="view-bangke" class="space-y-6">
             <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 xl:gap-5 items-start">
 
-                <div id="transaction-form-card" class="lg:col-span-3 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm lg:sticky lg:top-24">
+                <div id="transaction-form-card" class="lg:col-span-4 bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm lg:sticky lg:top-24">
                     <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
                         <div class="flex items-center gap-2.5">
                             <div id="form-icon-box" class="p-2 rounded-xl bg-brand-50 text-brand-600">
                                 <i data-lucide="plus-circle" class="w-5 h-5"></i>
                             </div>
-                            <div>
+                            <div class="min-w-0 flex-1 flex items-center justify-between gap-2 flex-wrap">
                                 <h2 id="form-title" class="text-base font-bold text-slate-800">Tạo đơn giặt sấy</h2>
-                                <p id="form-subtitle" class="text-xs text-slate-500">Đơn vị: <span class="font-semibold text-brand-700">Giặt sấy Nhà Kin</span></p>
+                                <span id="form-subtitle" class="inline-flex items-center rounded-full bg-brand-50 border border-brand-100 px-2.5 py-1 text-[11px] font-semibold text-brand-700 whitespace-nowrap">Đơn vị: Giặt sấy Nhà Kin</span>
                             </div>
                         </div>
                         <button id="cancel-edit-btn" onclick="resetForm()" class="hidden text-xs font-medium text-slate-500 hover:text-rose-600 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-rose-50 transition">
@@ -313,15 +364,15 @@
                         </button>
                     </div>
 
-                    <form id="expense-form" class="space-y-4">
+                    <form id="expense-form" class="space-y-3">
                         <input type="hidden" id="edit-id" value="">
 
-                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-3">
+                        <div class="grid grid-cols-2 gap-2">
                             <div>
                                 <label for="tx-customer" class="block text-xs font-semibold text-slate-700 mb-1.5">Tên khách hàng <span class="text-rose-500">*</span></label>
                                 <div class="relative">
                                     <i data-lucide="user" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-                                    <input type="text" id="tx-customer" list="customer-history-list" required autocomplete="off" placeholder="VD: Chị Lan / Anh Minh" class="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-800 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 transition">
+                                    <input type="text" id="tx-customer" list="customer-history-list" required autocomplete="off" placeholder="VD: Chị Lan / Anh Minh" class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 text-[13px] text-slate-800 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 transition">
                                      <datalist id="customer-history-list"></datalist>
                                 </div>
                             </div>
@@ -329,7 +380,7 @@
                                 <label for="tx-phone" class="block text-xs font-semibold text-slate-700 mb-1.5">Số điện thoại</label>
                                 <div class="relative">
                                     <i data-lucide="phone" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-                                    <input type="tel" id="tx-phone" placeholder="VD: 0905 123 456" class="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-800 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 transition">
+                                    <input type="tel" id="tx-phone" placeholder="VD: 0905 123 456" class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 text-[13px] text-slate-800 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 transition">
                                 </div>
                             </div>
                         </div>
@@ -337,67 +388,63 @@
                         <div class="grid grid-cols-2 gap-3">
                             <div>
                                 <label for="tx-received-date" class="block text-xs font-semibold text-slate-700 mb-1.5">Ngày nhận đồ <span class="text-rose-500">*</span></label>
-                                <input type="date" id="tx-received-date" required class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-800 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 transition">
+                                <input type="date" id="tx-received-date" required class="w-full px-2.5 py-2 rounded-lg border border-slate-200 text-xs text-slate-800 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 transition">
                             </div>
                             <div>
                                 <label for="tx-date" class="block text-xs font-semibold text-slate-700 mb-1.5">Ngày thanh toán <span class="text-rose-500">*</span></label>
-                                <input type="date" id="tx-date" required class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-800 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 transition">
+                                <input type="date" id="tx-date" required class="w-full px-2.5 py-2 rounded-lg border border-slate-200 text-xs text-slate-800 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 transition">
                             </div>
                         </div>
 
-                        <div class="grid grid-cols-12 gap-3">
-                            <div class="col-span-8">
-                                <div class="flex items-center justify-between mb-1.5">
-                                    <label for="tx-service" class="block text-xs font-semibold text-slate-700">Loại dịch vụ <span class="text-rose-500">*</span></label>
+                        <div class="space-y-1.5">
+                            <div class="flex items-start justify-between">
+                                <label class="block text-xs font-semibold text-slate-700 pt-1">Danh sách dịch vụ <span class="text-rose-500">*</span></label>
+                                <button type="button" onclick="addServiceLine()" class="px-3 py-1.5 rounded-lg bg-brand-50 text-brand-700 border border-brand-200 text-xs font-semibold hover:bg-brand-100">+ Thêm dòng</button>
+                            </div>
+                            <div class="grid grid-cols-[minmax(0,1fr)_84px_minmax(84px,auto)_24px] gap-2 items-end px-2 pb-0.5 text-[10px] font-semibold text-slate-600">
+                                <div>Dịch vụ &amp; Đơn giá</div>
+                                <div id="service-qty-heading" class="text-center whitespace-nowrap">Số lượng</div>
+                                <div class="text-right whitespace-nowrap">Thành tiền</div>
+                                <div></div>
+                            </div>
+                            <div id="service-lines" class="space-y-1.5"></div>
+                            <div class="flex items-center justify-between gap-3 flex-wrap bg-brand-50/70 border border-brand-100 px-3 py-2 rounded-xl">
+                                <div class="flex items-center gap-2 min-w-0">
+                                    <span class="text-xs text-slate-600 whitespace-nowrap">Tổng tiền dịch vụ:</span>
+                                    <strong id="service-lines-total" class="text-brand-700 text-sm tabular-nums whitespace-nowrap">0 ₫</strong>
                                 </div>
-                                <select id="tx-service" required class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-800 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 transition"></select>
-                            </div>
-                            <div class="col-span-4">
-                                <label for="tx-weight" id="tx-weight-label" class="block text-xs font-semibold text-slate-700 mb-1.5">Số lượng (kg)</label>
-                                <input type="number" id="tx-weight" step="0.1" min="0" placeholder="5.0" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-800 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 transition">
-                            </div>
-                        </div>
-
-                        <div class="flex items-center justify-between bg-brand-50/70 border border-brand-100 px-3 py-2 rounded-xl text-xs">
-                            <span class="text-slate-600">Đơn giá áp dụng: <strong id="selected-service-rate" class="text-brand-700">0 ₫/kg</strong></span>
-                            <button type="button" onclick="autoCalculateAmount(true)" class="text-[11px] font-semibold text-brand-600 hover:text-brand-800 underline">
-                                Tính lại tiền
-                            </button>
-                        </div>
-
-                        <div class="grid grid-cols-12 gap-3 items-end">
-                            <div class="col-span-4">
-                                <label for="tx-discount" class="block text-xs font-semibold text-slate-700 mb-1.5">Chiết khấu (%)</label>
-                                <input type="number" id="tx-discount" min="0" max="100" step="0.1" value="0" placeholder="0" class="w-full max-w-28 px-3 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-800 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 transition">
-                            </div>
-                            <div class="col-span-8 min-w-0">
-                                <div class="min-h-[42px] flex items-center justify-between gap-2 text-xs text-slate-500 bg-emerald-50 border border-emerald-100 rounded-xl px-3 py-2.5">
-                                    <span class="shrink-0">Sau chiết khấu:</span>
-                                    <strong id="tx-net-amount" class="text-emerald-700 text-sm font-bold text-right break-words">0 ₫</strong>
+                                <div class="flex items-center gap-2">
+                                    <label for="tx-discount" class="text-xs font-semibold text-slate-700 whitespace-nowrap">Chiết khấu (%)</label>
+                                    <input type="text" id="tx-discount" inputmode="numeric" maxlength="3" value="0" placeholder="0" class="w-10 h-8 px-1 rounded-lg border border-slate-200 text-xs font-semibold text-center text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 transition">
                                 </div>
                             </div>
                         </div>
-                        <div>
-                             <label for="tx-amount" class="block text-xs font-semibold text-slate-700 mb-1.5">Tiền trước chiết khấu <span class="text-rose-500">*</span></label>
+
+                        <div class="w-full">
+                            <label for="tx-net-amount" class="block text-xs font-semibold text-slate-700 mb-1.5">Thành tiền sau chiết khấu</label>
                             <div class="relative">
-                                <input type="text" id="tx-amount" inputmode="numeric" required placeholder="VD: 60,000" class="w-full pl-3.5 pr-12 py-2.5 rounded-xl border border-slate-200 text-base font-bold text-brand-700 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 transition">
-                                <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-400">VNĐ</span>
+                                <input type="text" id="tx-net-amount" value="0 ₫" readonly aria-readonly="true" class="w-full pl-3 pr-12 py-2.5 rounded-lg border border-emerald-200 text-sm font-bold text-emerald-700 bg-emerald-50/70 focus:outline-none">
+                                <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-emerald-600">VNĐ</span>
                             </div>
                         </div>
 
-                        <div class="grid grid-cols-2 gap-3">
-                            <div>
+                        <div class="w-full">
+                            <label for="tx-note" class="block text-[11px] font-semibold text-slate-700 mb-1">Ghi chú</label>
+                            <textarea id="tx-note" rows="1" placeholder="Thông tin thêm về đơn hàng..." class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs text-slate-800 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 transition resize-none overflow-hidden"></textarea>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 w-full">
+                            <div class="min-w-0">
                                 <label for="tx-method" class="block text-xs font-semibold text-slate-700 mb-1.5">Phương thức</label>
-                                <select id="tx-method" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-800 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 transition">
+                                <select id="tx-method" class="w-full px-2.5 py-2 rounded-lg border border-slate-200 text-xs text-slate-800 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 transition">
                                     <option value="Chuyển khoản / QR">Chuyển khoản / QR</option>
                                     <option value="Tiền mặt">Tiền mặt</option>
                                     <option value="Ví điện tử MoMo/ZaloPay">Ví MoMo / ZaloPay</option>
                                     <option value="Thẻ">Thẻ ngân hàng</option>
                                 </select>
                             </div>
-                            <div>
+                            <div class="min-w-0">
                                 <label for="tx-status" class="block text-xs font-semibold text-slate-700 mb-1.5">Trạng thái</label>
-                                <select id="tx-status" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-800 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 transition">
+                                <select id="tx-status" class="w-full px-2.5 py-2 rounded-lg border border-slate-200 text-xs text-slate-800 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 transition">
                                     <option value="Đã thanh toán">Đã thanh toán</option>
                                     <option value="Chờ thanh toán">Chờ thanh toán</option>
                                 </select>
@@ -411,7 +458,7 @@
                     </form>
                 </div>
 
-                <div class="lg:col-span-9 bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden flex flex-col">
+                <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden flex flex-col">
                     <div class="p-5 sm:p-6 border-b border-slate-100 space-y-4">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                             <div>
@@ -421,7 +468,7 @@
                                 </h2>
                                 <p class="text-xs text-slate-500 mt-0.5 flex items-center gap-1.5">
                                     <span>Quyền hiện tại:</span>
-                                    <span class="role-banner-text font-semibold text-brand-700">Nhân viên (Chỉ tạo & sửa đơn trong ngày)</span>
+                                    <span class="role-banner-text font-semibold text-brand-700">Nhân viên (Sửa đơn trong ngày và đơn Chờ TT ngày cũ)</span>
                                 </p>
                             </div>
                             <div class="text-xs font-medium text-slate-600 bg-slate-100 px-3 py-1.5 rounded-xl self-start sm:self-auto">
@@ -462,13 +509,13 @@
                         <table class="w-full table-fixed text-left border-collapse hidden md:table">
                             <thead>
                                 <tr class="bg-slate-50/80 border-b border-slate-200/80 text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                                    <th class="py-3 px-2.5 w-[19%]">Khách hàng</th>
-                                    <th class="py-3 px-2.5 w-[17%]">Ngày nhận / TT</th>
-                                    <th class="py-3 px-2.5 w-[18%]">Dịch vụ / SL</th>
-                                    <th class="py-3 px-2.5 w-[15%]">Thanh toán</th>
-                                    <th class="py-3 px-2.5 w-[13%] text-right">Thành tiền</th>
-                                    <th class="py-3 px-2.5 w-[10%] text-center">Trạng thái</th>
-                                    <th class="py-3 px-2.5 w-[8%] text-right">Thao tác</th>
+                                    <th class="py-3 px-2.5 w-[17%]">Khách hàng</th>
+                                    <th class="py-3 px-2.5 w-[14%]">Ngày nhận / TT</th>
+                                    <th class="py-3 px-2.5 w-[30%]">Dịch vụ & Đơn giá</th>
+                                    <th class="py-3 px-2.5 w-[13%]">Thanh toán</th>
+                                    <th class="py-3 px-2.5 w-[11%] text-right">Thành tiền</th>
+                                    <th class="py-3 px-2.5 w-[8%] text-center">Trạng thái</th>
+                                    <th class="py-3 px-2.5 w-[7%] text-right">Thao tác</th>
                                 </tr>
                             </thead>
                             <tbody id="tx-table-body" class="divide-y divide-slate-100 text-sm"></tbody>
@@ -637,8 +684,8 @@
                                     <th class="py-3 px-2.5 w-[12%]">Ngày chi</th>
                                     <th class="py-3 px-2.5 w-[13%]">Thanh toán</th>
                                     <th class="py-3 px-2.5 w-[13%] text-right">Số tiền</th>
-                                    <th class="py-3 px-2.5 w-[10%] text-center">Trạng thái</th>
-                                    <th class="py-3 px-2.5 w-[8%] text-right">Thao tác</th>
+                                    <th class="py-3 px-2.5 w-[8%] text-center">Trạng thái</th>
+                                    <th class="py-3 px-2.5 w-[7%] text-right">Thao tác</th>
                                 </tr>
                             </thead>
                             <tbody id="cost-table-body" class="divide-y divide-slate-100 text-sm"></tbody>
@@ -835,6 +882,35 @@
                     <div id="expense-legend" class="mt-4 pt-3 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs"></div>
                 </div>
             </section>
+
+            <!-- Top khách hàng theo số lần sử dụng dịch vụ -->
+            <section class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                    <div>
+                        <h2 class="text-base font-bold text-slate-800 flex items-center gap-2">
+                            <i data-lucide="trophy" class="w-5 h-5 text-amber-500"></i>
+                            Top khách hàng sử dụng dịch vụ nhiều lần
+                        </h2>
+                        <p class="text-xs text-slate-500 mt-0.5">Xếp hạng theo số đơn trong kỳ báo cáo đang chọn</p>
+                    </div>
+                    <span class="text-[11px] text-slate-400">Tối đa 10 khách hàng</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm min-w-[520px]">
+                        <thead>
+                            <tr class="text-[10px] uppercase tracking-wider text-slate-500 bg-slate-50">
+                                <th class="text-left font-bold px-3 py-2 rounded-l-lg">#</th>
+                                <th class="text-left font-bold px-3 py-2">Khách hàng</th>
+                                <th class="text-center font-bold px-3 py-2">Số lần</th>
+                                <th class="text-right font-bold px-3 py-2">Tổng chi tiêu</th>
+                                <th class="text-right font-bold px-3 py-2 rounded-r-lg">Đơn gần nhất</th>
+                            </tr>
+                        </thead>
+                        <tbody id="top-customers-body" class="divide-y divide-slate-100"></tbody>
+                    </table>
+                </div>
+                <p id="top-customers-empty" class="hidden text-center text-xs text-slate-400 py-8">Chưa có dữ liệu khách hàng trong kỳ báo cáo này.</p>
+            </section>
         </div>
 
     </main>
@@ -867,8 +943,14 @@
         const SERVICES_STORAGE_KEY = 'kin_laundry_services_v2';
         const ADMIN_PIN_STORAGE_KEY = 'kin_laundry_admin_pin_v1';
         const USER_ROLE_STORAGE_KEY = 'kin_laundry_active_role_v1';
+        const PERSIST_LOGIN_STORAGE_KEY = 'kin_laundry_saved_account_v1';
         const DEFAULT_SHOP_NAME = 'Giặt sấy Nhà Kin';
         const DEFAULT_ADMIN_PIN = '123456';
+        let activeStaffDisplayName = '';
+        const STAFF_SESSION_STORAGE_KEY = 'kin_laundry_staff_session_v1';
+        const INITIAL_CLOUD_IMPORT_KEY = 'kin_laundry_initial_cloud_import_v1';
+        const ADMIN_TOKEN_STORAGE_KEY = 'kin_laundry_admin_token_v1';
+        let activeStaffSession = null;
 
         const EXPENSE_CATEGORIES = [
             { name: 'Điện & Nước', color: '#0284c7' },
@@ -882,7 +964,6 @@
         ];
 
         let currentUserRole = 'staff';
-        let isManualAmountOverride = false;
         let lastKnownTodayYMD = '';
 
         function getAdminPin() {
@@ -905,8 +986,9 @@
             if (!tx) return false;
             const today = getTodayYMD();
             const txDate = normalizeDateStr(tx.date || tx.receivedDate, '');
-            const txReceived = normalizeDateStr(tx.receivedDate || tx.date, '');
-            return txDate === today || txReceived === today;
+            const isPast = !!txDate && txDate < today;
+            const isPending = normalizePaymentStatus(tx.status) === 'Chờ thanh toán';
+            return txDate === today || (isPast && isPending);
         }
 
         function canEditExpense(exp) {
@@ -917,47 +999,143 @@
             return expDate === today;
         }
 
-        function switchUserRole(targetRole) {
-            if (targetRole === currentUserRole) return;
-            if (targetRole === 'admin') {
-                openAdminPinModal();
-                return;
-            }
-            currentUserRole = 'staff';
-            sessionStorage.setItem(USER_ROLE_STORAGE_KEY, 'staff');
+        function createStaffSessionId() {
+            if (window.crypto && typeof window.crypto.randomUUID === 'function') return window.crypto.randomUUID();
+            return 'kin_' + Date.now() + '_' + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2);
+        }
 
-            const editingId = document.getElementById('edit-id').value;
-            if (editingId) {
-                const editingTx = transactions.find(t => t.id === editingId);
-                if (editingTx && !canEditTransaction(editingTx)) {
-                    resetForm();
+        function sendStaffSessionAction(action, payload) {
+            if (!isScriptConfigured()) return;
+            const body = JSON.stringify({ action, shop: DEFAULT_SHOP_NAME, ...payload });
+            // text/plain avoids a CORS preflight against the Apps Script web app.
+            fetch(SCRIPT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body, keepalive: true })
+                .catch(err => console.warn('Không ghi được lịch sử phiên nhân viên:', err));
+        }
+
+        function startStaffSession(staffName) {
+            if (!isScriptConfigured()) return;
+            if (activeStaffSession && activeStaffSession.staffName === (staffName || 'Nhân viên')) return;
+            if (activeStaffSession) closeStaffSession();
+            activeStaffSession = {
+                sessionId: createStaffSessionId(),
+                staffName: String(staffName || 'Nhân viên').trim() || 'Nhân viên',
+                loginAt: new Date().toISOString()
+            };
+            sessionStorage.setItem(STAFF_SESSION_STORAGE_KEY, JSON.stringify(activeStaffSession));
+            sendStaffSessionAction('staff_login', activeStaffSession);
+        }
+
+        function closeStaffSession() {
+            if (!activeStaffSession) {
+                try { activeStaffSession = JSON.parse(sessionStorage.getItem(STAFF_SESSION_STORAGE_KEY) || 'null'); } catch (_) { activeStaffSession = null; }
+            }
+            if (activeStaffSession) {
+                sendStaffSessionAction('staff_logout', { ...activeStaffSession, logoutAt: new Date().toISOString() });
+            }
+            activeStaffSession = null;
+            sessionStorage.removeItem(STAFF_SESSION_STORAGE_KEY);
+        }
+
+        window.addEventListener('pagehide', () => {
+            if (currentUserRole === 'staff') closeStaffSession();
+        });
+
+        function completeAccountLogin(role, staffName = '', remember = true) {
+            const nextRole = role === 'admin' ? 'admin' : 'staff';
+            if (currentUserRole === 'staff' && nextRole !== 'staff') closeStaffSession();
+            currentUserRole = nextRole;
+            activeStaffDisplayName = currentUserRole === 'staff' ? String(staffName || '').trim() : '';
+            if (currentUserRole === 'staff') {
+                sessionStorage.removeItem(ADMIN_TOKEN_STORAGE_KEY);
+                startStaffSession(activeStaffDisplayName);
+            }
+
+            sessionStorage.setItem(USER_ROLE_STORAGE_KEY, currentUserRole);
+            if (remember) {
+                localStorage.setItem(PERSIST_LOGIN_STORAGE_KEY, JSON.stringify({
+                    role: currentUserRole,
+                    staffName: activeStaffDisplayName
+                }));
+            } else {
+                localStorage.removeItem(PERSIST_LOGIN_STORAGE_KEY);
+            }
+
+            if (currentUserRole === 'staff') {
+                const editingId = document.getElementById('edit-id').value;
+                if (editingId) {
+                    const editingTx = transactions.find(t => t.id === editingId);
+                    if (editingTx && !canEditTransaction(editingTx)) {
+                        resetForm();
+                    }
                 }
-            }
-
-            const editingCostId = document.getElementById('cost-edit-id').value;
-            if (editingCostId) {
-                const editingExp = expenses.find(x => x.id === editingCostId);
-                if (editingExp && !canEditExpense(editingExp)) {
+                const editingCostId = document.getElementById('cost-edit-id').value;
+                if (editingCostId) {
                     resetCostForm();
+                }
+                if (activeTab !== 'bangke') {
+                    switchTab('bangke');
                 }
             }
 
             applyRolePermissions();
-            showToast('Đã chuyển sang tài khoản Nhân viên (chỉ sửa dữ liệu trong ngày)', 'info');
         }
 
-        function openAdminPinModal() {
+        function switchUserRole(targetRole) {
+            if (targetRole === 'admin') {
+                openAccountLoginModal('admin');
+                return;
+            }
+            completeAccountLogin('staff', activeStaffDisplayName, true);
+            showToast('Đã chuyển sang tài khoản Nhân viên', 'info');
+        }
+
+        function selectLoginAccountType(type) {
+            const isChoiceAdmin = type === 'admin';
+            const staffBtn = document.getElementById('login-choice-staff');
+            const adminBtn = document.getElementById('login-choice-admin');
+            const staffCheck = document.getElementById('login-staff-check');
+            const adminCheck = document.getElementById('login-admin-check');
+            const staffForm = document.getElementById('staff-login-form');
+            const adminForm = document.getElementById('admin-pin-form');
+
+            if (isChoiceAdmin) {
+                adminBtn.className = 'flex flex-col items-start gap-1.5 p-3.5 rounded-xl border-2 border-amber-500 bg-amber-50/60 text-left transition cursor-pointer';
+                staffBtn.className = 'flex flex-col items-start gap-1.5 p-3.5 rounded-xl border-2 border-slate-200 bg-slate-50/60 hover:border-brand-300 text-left transition cursor-pointer';
+                adminCheck.classList.remove('hidden');
+                staffCheck.classList.add('hidden');
+                adminForm.classList.remove('hidden');
+                staffForm.classList.add('hidden');
+                setTimeout(() => document.getElementById('admin-pin-input')?.focus(), 50);
+            } else {
+                staffBtn.className = 'flex flex-col items-start gap-1.5 p-3.5 rounded-xl border-2 border-brand-500 bg-brand-50/60 text-left transition cursor-pointer';
+                adminBtn.className = 'flex flex-col items-start gap-1.5 p-3.5 rounded-xl border-2 border-slate-200 bg-slate-50/60 hover:border-amber-300 text-left transition cursor-pointer';
+                staffCheck.classList.remove('hidden');
+                adminCheck.classList.add('hidden');
+                staffForm.classList.remove('hidden');
+                adminForm.classList.add('hidden');
+                setTimeout(() => document.getElementById('staff-name-input')?.focus(), 50);
+            }
+            renderIcons(document.getElementById('admin-pin-modal'));
+        }
+
+        function openAccountLoginModal(defaultType = null) {
             const modal = document.getElementById('admin-pin-modal');
             const input = document.getElementById('admin-pin-input');
+            const staffInput = document.getElementById('staff-name-input');
             const feedback = document.getElementById('reset-pin-feedback');
-            input.value = '';
+            if (input) input.value = '';
+            if (staffInput) staffInput.value = activeStaffDisplayName || '';
             if (feedback) {
                 feedback.classList.add('hidden');
                 feedback.innerHTML = '';
             }
             modal.classList.remove('hidden');
             modal.classList.add('flex');
-            setTimeout(() => input.focus(), 50);
+            selectLoginAccountType(defaultType || currentUserRole || 'staff');
+        }
+
+        function openAdminPinModal() {
+            openAccountLoginModal('admin');
         }
 
         function closeAdminPinModal() {
@@ -1027,22 +1205,41 @@
             );
         }
 
+        document.getElementById('staff-login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const staffName = document.getElementById('staff-name-input').value.trim();
+            const remember = document.getElementById('remember-login-checkbox').checked;
+            completeAccountLogin('staff', staffName, remember);
+            closeAdminPinModal();
+            showToast(`Đã đăng nhập tài khoản Nhân viên${staffName ? ` (${staffName})` : ''}!`);
+        });
+
         document.getElementById('admin-pin-form').addEventListener('submit', async function(e) {
             e.preventDefault();
             const enteredPin = document.getElementById('admin-pin-input').value.trim();
+            const remember = document.getElementById('remember-admin-checkbox').checked;
+            let verified = false;
 
-            if (enteredPin !== getAdminPin() && isScriptConfigured()) {
-                await syncFromCloud(false);
+            if (isScriptConfigured()) {
+                try {
+                    const result = await luuDuLieu({ action: 'verify_admin_pin', pin: enteredPin });
+                    if (result && result.verified && result.token) {
+                        sessionStorage.setItem(ADMIN_TOKEN_STORAGE_KEY, result.token);
+                        verified = true;
+                    }
+                } catch (err) {
+                    console.error('Không xác minh được PIN trên máy chủ:', err);
+                }
+            } else {
+                verified = enteredPin === getAdminPin();
             }
 
-            if (enteredPin === getAdminPin()) {
-                currentUserRole = 'admin';
-                sessionStorage.setItem(USER_ROLE_STORAGE_KEY, 'admin');
+            if (verified) {
+                completeAccountLogin('admin', '', remember);
                 closeAdminPinModal();
-                applyRolePermissions();
-                showToast('Đăng nhập quyền Admin thành công! Đã mở khóa đầy đủ chức năng.');
+                showToast('Đăng nhập tài khoản Admin thành công! Đã mở khóa đầy đủ chức năng.');
             } else {
-                showToast('Mã PIN Admin không chính xác!', 'error');
+                showToast(isScriptConfigured() ? 'Mã PIN Admin không chính xác hoặc máy chủ không phản hồi!' : 'Mã PIN Admin không chính xác!', 'error');
                 document.getElementById('admin-pin-input').select();
             }
         });
@@ -1055,24 +1252,39 @@
 
         function applyRolePermissions() {
             const adminMode = isAdmin();
-            const btnStaff = document.getElementById('role-btn-staff');
-            const btnAdmin = document.getElementById('role-btn-admin');
+            const badge = document.getElementById('active-account-badge');
+            const badgeIcon = document.getElementById('active-account-icon');
+            const badgeName = document.getElementById('active-account-name');
+            const mobileNavGrid = document.getElementById('mobile-nav-grid');
             const banners = document.querySelectorAll('.role-banner-text');
 
             if (adminMode) {
-                btnAdmin.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-amber-500 text-white shadow-sm transition cursor-pointer';
-                btnStaff.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition cursor-pointer';
+                if (badge) badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-amber-500 text-white shadow-sm whitespace-nowrap';
+                if (badgeIcon) {
+                    badgeIcon.setAttribute('data-lucide', 'shield-check');
+                    badgeIcon.className = 'w-3.5 h-3.5 text-white';
+                }
+                if (badgeName) badgeName.textContent = 'Admin';
+                if (mobileNavGrid) mobileNavGrid.className = 'grid grid-cols-3 w-full bg-slate-200/70 p-1 rounded-xl';
                 banners.forEach(b => {
                     b.textContent = 'Admin / Quản lý (Toàn quyền Sửa dữ liệu cũ, Xóa, Cấu hình & Xuất Excel)';
                     b.className = 'role-banner-text font-semibold text-amber-700';
                 });
             } else {
-                btnStaff.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-800 shadow-sm transition cursor-pointer';
-                btnAdmin.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition cursor-pointer';
+                if (badge) badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-800 shadow-sm whitespace-nowrap';
+                if (badgeIcon) {
+                    badgeIcon.setAttribute('data-lucide', 'user');
+                    badgeIcon.className = 'w-3.5 h-3.5 text-brand-600';
+                }
+                if (badgeName) badgeName.textContent = activeStaffDisplayName ? `NV: ${activeStaffDisplayName}` : 'Nhân viên';
+                if (mobileNavGrid) mobileNavGrid.className = 'grid grid-cols-1 w-full bg-slate-200/70 p-1 rounded-xl';
                 banners.forEach(b => {
-                    b.textContent = 'Nhân viên (Chỉ tạo & sửa dữ liệu trong ngày; qua ngày tự khóa)';
+                    b.textContent = 'Nhân viên (Sửa đơn trong ngày và đơn Chờ TT ngày cũ)';
                     b.className = 'role-banner-text font-semibold text-brand-700';
                 });
+                if (activeTab !== 'bangke') {
+                    switchTab('bangke');
+                }
             }
 
             document.querySelectorAll('.admin-only-control').forEach(el => {
@@ -1195,7 +1407,7 @@
                 id: String(safe.id || `srv_${Date.now()}_${index}`),
                 name: String(safe.name || 'Dịch vụ giặt sấy').trim(),
                 price: Math.max(0, Number(safe.price) || 0),
-                unit: String(safe.unit || 'kg').trim()
+                unit: (String(safe.unit || 'kg').trim() === 'bộ' ? 'lần' : String(safe.unit || 'kg').trim())
             };
         }
 
@@ -1244,51 +1456,138 @@
         }
 
         function saveServicesLocalOnly() {
-            localStorage.setItem(SERVICES_STORAGE_KEY, JSON.stringify(servicesList));
+            try {
+                localStorage.setItem(SERVICES_STORAGE_KEY, JSON.stringify(servicesList));
+                return true;
+            } catch (e) {
+                console.error('Lỗi lưu cấu hình trên thiết bị:', e);
+                showToast('Không thể lưu cấu hình trên thiết bị. Vui lòng kiểm tra dung lượng/trình duyệt.', 'error');
+                return false;
+            }
         }
 
         async function saveServices(syncCloud = true) {
             try {
-                saveServicesLocalOnly();
+                if (!saveServicesLocalOnly()) return false;
                 if (syncCloud && isScriptConfigured()) {
-                    await pushCloudAction('save_services', { services: servicesList });
+                    const result = await pushCloudAction('save_services', { services: servicesList });
+                    if (!result) {
+                        showToast('Cấu hình đã lưu trên thiết bị nhưng đồng bộ Google Sheets thất bại.', 'error');
+                        return false;
+                    }
+                } else if (syncCloud) {
+                    showToast('Cấu hình đã lưu trên thiết bị; chưa cấu hình Google Sheets.', 'info');
                 }
+                return true;
             } catch (e) {
+                console.error('Lỗi lưu cấu hình dịch vụ:', e);
                 showToast('Không thể lưu cấu hình dịch vụ!', 'error');
+                return false;
             }
         }
 
+        function addServiceLine(item = {}) {
+            const host = document.getElementById('service-lines');
+            const id = 'sl_' + Date.now() + '_' + Math.random().toString(36).slice(2,7);
+            const service = item.service || servicesList[0]?.name || '';
+            const cfg = getServiceConfigByName(service);
+            const qty = item.quantity ?? item.qty ?? '';
+            const price = item.unitPrice ?? item.price ?? cfg?.price ?? 0;
+            const unit = cfg?.unit || item.unit || 'kg';
+            const row = document.createElement('div');
+            row.className = 'service-line grid grid-cols-[minmax(0,1fr)_84px_minmax(84px,auto)_24px] gap-2 items-start p-2 rounded-xl border border-slate-200 bg-slate-50';
+            row.dataset.lineId = id;
+            row.innerHTML = `
+                <div class="min-w-0">
+                    <select class="line-service w-full min-w-0 h-9 px-2 rounded-lg border border-slate-200 bg-white text-xs" onchange="onServiceLineChange(this)">${servicesList.map(x => `<option value="${x.name.replace(/"/g,'&quot;')}" ${x.name === service ? 'selected' : ''}>${x.name}</option>`).join('')}</select>
+                    <div class="line-price-label text-[10px] text-slate-500 mt-1 px-0.5 truncate" title="Đơn giá: ${formatVND(price)}">${formatVND(price)} / ${unit}</div>
+                    <input type="hidden" class="line-price" value="${price}">
+                    <input type="hidden" class="line-unit" value="${unit}">
+                </div>
+                <div class="min-w-0">
+                    <input type="number" min="0" step="0.1" value="${qty}" placeholder="0" inputmode="decimal" class="line-qty w-full min-w-0 h-9 px-2 rounded-lg border border-slate-200 bg-white text-xs text-center appearance-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none" oninput="recalculateServiceLines()">
+                </div>
+                <div class="min-w-0 h-9 flex items-center justify-end">
+                    <strong class="line-total text-xs text-brand-700 tabular-nums whitespace-nowrap">0 ₫</strong>
+                </div>
+                <div class="h-9 flex items-center justify-end">
+                    <button type="button" class="text-rose-500 hover:text-rose-700 p-1 rounded-lg hover:bg-rose-50 transition" title="Xóa dòng" onclick="removeServiceLine(this)"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                </div>`;
+            host.appendChild(row);
+            renderIcons(row);
+            recalculateServiceLines();
+        }
+
+        function onServiceLineChange(select) {
+            const cfg = getServiceConfigByName(select.value);
+            const row = select.closest('.service-line');
+            if (cfg) {
+                row.querySelector('.line-unit').value = cfg.unit;
+                row.querySelector('.line-qty').setAttribute('aria-label', `Số lượng (${cfg.unit})`);
+                row.querySelector('.line-qty').title = `Số lượng (${cfg.unit})`;
+                row.querySelector('.line-price').value = cfg.price;
+                row.querySelector('.line-price-label').textContent = `${formatVND(cfg.price)} / ${cfg.unit}`;
+                row.querySelector('.line-price-label').title = `Đơn giá: ${formatVND(cfg.price)}`;
+            }
+            recalculateServiceLines();
+        }
+
+        function removeServiceLine(button) {
+            const host = document.getElementById('service-lines');
+            if (host.querySelectorAll('.service-line').length <= 1) {
+                showToast('Đơn hàng cần ít nhất một dòng dịch vụ.', 'error');
+                return;
+            }
+            button.closest('.service-line').remove();
+            recalculateServiceLines();
+        }
+
+        function getServiceLineItems() {
+            return [...document.querySelectorAll('#service-lines .service-line')].map(row => ({
+                service: row.querySelector('.line-service').value,
+                quantity: Math.max(0, Number(row.querySelector('.line-qty').value) || 0),
+                unit: getServiceConfigByName(row.querySelector('.line-service').value)?.unit || row.querySelector('.line-unit').value,
+                unitPrice: Math.max(0, Number(row.querySelector('.line-price').value) || 0)
+            }));
+        }
+
+        function recalculateServiceLines() {
+            let total = 0;
+            document.querySelectorAll('#service-lines .service-line').forEach(row => {
+                const qty = Math.max(0, Number(row.querySelector('.line-qty').value) || 0);
+                const price = Math.max(0, Number(row.querySelector('.line-price').value) || 0);
+                const lineTotal = Math.round(qty * price);
+                total += lineTotal;
+                row.querySelector('.line-total').textContent = formatVND(lineTotal);
+            });
+            document.getElementById('service-lines-total').textContent = formatVND(total);
+            const units = [...new Set([...document.querySelectorAll('#service-lines .line-unit')].map(el => el.value).filter(Boolean))];
+            document.getElementById('service-qty-heading').textContent = units.length === 1 ? `Số lượng (${units[0]})` : 'Số lượng';
+            updateNetAmountPreview();
+            return total;
+        }
+
+        function getSelectedServiceNames() {
+            return [...new Set(getServiceLineItems().map(x => x.service).filter(Boolean))];
+        }
+        function setSelectedServices(names) {
+            const host = document.getElementById('service-lines');
+            host.innerHTML = '';
+            const wanted = Array.isArray(names) ? names : String(names || '').split(' + ').map(x => x.trim()).filter(Boolean);
+            (wanted.length ? wanted : [servicesList[0]?.name]).filter(Boolean).forEach(name => addServiceLine({service:name}));
+        }
         function renderServiceDropdowns() {
-            const formSelect = document.getElementById('tx-service');
             const filterSelect = document.getElementById('filter-service');
-
-            const currentFormVal = formSelect.value;
             const currentFilterVal = filterSelect.value;
-
-            formSelect.innerHTML = servicesList
-                .map(srv => `<option value="${srv.name}">${srv.name}</option>`)
-                .join('');
-
-            if (document.getElementById('edit-id').value && currentFormVal) {
-                if (!servicesList.some(s => s.name === currentFormVal)) {
-                    const opt = document.createElement('option');
-                    opt.value = currentFormVal;
-                    opt.textContent = `${currentFormVal} (Đã xóa khỏi cấu hình)`;
-                    formSelect.appendChild(opt);
-                }
-                formSelect.value = currentFormVal;
-            } else if (servicesList.length) {
-                formSelect.value = servicesList[0].name;
-            }
-
-            filterSelect.innerHTML = `<option value="">Tất cả dịch vụ</option>` +
-                servicesList.map(srv => `<option value="${srv.name}">${srv.name}</option>`).join('');
-
-            if (currentFilterVal) {
-                filterSelect.value = currentFilterVal;
-            }
-
-            updateSelectedServiceUI(false);
+            filterSelect.innerHTML = `<option value="">Tất cả dịch vụ</option>` + servicesList.map(srv => `<option value="${srv.name}">${srv.name}</option>`).join('');
+            if (currentFilterVal) filterSelect.value = currentFilterVal;
+            document.querySelectorAll('#service-lines .service-line').forEach(row => {
+                const select = row.querySelector('.line-service');
+                const selected = select.value;
+                select.innerHTML = servicesList.map(srv => `<option value="${srv.name.replace(/"/g, '&quot;')}">${srv.name}</option>`).join('');
+                if (servicesList.some(srv => srv.name === selected)) select.value = selected;
+            });
+            if (!document.querySelector('#service-lines .service-line')) addServiceLine();
         }
 
         function renderExpenseCategoryDropdowns() {
@@ -1308,64 +1607,21 @@
         }
 
         function updateSelectedServiceUI(recalculate = true) {
-            const serviceName = document.getElementById('tx-service').value;
-            const srv = getServiceConfigByName(serviceName);
-            const rateEl = document.getElementById('selected-service-rate');
-            const weightLabel = document.getElementById('tx-weight-label');
-            const weightInput = document.getElementById('tx-weight');
-
-            if (srv) {
-                rateEl.textContent = srv.price > 0
-                    ? `${new Intl.NumberFormat('vi-VN').format(srv.price)} ₫ / ${srv.unit}`
-                    : `Tự nhập thành tiền`;
-                weightLabel.textContent = `Số lượng (${srv.unit})`;
-                weightInput.placeholder = srv.unit === 'kg' ? '5.0' : '1';
-            } else {
-                rateEl.textContent = 'Tự nhập thành tiền';
-                weightLabel.textContent = 'Số lượng / kg';
-            }
-
-            if (recalculate && !isManualAmountOverride) {
-                autoCalculateAmount(false);
-            }
+            if (recalculate) recalculateServiceLines();
         }
-
         function autoCalculateAmount(forceNotify = false) {
-            const serviceName = document.getElementById('tx-service').value;
-            const srv = getServiceConfigByName(serviceName);
-            const qtyRaw = document.getElementById('tx-weight').value;
-            const qty = parseFloat(qtyRaw);
-
-            if (!srv || srv.price <= 0) {
-                if (forceNotify) {
-                    showToast('Dịch vụ này không có đơn giá cố định, vui lòng nhập trực tiếp Thành tiền.', 'info');
-                }
-                return;
-            }
-
-            if (!Number.isNaN(qty) && qty > 0) {
-                const total = Math.round(qty * srv.price);
-                document.getElementById('tx-amount').value = formatNumberInput(total);
-                isManualAmountOverride = false;
-                updateNetAmountPreview();
-                if (forceNotify) {
-                    showToast(`Đã tính thành tiền: ${qty} ${srv.unit} × ${new Intl.NumberFormat('vi-VN').format(srv.price)}đ = ${formatVND(total)}`);
-                }
-            } else if (forceNotify) {
-                showToast(`Vui lòng nhập Số lượng (${srv.unit}) để tính tiền tự động!`, 'error');
-                document.getElementById('tx-weight').focus();
-            }
+            const total = recalculateServiceLines();
+            if (forceNotify) showToast(`Đã tính tổng tiền dịch vụ: ${formatVND(total)}`);
         }
 
         function openServiceConfigModal() {
-            if (!requireAdminPermission('Cấu hình thông tin dịch vụ & đơn giá')) return;
+            if (!requireAdminPermission('Mở cấu hình dịch vụ')) return;
             renderServiceConfigList();
             const modal = document.getElementById('service-config-modal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
-            document.getElementById('new-service-name').focus();
+            renderIcons(modal);
         }
-
         function closeServiceConfigModal() {
             const modal = document.getElementById('service-config-modal');
             modal.classList.add('hidden');
@@ -1379,33 +1635,36 @@
                 const canDelete = servicesList.length > 1;
                 const formattedPrice = formatNumberInput(srv.price);
                 return `
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 p-2 rounded-lg bg-slate-50 border border-slate-200/80">
                         <div class="flex items-center gap-2 flex-1 min-w-0">
-                            <span class="w-3 h-3 rounded-full shrink-0" style="background-color: ${color}"></span>
+                            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${color}"></span>
                             <input type="text" value="${srv.name.replace(/"/g, '&quot;')}"
                                 onchange="updateServiceItem(${index}, 'name', this.value)"
-                                class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs sm:text-sm font-medium text-slate-800 bg-white focus:outline-none focus:border-brand-500"
+                                class="w-full min-w-0 px-2 py-1 rounded-md border border-slate-200 text-[11px] sm:text-xs font-medium text-slate-800 bg-white focus:outline-none focus:border-brand-500"
                                 title="Sửa tên dịch vụ">
                         </div>
                         <div class="flex items-center gap-1.5 shrink-0">
-                            <div class="relative w-28">
+                            <div class="relative w-24">
                                 <input type="text" inputmode="numeric" value="${formattedPrice}"
                                     oninput="this.value = formatNumberInput(this.value)"
                                     onchange="updateServiceItem(${index}, 'price', this.value)"
-                                    class="w-full pl-2.5 pr-6 py-1.5 rounded-lg border border-slate-200 text-xs sm:text-sm font-bold text-right text-brand-700 bg-white focus:outline-none focus:border-brand-500"
+                                    class="w-full pl-2 pr-5 py-1 rounded-md border border-slate-200 text-[11px] sm:text-xs font-bold text-right text-brand-700 bg-white focus:outline-none focus:border-brand-500"
                                     title="Sửa đơn giá (VNĐ)">
                                 <span class="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] font-semibold text-slate-400">đ</span>
                             </div>
                             <select onchange="updateServiceItem(${index}, 'unit', this.value)"
-                                class="px-2 py-1.5 rounded-lg border border-slate-200 text-xs font-medium text-slate-700 bg-white focus:outline-none focus:border-brand-500"
+                                class="px-1.5 py-1 rounded-md border border-slate-200 text-[10px] sm:text-[11px] font-medium text-slate-700 bg-white focus:outline-none focus:border-brand-500"
                                 title="Đơn vị tính">
                                 <option value="kg" ${srv.unit === 'kg' ? 'selected' : ''}>/ kg</option>
                                 <option value="cái" ${srv.unit === 'cái' ? 'selected' : ''}>/ cái</option>
-                                <option value="bộ" ${srv.unit === 'bộ' ? 'selected' : ''}>/ bộ</option>
+                                <option value="lần" ${srv.unit === 'lần' ? 'selected' : ''}>/ lần</option>
+                                <option value="loại" ${srv.unit === 'loại' ? 'selected' : ''}>/ loại</option>
                                 <option value="đôi" ${srv.unit === 'đôi' ? 'selected' : ''}>/ đôi</option>
+                                <option value="bộ" ${srv.unit === 'bộ' ? 'selected' : ''}>/ bộ</option>
+                                <option value="đơn" ${srv.unit === 'đơn' ? 'selected' : ''}>/ đơn</option>
                             </select>
                             ${canDelete ? `
-                                <button type="button" onclick="removeServiceItem(${index})" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition shrink-0" title="Xóa dịch vụ này">
+                                <button type="button" onclick="removeServiceItem(${index})" class="p-1 rounded-md text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition shrink-0" title="Xóa dịch vụ này">
                                     <i data-lucide="trash-2" class="w-4 h-4"></i>
                                 </button>
                             ` : `<span class="w-7 text-center text-[10px] text-slate-400">Min</span>`}
@@ -1444,7 +1703,7 @@
             await saveServices(true);
             renderServiceConfigList();
             renderServiceDropdowns();
-            document.getElementById('tx-service').value = name;
+            setSelectedServices([name]);
             updateSelectedServiceUI(true);
 
             nameInput.value = '';
@@ -1521,9 +1780,7 @@
                 input.value = '';
                 if (isScriptConfigured()) {
                     const res = await pushCloudAction('update_pin', { newPin: newPin });
-                    if (res && res.adminPin) {
-                        setAdminPin(res.adminPin);
-                    }
+                    if (!res) throw new Error('Không thể đồng bộ PIN lên Google Sheets.');
                     showToast('Đã cập nhật & đồng bộ mã PIN Admin lên CauHinh_Admin!');
                 } else {
                     showToast('Đã cập nhật mã PIN Admin thành công!');
@@ -1560,7 +1817,8 @@
             }
 
             try {
-                await pushCloudAction('update_admin_email', { adminEmail: emailVal });
+                const saved = await pushCloudAction('update_admin_email', { adminEmail: emailVal });
+                if (!saved) throw new Error('Không thể đồng bộ Email Admin lên Google Sheets.');
                 input.value = '';
                 showToast(`Đã lưu Email khôi phục PIN (${emailVal}) lên CauHinh_Admin!`);
             } finally {
@@ -1573,6 +1831,9 @@
 
         // CHUYỂN TAB: 'bangke' | 'chiphi' | 'report'
         function switchTab(tabName) {
+            if (!isAdmin() && (tabName === 'chiphi' || tabName === 'report')) {
+                tabName = 'bangke';
+            }
             activeTab = tabName;
             const viewBangKe = document.getElementById('view-bangke');
             const viewChiPhi = document.getElementById('view-chiphi');
@@ -1626,6 +1887,7 @@
                 renderTrendChart();
                 renderServiceChart();
                 renderExpenseChart();
+                renderTopCustomersReport();
             }
             renderIcons();
         }
@@ -1657,6 +1919,11 @@
             return str.slice(0, 10) || fallback;
         }
 
+        function normalizePaymentStatus(value) {
+            const raw = String(value || '').trim();
+            return /chờ\s*(thanh\s*toán|tt)|pending|unpaid/i.test(raw) ? 'Chờ thanh toán' : 'Đã thanh toán';
+        }
+
         function normalizeTransactionItem(item, index = 0) {
             const safeItem = item && typeof item === 'object' ? item : {};
             const rawWeight = safeItem.weight !== undefined ? safeItem.weight : safeItem.soKg;
@@ -1674,7 +1941,9 @@
             const normalizedReceivedDate = normalizeDateStr(safeItem.receivedDate || safeItem.ngayNhan, normalizedDate);
 
             const rawStatus = String(safeItem.status || safeItem.trangThai || 'Đã thanh toán').trim();
-            const normalizedStatus = rawStatus === 'Chờ thanh toán' ? 'Chờ thanh toán' : 'Đã thanh toán';
+            const statusKey = rawStatus.toLocaleLowerCase('vi').replace(/[.\s]/g, '');
+            const normalizedStatus = ['chờthanh toán','chờtt','chothanhtoan','pending','unpaid'].includes(statusKey) || /chờ\s*tt/i.test(rawStatus)
+                ? 'Chờ thanh toán' : 'Đã thanh toán';
 
             return {
                 id: String(safeItem.id || `tx_remote_${Date.now()}_${index}`),
@@ -1684,6 +1953,12 @@
                 date: normalizedDate,
                 shop: DEFAULT_SHOP_NAME,
                 service: String(safeItem.service || safeItem.dichVu || safeItem.loaiDichVu || 'Khác').trim(),
+                lineItems: Array.isArray(safeItem.lineItems) ? safeItem.lineItems.map(x => ({
+                    service: String(x.service || x.name || 'Khác'),
+                    quantity: Number(x.quantity ?? x.qty ?? 1) || 1,
+                    unit: String(x.unit || 'kg'),
+                    unitPrice: Number(x.unitPrice ?? x.price ?? 0) || 0
+                })) : null,
                 weight: parsedWeight,
                 amount: parsedAmount,
                 subtotalAmount: Number(String(safeItem.subtotalAmount ?? safeItem.grossAmount ?? parsedAmount).replace(/[^\d.-]/g, '')) || parsedAmount,
@@ -1703,7 +1978,7 @@
             const today = getTodayYMD();
             const normalizedDate = normalizeDateStr(safeItem.date || safeItem.ngayChi, today);
             const rawStatus = String(safeItem.status || safeItem.trangThai || 'Đã thanh toán').trim();
-            const normalizedStatus = rawStatus === 'Chờ thanh toán' ? 'Chờ thanh toán' : 'Đã thanh toán';
+            const normalizedStatus = normalizePaymentStatus(rawStatus);
 
             return {
                 id: String(safeItem.id || `exp_${Date.now()}_${index}`),
@@ -1780,6 +2055,8 @@
                 const resJson = await luuDuLieu({
                     action,
                     shop: DEFAULT_SHOP_NAME,
+                    ...(isAdmin() && sessionStorage.getItem(ADMIN_TOKEN_STORAGE_KEY)
+                        ? { adminToken: sessionStorage.getItem(ADMIN_TOKEN_STORAGE_KEY) } : {}),
                     ...payload
                 });
                 if (resJson && resJson.ok === false) {
@@ -1789,9 +2066,6 @@
                     servicesList = resJson.services.map((s, idx) => normalizeServiceItem(s, idx));
                     saveServicesLocalOnly();
                     renderServiceDropdowns();
-                }
-                if (resJson && resJson.adminPin) {
-                    setAdminPin(resJson.adminPin);
                 }
                 setSyncIndicator('synced', 'Đã đồng bộ');
                 return resJson;
@@ -1811,7 +2085,31 @@
             }
             setSyncIndicator('syncing', 'Đang tải...');
             try {
-                const resJson = await taiDuLieu();
+                let resJson = await taiDuLieu();
+
+                // One-time migration: merge this browser's legacy local records into Sheets
+                // before replacing localStorage with the cloud snapshot.
+                if (localStorage.getItem(INITIAL_CLOUD_IMPORT_KEY) !== 'done') {
+                    const cloudTx = extractTransactionsList(resJson) || [];
+                    const cloudExp = extractExpensesList(resJson) || [];
+                    const localTx = Array.isArray(transactions) ? transactions : [];
+                    const localExp = Array.isArray(expenses) ? expenses : [];
+                    const cloudTxIds = new Set(cloudTx.map(x => String(x.id || '')));
+                    const cloudExpIds = new Set(cloudExp.map(x => String(x.id || '')));
+                    const missingTx = localTx.filter(x => x && x.id && !cloudTxIds.has(String(x.id)));
+                    const missingExp = localExp.filter(x => x && x.id && !cloudExpIds.has(String(x.id)));
+                    if (missingTx.length || missingExp.length) {
+                        const imported = await luuDuLieu({
+                            action: 'import_snapshot',
+                            shop: DEFAULT_SHOP_NAME,
+                            transactions: missingTx,
+                            expenses: missingExp
+                        });
+                        if (imported && imported.ok === false) throw new Error(imported.error || 'Không thể nhập dữ liệu cũ lên Google Sheets.');
+                        resJson = await taiDuLieu();
+                    }
+                    localStorage.setItem(INITIAL_CLOUD_IMPORT_KEY, 'done');
+                }
 
                 if (resJson && Array.isArray(resJson.services) && resJson.services.length > 0) {
                     servicesList = resJson.services.map((s, idx) => normalizeServiceItem(s, idx));
@@ -1819,9 +2117,6 @@
                     renderServiceDropdowns();
                 }
 
-                if (resJson && resJson.adminPin) {
-                    setAdminPin(resJson.adminPin);
-                }
 
                 const remoteList = extractTransactionsList(resJson);
                 if (Array.isArray(remoteList)) {
@@ -2083,6 +2378,7 @@
             if (activeTab === 'report') {
                 renderServiceChart();
                 renderExpenseChart();
+                renderTopCustomersReport();
             }
         }
 
@@ -2443,15 +2739,15 @@
             document.getElementById('tx-received-date').value = getTodayYMD();
             document.getElementById('tx-date').value = getTodayYMD();
             document.getElementById('tx-status').value = 'Đã thanh toán';
+            document.getElementById('tx-note').value = '';
             document.getElementById('tx-discount').value = '0';
-            isManualAmountOverride = false;
+            document.getElementById('service-lines').innerHTML = '';
             renderServiceDropdowns();
-            if (servicesList.length) document.getElementById('tx-service').value = servicesList[0].name;
             updateSelectedServiceUI(false);
             updateNetAmountPreview();
 
             document.getElementById('form-title').textContent = 'Tạo đơn giặt sấy';
-            document.getElementById('form-subtitle').innerHTML = 'Đơn vị: <span class="font-semibold text-brand-700">Giặt sấy Nhà Kin</span>';
+            document.getElementById('form-subtitle').textContent = 'Đơn vị: Giặt sấy Nhà Kin';
             document.getElementById('submit-btn-text').textContent = 'Lưu đơn giặt sấy';
             document.getElementById('cancel-edit-btn').classList.add('hidden');
             const iconBox = document.getElementById('form-icon-box');
@@ -2465,7 +2761,7 @@
             if (!tx) return;
 
             if (!canEditTransaction(tx)) {
-                showToast('Đơn hàng đã qua ngày, Nhân viên không được phép chỉnh sửa. Vui lòng chuyển sang Admin!', 'error');
+                showToast('Nhân viên chỉ được sửa đơn ngày cũ khi đơn đang ở trạng thái Chờ thanh toán.', 'error');
                 return;
             }
 
@@ -2474,27 +2770,25 @@
             document.getElementById('tx-phone').value = tx.phone || '';
             document.getElementById('tx-received-date').value = tx.receivedDate || tx.date || getTodayYMD();
             document.getElementById('tx-date').value = tx.date || getTodayYMD();
-            document.getElementById('tx-weight').value = tx.weight !== null && tx.weight !== undefined ? tx.weight : '';
-
-            const serviceSelect = document.getElementById('tx-service');
-            if (tx.service && !Array.from(serviceSelect.options).some(o => o.value === tx.service)) {
-                const opt = document.createElement('option');
-                opt.value = tx.service;
-                opt.textContent = tx.service;
-                serviceSelect.appendChild(opt);
-            }
-            serviceSelect.value = tx.service;
+            document.getElementById('service-lines').innerHTML = '';
+            const legacyNames = String(tx.service || '').split(' + ').map(x => x.trim()).filter(Boolean);
+            const savedLines = Array.isArray(tx.lineItems) && tx.lineItems.length ? tx.lineItems : legacyNames.map(name => {
+                const cfg = getServiceConfigByName(name);
+                return { service:name, quantity: tx.weight || 1, unit: cfg?.unit || 'kg', unitPrice: cfg?.price || 0 };
+            });
+            savedLines.forEach(line => addServiceLine(line));
+            document.getElementById('tx-note').value = tx.note || '';
+            document.getElementById('tx-note').dispatchEvent(new Event('input', { bubbles: true }));
             updateSelectedServiceUI(false);
 
-            isManualAmountOverride = true;
             document.getElementById('tx-discount').value = Number(tx.discountPercent || 0);
-            document.getElementById('tx-amount').value = formatNumberInput(tx.subtotalAmount != null ? tx.subtotalAmount : tx.amount);
+            recalculateServiceLines();
             updateNetAmountPreview();
             document.getElementById('tx-method').value = tx.method;
             document.getElementById('tx-status').value = tx.status;
 
             document.getElementById('form-title').textContent = 'Chỉnh sửa đơn hàng';
-            document.getElementById('form-subtitle').innerHTML = 'Đơn vị: <span class="font-semibold text-brand-700">Giặt sấy Nhà Kin</span>';
+            document.getElementById('form-subtitle').textContent = 'Đơn vị: Giặt sấy Nhà Kin';
             document.getElementById('submit-btn-text').textContent = 'Cập nhật đơn hàng';
             document.getElementById('cancel-edit-btn').classList.remove('hidden');
             const iconBox = document.getElementById('form-icon-box');
@@ -2505,27 +2799,15 @@
             scrollToForm();
         }
 
-        document.getElementById('tx-service').addEventListener('change', function() {
-            isManualAmountOverride = false;
-            updateSelectedServiceUI(true);
-        });
-
-        document.getElementById('tx-weight').addEventListener('input', function() {
-            if (!isManualAmountOverride) autoCalculateAmount(false);
-        });
-
-        document.getElementById('tx-amount').addEventListener('input', function(e) {
-            e.target.value = formatNumberInput(e.target.value);
-            isManualAmountOverride = true;
-            updateNetAmountPreview();
-        });
-
         const discountInput = document.getElementById('tx-discount');
         discountInput.addEventListener('focus', function() {
             if (this.value === '0') this.value = '';
         });
         discountInput.addEventListener('input', function() {
-            if (/^0\d/.test(this.value)) this.value = this.value.replace(/^0+(?=\d)/, '');
+            let digits = this.value.replace(/\D/g, '').slice(0, 3);
+            if (/^0\d/.test(digits)) digits = digits.replace(/^0+(?=\d)/, '');
+            if (digits !== '' && Number(digits) > 100) digits = '100';
+            this.value = digits;
             updateNetAmountPreview();
         });
         discountInput.addEventListener('blur', function() {
@@ -2534,9 +2816,15 @@
         });
 
         function updateNetAmountPreview() {
-            const gross = parseNumberInput(document.getElementById('tx-amount').value);
+            const gross = [...document.querySelectorAll('#service-lines .service-line')].reduce((sum, row) => {
+                const qty = Math.max(0, Number(row.querySelector('.line-qty').value) || 0);
+                const price = Math.max(0, Number(row.querySelector('.line-price').value) || 0);
+                return sum + Math.round(qty * price);
+            }, 0);
             const pct = Math.min(100, Math.max(0, Number(document.getElementById('tx-discount').value) || 0));
-            document.getElementById('tx-net-amount').textContent = formatVND(Math.round((gross * (1 - pct / 100)) / 1000) * 1000);
+            const net = Math.round(gross * (1 - pct / 100));
+            document.getElementById('tx-net-amount').value = formatVND(net);
+            return { gross, net, discountPercent: pct };
         }
 
         function renderCustomerHistory() {
@@ -2554,6 +2842,16 @@
                 .map(c => `<option value="${c.name.replace(/&/g,'&amp;').replace(/"/g,'&quot;')}">${c.phone ? 'SĐT: ' + c.phone : ''}</option>`).join('');
         }
 
+        const txNoteField = document.getElementById('tx-note');
+        if (txNoteField) {
+            const resizeTxNote = () => {
+                txNoteField.style.height = 'auto';
+                txNoteField.style.height = Math.max(38, txNoteField.scrollHeight) + 'px';
+            };
+            txNoteField.addEventListener('input', resizeTxNote);
+            resizeTxNote();
+        }
+
         document.getElementById('tx-customer').addEventListener('change', function() {
             const key = this.value.trim().toLocaleLowerCase('vi');
             const match = transactions.filter(tx => String(tx.customerName || '').trim().toLocaleLowerCase('vi') === key)
@@ -2569,17 +2867,18 @@
             const phone = document.getElementById('tx-phone').value.trim();
             const receivedDate = document.getElementById('tx-received-date').value;
             const date = document.getElementById('tx-date').value;
-            const weightRaw = document.getElementById('tx-weight').value;
-            const weight = weightRaw !== '' ? parseFloat(weightRaw) : null;
+            const lineItems = getServiceLineItems();
+            const weight = lineItems.length === 1 ? lineItems[0].quantity : lineItems.reduce((sum, x) => sum + x.quantity, 0);
             const shop = DEFAULT_SHOP_NAME;
-            const service = document.getElementById('tx-service').value;
-            const subtotalAmount = parseNumberInput(document.getElementById('tx-amount').value);
-            const discountPercent = Math.min(100, Math.max(0, Number(document.getElementById('tx-discount').value) || 0));
-            const amount = Math.round((subtotalAmount * (1 - discountPercent / 100)) / 1000) * 1000;
+            const serviceNames = [...new Set(lineItems.map(x => x.service))];
+            const service = serviceNames.join(' + ');
+            const note = document.getElementById('tx-note').value.trim();
+            const subtotalAmount = lineItems.reduce((sum, x) => sum + Math.round(x.quantity * x.unitPrice), 0);
+            const { net: amount, discountPercent } = updateNetAmountPreview();
             const method = document.getElementById('tx-method').value;
             const status = document.getElementById('tx-status').value;
 
-            if (!customerName || !receivedDate || !date || subtotalAmount <= 0) {
+            if (!customerName || !receivedDate || !date || !lineItems.length || lineItems.some(x => !x.service || x.quantity <= 0) || subtotalAmount <= 0) {
                 showToast('Vui lòng nhập tên khách hàng, ngày nhận, ngày thanh toán và số tiền hợp lệ!', 'error');
                 return;
             }
@@ -2591,19 +2890,28 @@
                 const idx = transactions.findIndex(t => t.id === editId);
                 if (idx !== -1) {
                     if (!canEditTransaction(transactions[idx])) {
-                        showToast('Đơn hàng đã qua ngày, Nhân viên không được phép lưu chỉnh sửa!', 'error');
+                        showToast('Nhân viên không có quyền lưu chỉnh sửa đơn ngày cũ đã thanh toán.', 'error');
                         resetForm();
                         renderTransactionsTable();
                         return;
                     }
                     const today = getTodayYMD();
-                    if (!isAdmin() && date !== today && receivedDate !== today) {
+                    const original = transactions[idx];
+                    const originalDate = normalizeDateStr(original.date || original.receivedDate, '');
+                    const originalReceivedDate = normalizeDateStr(original.receivedDate || original.date, '');
+                    const isPastPending = !isAdmin() && originalDate < today && normalizePaymentStatus(original.status) === 'Chờ thanh toán';
+                    if (!isAdmin() && isPastPending) {
+                        if (date !== originalDate || receivedDate !== originalReceivedDate) {
+                            showToast('Nhân viên được chỉnh sửa đơn Chờ TT ngày cũ nhưng không được thay đổi ngày của đơn.', 'error');
+                            return;
+                        }
+                    } else if (!isAdmin() && date !== today && receivedDate !== today) {
                         showToast('Nhân viên không được chuyển ngày đơn hàng sang ngày khác hôm nay!', 'error');
                         return;
                     }
                     transactions[idx] = {
                         ...transactions[idx],
-                        customerName, phone, receivedDate, date, weight, shop, service, amount, subtotalAmount, discountPercent, method, status
+                        customerName, phone, receivedDate, date, weight, shop, service, lineItems, amount, subtotalAmount, discountPercent, method, status, note
                     };
                     targetTx = transactions[idx];
                     actionType = 'update';
@@ -2612,7 +2920,7 @@
             } else {
                 const newTx = {
                     id: 'tx_' + Date.now() + '_' + Math.random().toString(36).substring(2, 6),
-                    customerName, phone, receivedDate, date, weight, shop, service, amount, subtotalAmount, discountPercent, method, status
+                    customerName, phone, receivedDate, date, weight, shop, service, lineItems, amount, subtotalAmount, discountPercent, method, status, note
                 };
                 transactions.unshift(newTx);
                 targetTx = newTx;
@@ -2627,15 +2935,16 @@
 
         function getFilteredTransactions() {
             const keyword = document.getElementById('filter-search').value.toLowerCase().trim();
-            const monthFilter = document.getElementById('filter-month').value;
+            const monthFilter = document.getElementById('filter-month').value || getCurrentYM();
+            document.getElementById('filter-month').value = monthFilter;
             const serviceFilter = document.getElementById('filter-service').value;
             const statusFilter = document.getElementById('filter-status').value;
 
             return transactions
                 .filter(tx => {
                     if (monthFilter && (!tx.date || !tx.date.startsWith(monthFilter))) return false;
-                    if (serviceFilter && tx.service !== serviceFilter) return false;
-                    if (statusFilter && tx.status !== statusFilter) return false;
+                    if (serviceFilter && !String(tx.service || '').split(' + ').includes(serviceFilter)) return false;
+                    if (statusFilter && normalizePaymentStatus(tx.status) !== statusFilter) return false;
                     if (keyword) {
                         const hay = `${tx.customerName || ''} ${tx.phone || ''} ${tx.note || ''} ${tx.service}`.toLowerCase();
                         if (!hay.includes(keyword)) return false;
@@ -2647,7 +2956,7 @@
 
         function resetFilters() {
             document.getElementById('filter-search').value = '';
-            document.getElementById('filter-month').value = '';
+            document.getElementById('filter-month').value = getCurrentYM();
             document.getElementById('filter-service').value = '';
             document.getElementById('filter-status').value = '';
             renderTransactionsTable();
@@ -2656,11 +2965,18 @@
         async function togglePaymentStatus(id) {
             const tx = transactions.find(t => t.id === id);
             if (!tx) return;
-            if (!canEditTransaction(tx)) {
-                showToast('Đơn hàng đã qua ngày, Nhân viên không được phép thay đổi trạng thái. Vui lòng chuyển sang Admin!', 'error');
+            const txPaymentDate = normalizeDateStr(tx.date || '', '');
+            const isPastDue = !!txPaymentDate && txPaymentDate < getTodayYMD();
+            const currentStatus = normalizePaymentStatus(tx.status);
+            if (!isAdmin() && isPastDue && currentStatus === 'Đã thanh toán') {
+                showToast('Đơn ngày cũ đã thanh toán không được phép chỉnh sửa.', 'error');
                 return;
             }
-            tx.status = tx.status === 'Đã thanh toán' ? 'Chờ thanh toán' : 'Đã thanh toán';
+            if (!isAdmin() && !canEditTransaction(tx)) {
+                showToast('Nhân viên chỉ được thay đổi trạng thái của đơn trong ngày hoặc đơn Chờ TT ngày cũ.', 'error');
+                return;
+            }
+            tx.status = currentStatus === 'Đã thanh toán' ? 'Chờ thanh toán' : 'Đã thanh toán';
             refreshAllViews();
             showToast(`Đã chuyển sang trạng thái: ${tx.status}`);
             await pushCloudAction('update', { item: tx });
@@ -2718,10 +3034,11 @@
             emptyState.classList.add('hidden');
 
             tbody.innerHTML = list.map(tx => {
-                const isPaid = tx.status === 'Đã thanh toán';
+                const isPaid = normalizePaymentStatus(tx.status) === 'Đã thanh toán';
                 const editable = canEditTransaction(tx);
+                const staffCanChangeOldStatus = !adminMode && normalizePaymentStatus(tx.status) === 'Chờ thanh toán' && !!normalizeDateStr(tx.date || '', '') && normalizeDateStr(tx.date || '', '') < getTodayYMD();
 
-                const statusBtn = editable
+                const statusBtn = (editable || staffCanChangeOldStatus)
                     ? (isPaid
                         ? `<button onclick="togglePaymentStatus('${tx.id}')" title="Nhấn để đổi sang Chờ thanh toán" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/80 hover:bg-emerald-100 transition cursor-pointer">
                             <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Đã TT
@@ -2738,13 +3055,14 @@
                            </span>`);
 
                 const dotColor = getServiceColor(tx.service);
-                const srvCfg = getServiceConfigByName(tx.service);
+                const srvCfg = getServiceConfigByName(String(tx.service || '').split(' + ')[0]);
                 const unitLabel = srvCfg ? srvCfg.unit : 'kg';
                 const weightText = tx.weight && unitLabel !== 'đơn' ? `<span class="text-slate-400">• ${tx.weight} ${unitLabel}</span>` : '';
                 const customerName = tx.customerName || 'Khách lẻ';
                 const phoneDisplay = tx.phone ? `<span class="inline-flex items-center gap-1 text-xs text-slate-500"><i data-lucide="phone" class="w-3 h-3 text-slate-400"></i>${tx.phone}</span>` : '';
 
-                const editBtnDesktop = editable
+                const actionUnlocked = editable || staffCanChangeOldStatus;
+                const editBtnDesktop = actionUnlocked
                     ? `<button onclick="editTransaction('${tx.id}')" title="Chỉnh sửa" class="p-1.5 rounded-lg text-slate-400 hover:text-brand-600 hover:bg-brand-50 transition">
                         <i data-lucide="pencil" class="w-4 h-4"></i>
                        </button>`
@@ -2764,17 +3082,29 @@
                             <div class="font-semibold text-slate-800 truncate" title="${customerName}">${customerName}</div>
                             <div class="flex flex-col gap-0.5 mt-0.5">
                                 ${phoneDisplay}
+                                ${tx.note ? `<span class="text-[11px] text-slate-500 truncate" title="${tx.note}">Ghi chú: ${tx.note}</span>` : ''}
                             </div>
                         </td>
                         <td class="py-3 px-2.5 whitespace-nowrap text-xs">
                             <div class="text-slate-700 font-medium" title="Ngày nhận đồ">Nhận: ${formatDateVN(tx.receivedDate || tx.date)}</div>
                             <div class="text-slate-400 mt-0.5" title="Ngày thanh toán">TT: ${formatDateVN(tx.date)}</div>
                         </td>
-                        <td class="py-3 px-2.5 whitespace-nowrap">
-                            <div class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-700">
-                                <span class="w-2 h-2 rounded-full shrink-0" style="background-color: ${dotColor}"></span>
-                                <span>${tx.service}</span>
-                                ${weightText}
+                        <td class="py-2 px-2.5 align-top">
+                            <div class="space-y-1 text-[11px] leading-snug">
+                                ${(Array.isArray(tx.lineItems) && tx.lineItems.length ? tx.lineItems : [{service: tx.service || '', quantity: tx.weight || '', unit: unitLabel, unitPrice: 0}]).map((line, lineIndex) => {
+                                    const lineName = line.service || '';
+                                    const lineUnit = line.unit || 'kg';
+                                    const lineQty = Number(line.quantity ?? line.qty ?? 0);
+                                    const linePrice = Number(line.unitPrice ?? line.price ?? 0);
+                                    const hasDetail = linePrice > 0 || lineQty > 0;
+                                    return `<div class="flex items-start gap-1.5 min-w-0">
+                                        <span class="w-1.5 h-1.5 rounded-full shrink-0 mt-1" style="background-color: ${getServiceColor(lineName)}"></span>
+                                        <div class="min-w-0 flex-1">
+                                            <div class="font-semibold text-slate-700 break-words" title="${lineName}">${lineName}</div>
+                                            ${hasDetail ? `<div class="text-[10px] text-slate-500">${lineQty ? `${lineQty} ${lineUnit}` : ''}${lineQty && linePrice ? ' × ' : ''}${linePrice ? `${formatVND(linePrice)} / ${lineUnit}` : ''}</div>` : ''}
+                                        </div>
+                                    </div>`;
+                                }).join('')}
                             </div>
                         </td>
                         <td class="py-3 px-2.5 whitespace-nowrap">
@@ -2798,10 +3128,11 @@
             }).join('');
 
             mobileList.innerHTML = list.map(tx => {
-                const isPaid = tx.status === 'Đã thanh toán';
+                const isPaid = normalizePaymentStatus(tx.status) === 'Đã thanh toán';
                 const editable = canEditTransaction(tx);
+                const staffCanChangeOldStatus = !isAdmin() && normalizePaymentStatus(tx.status) === 'Chờ thanh toán' && !!normalizeDateStr(tx.date || '', '') && normalizeDateStr(tx.date || '', '') < getTodayYMD();
 
-                const statusBadge = editable
+                const statusBadge = (editable || staffCanChangeOldStatus)
                     ? (isPaid
                         ? `<button onclick="togglePaymentStatus('${tx.id}')" class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">Đã thanh toán</button>`
                         : `<button onclick="togglePaymentStatus('${tx.id}')" class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200">Chờ thanh toán</button>`)
@@ -2809,11 +3140,12 @@
                         ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50/60 text-emerald-700/80 border border-emerald-200/60">Đã thanh toán</span>`
                         : `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50/60 text-amber-700/80 border border-amber-200/60">Chờ thanh toán</span>`);
 
-                const srvCfg = getServiceConfigByName(tx.service);
+                const srvCfg = getServiceConfigByName(String(tx.service || '').split(' + ')[0]);
                 const unitLabel = srvCfg ? srvCfg.unit : 'kg';
                 const customerName = tx.customerName || 'Khách lẻ';
 
-                const editBtnMobile = editable
+                const actionUnlocked = editable || staffCanChangeOldStatus;
+                const editBtnMobile = actionUnlocked
                     ? `<button onclick="editTransaction('${tx.id}')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium text-slate-600 bg-slate-100 hover:bg-brand-50 hover:text-brand-700">
                         <i data-lucide="pencil" class="w-3.5 h-3.5"></i> Sửa
                        </button>`
@@ -2839,7 +3171,8 @@
                                     Nhận: ${formatDateVN(tx.receivedDate || tx.date)} • TT: ${formatDateVN(tx.date)}
                                 </div>
                                 <div class="text-xs font-medium text-slate-700 mt-0.5">
-                                    ${tx.service} ${tx.weight && unitLabel !== 'đơn' ? `(${tx.weight} ${unitLabel})` : ''}
+                                    ${String(tx.service || '').replace(/ \+ /g, ', ')} ${tx.weight ? `(${tx.weight} ${unitLabel})` : ''}
+                                    ${tx.note ? `<div class="text-[11px] text-slate-500 mt-0.5">Ghi chú: ${tx.note}</div>` : ''}
                                 </div>
                             </div>
                             <div class="text-right shrink-0">
@@ -2860,6 +3193,50 @@
             }).join('');
 
             renderIcons();
+        }
+
+        function renderTopCustomersReport() {
+            const tbody = document.getElementById('top-customers-body');
+            const empty = document.getElementById('top-customers-empty');
+            if (!tbody || !empty) return;
+            const selectedYM = document.getElementById('dashboard-month-select')?.value || getCurrentYM();
+            const scopedTransactions = transactions.filter(tx => tx.date && String(tx.date).startsWith(selectedYM));
+            const customers = new Map();
+
+            scopedTransactions.forEach(tx => {
+                const name = String(tx.customerName || 'Khách lẻ').trim() || 'Khách lẻ';
+                const phone = String(tx.phone || '').trim();
+                const key = `${name.toLocaleLowerCase('vi')}|${phone}`;
+                if (!customers.has(key)) customers.set(key, { name, phone, count: 0, amount: 0, latest: '' });
+                const customer = customers.get(key);
+                customer.count += 1;
+                customer.amount += Number(tx.amount || 0);
+                const orderDate = normalizeDateStr(tx.date || tx.receivedDate, '');
+                if (orderDate > customer.latest) customer.latest = orderDate;
+            });
+
+            const ranked = Array.from(customers.values())
+                .sort((a, b) => b.count - a.count || b.amount - a.amount || a.name.localeCompare(b.name, 'vi'))
+                .slice(0, 10);
+
+            if (!ranked.length) {
+                tbody.innerHTML = '';
+                empty.classList.remove('hidden');
+                return;
+            }
+            empty.classList.add('hidden');
+            const safe = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+            tbody.innerHTML = ranked.map((customer, index) => `
+                <tr class="hover:bg-slate-50/80">
+                    <td class="px-3 py-3 text-xs font-bold ${index < 3 ? 'text-amber-600' : 'text-slate-400'}">${index + 1}</td>
+                    <td class="px-3 py-3">
+                        <div class="font-semibold text-slate-800">${safe(customer.name)}</div>
+                        ${customer.phone ? `<div class="text-[11px] text-slate-400 mt-0.5">${safe(customer.phone)}</div>` : ''}
+                    </td>
+                    <td class="px-3 py-3 text-center"><span class="inline-flex min-w-8 justify-center px-2 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-bold">${customer.count}</span></td>
+                    <td class="px-3 py-3 text-right font-semibold text-slate-700 whitespace-nowrap">${formatVND(customer.amount)}</td>
+                    <td class="px-3 py-3 text-right text-xs text-slate-500 whitespace-nowrap">${customer.latest ? formatDateVN(customer.latest) : '—'}</td>
+                </tr>`).join('');
         }
 
         // ==========================================
@@ -3024,8 +3401,9 @@
         async function toggleExpenseStatus(id) {
             const exp = expenses.find(e => e.id === id);
             if (!exp) return;
-            if (!canEditExpense(exp)) {
-                showToast('Khoản chi đã qua ngày, Nhân viên không được phép thay đổi trạng thái. Vui lòng chuyển sang Admin!', 'error');
+            const expDate = normalizeDateStr(exp.date || '', '');
+            if (!isAdmin() && !canEditExpense(exp) && !(expDate && expDate < getTodayYMD())) {
+                showToast('Nhân viên chỉ được thay đổi trạng thái khoản chi trong ngày hoặc ngày cũ.', 'error');
                 return;
             }
             exp.status = exp.status === 'Đã thanh toán' ? 'Chờ thanh toán' : 'Đã thanh toán';
@@ -3074,9 +3452,10 @@
             tbody.innerHTML = list.map(exp => {
                 const isPaid = exp.status === 'Đã thanh toán';
                 const editable = canEditExpense(exp);
+                const canChangeStatus = editable || (!isAdmin() && !!normalizeDateStr(exp.date || '', '') && normalizeDateStr(exp.date || '', '') < getTodayYMD());
                 const catColor = getExpenseCategoryColor(exp.category);
 
-                const statusBtn = editable
+                const statusBtn = canChangeStatus
                     ? (isPaid
                         ? `<button onclick="toggleExpenseStatus('${exp.id}')" title="Nhấn để đổi sang Chờ thanh toán" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/80 hover:bg-emerald-100 transition cursor-pointer">
                             <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Đã chi
@@ -3143,9 +3522,10 @@
             mobileList.innerHTML = list.map(exp => {
                 const isPaid = exp.status === 'Đã thanh toán';
                 const editable = canEditExpense(exp);
+                const canChangeStatus = editable || (!isAdmin() && !!normalizeDateStr(exp.date || '', '') && normalizeDateStr(exp.date || '', '') < getTodayYMD());
                 const catColor = getExpenseCategoryColor(exp.category);
 
-                const statusBadge = editable
+                const statusBadge = canChangeStatus
                     ? (isPaid
                         ? `<button onclick="toggleExpenseStatus('${exp.id}')" class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">Đã thanh toán</button>`
                         : `<button onclick="toggleExpenseStatus('${exp.id}')" class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200">Chờ thanh toán</button>`)
@@ -3218,7 +3598,7 @@
             const headers = [
                 'Đơn vị', 'Tên khách hàng', 'Số điện thoại', 'Ngày nhận',
                 'Ngày thanh toán', 'Loại dịch vụ', 'Số lượng / Khối lượng',
-                'Đơn vị tính', 'Tiền trước chiết khấu (VNĐ)', 'Chiết khấu (%)', 'Thành tiền sau chiết khấu (VNĐ)', 'Phương thức', 'Trạng thái', 'Ghi chú'
+                'Đơn vị tính', 'Tổng tiền dịch vụ (VNĐ)', 'Chiết khấu (%)', 'Thành tiền sau chiết khấu (VNĐ)', 'Phương thức', 'Trạng thái', 'Ghi chú'
             ];
 
             const rows = list.map(t => {
@@ -3346,6 +3726,7 @@
                 renderTrendChart();
                 renderServiceChart();
                 renderExpenseChart();
+                renderTopCustomersReport();
             }
             renderTransactionsTable();
             renderExpensesTable();
@@ -3357,6 +3738,7 @@
             document.getElementById('tx-date').value = lastKnownTodayYMD;
             document.getElementById('cost-date').value = lastKnownTodayYMD;
             document.getElementById('dashboard-month-select').value = getCurrentYM();
+            document.getElementById('filter-month').value = getCurrentYM();
 
             document.getElementById('dashboard-month-select').addEventListener('change', updateDashboard);
             document.getElementById('filter-search').addEventListener('input', renderTransactionsTable);
@@ -3369,11 +3751,46 @@
             document.getElementById('cost-filter-category').addEventListener('change', renderExpensesTable);
             document.getElementById('cost-filter-status').addEventListener('change', renderExpensesTable);
 
+            let hasExistingAuth = false;
             const savedSessionRole = sessionStorage.getItem(USER_ROLE_STORAGE_KEY);
-            currentUserRole = savedSessionRole === 'admin' ? 'admin' : 'staff';
+            let persistedAccount = null;
+            try {
+                persistedAccount = JSON.parse(localStorage.getItem(PERSIST_LOGIN_STORAGE_KEY) || 'null');
+            } catch (e) {
+                persistedAccount = null;
+            }
+
+            let needsAdminReauth = false;
+            if (savedSessionRole === 'admin' && !sessionStorage.getItem(ADMIN_TOKEN_STORAGE_KEY)) {
+                currentUserRole = 'staff';
+                hasExistingAuth = false;
+                needsAdminReauth = true;
+            } else if (savedSessionRole === 'admin' || savedSessionRole === 'staff') {
+                currentUserRole = savedSessionRole;
+                activeStaffDisplayName = (persistedAccount && persistedAccount.role === 'staff') ? (persistedAccount.staffName || '') : '';
+                hasExistingAuth = true;
+            } else if (persistedAccount && (persistedAccount.role === 'admin' || persistedAccount.role === 'staff')) {
+                if (persistedAccount.role === 'admin' && !sessionStorage.getItem(ADMIN_TOKEN_STORAGE_KEY)) {
+                    currentUserRole = 'staff';
+                    needsAdminReauth = true;
+                } else {
+                    currentUserRole = persistedAccount.role;
+                    activeStaffDisplayName = persistedAccount.staffName || '';
+                    sessionStorage.setItem(USER_ROLE_STORAGE_KEY, currentUserRole);
+                    hasExistingAuth = true;
+                }
+            } else {
+                currentUserRole = 'staff';
+            }
+
+            if (hasExistingAuth && currentUserRole === 'staff') {
+                try { activeStaffSession = JSON.parse(sessionStorage.getItem(STAFF_SESSION_STORAGE_KEY) || 'null'); } catch (_) { activeStaffSession = null; }
+                if (!activeStaffSession || !activeStaffSession.sessionId) startStaffSession(activeStaffDisplayName);
+            }
 
             loadServices();
             renderServiceDropdowns();
+            if (!document.querySelector('#service-lines .service-line')) addServiceLine();
             renderExpenseCategoryDropdowns();
             loadData();
             applyRolePermissions();
@@ -3396,6 +3813,10 @@
                     renderExpensesTable();
                 }
             }, 30000);
+
+            if (!hasExistingAuth) {
+                openAccountLoginModal(needsAdminReauth ? 'admin' : 'staff');
+            }
 
             await syncFromCloud(false);
         });
