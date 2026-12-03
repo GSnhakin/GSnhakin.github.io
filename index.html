@@ -49,7 +49,6 @@
 
     <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-    <!-- Modal Xác nhận -->
     <div id="confirm-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
         <div class="bg-white rounded-2xl shadow-xl max-w-md w-full p-6 transform transition-all">
             <div class="flex items-center gap-3 text-amber-600 mb-3">
@@ -66,7 +65,6 @@
         </div>
     </div>
 
-    <!-- Modal Đăng nhập tài khoản (Vào thẳng Nhân viên hoặc Admin) -->
     <div id="admin-pin-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
         <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 transform transition-all">
             <div class="flex items-center justify-between pb-4 border-b border-slate-100">
@@ -84,7 +82,6 @@
                 </button>
             </div>
 
-            <!-- Chọn vai trò đăng nhập -->
             <div class="mt-4 grid grid-cols-2 gap-2.5">
                 <button type="button" id="login-choice-staff" onclick="selectLoginAccountType('staff')" class="flex flex-col items-start gap-1.5 p-3.5 rounded-xl border-2 border-brand-500 bg-brand-50/60 text-left transition cursor-pointer">
                     <div class="flex items-center justify-between w-full">
@@ -94,7 +91,7 @@
                         <span id="login-staff-check" class="text-[11px] font-bold text-brand-700 bg-white px-2 py-0.5 rounded-full border border-brand-200">Đang chọn</span>
                     </div>
                     <div class="font-bold text-sm text-slate-800 mt-1">Tài khoản Nhân viên</div>
-                    <p class="text-[11px] text-slate-500 leading-snug">Tạo đơn, sửa đơn trong ngày & đơn Chờ TT</p>
+                    <p class="text-[11px] text-slate-500 leading-snug">Tạo đơn, sửa đơn trong ngày</p>
                 </button>
 
                 <button type="button" id="login-choice-admin" onclick="selectLoginAccountType('admin')" class="flex flex-col items-start gap-1.5 p-3.5 rounded-xl border-2 border-slate-200 bg-slate-50/60 hover:border-amber-300 text-left transition cursor-pointer">
@@ -109,7 +106,6 @@
                 </button>
             </div>
 
-            <!-- Form đăng nhập Nhân viên -->
             <form id="staff-login-form" class="mt-4 space-y-3.5">
                 <div>
                     <label for="staff-name-input" class="block text-xs font-semibold text-slate-700 mb-1.5">Tên nhân viên trực ca <span class="text-slate-400 font-normal">(tùy chọn)</span></label>
@@ -127,7 +123,6 @@
                 </button>
             </form>
 
-            <!-- Form đăng nhập Admin -->
             <form id="admin-pin-form" class="hidden mt-4 space-y-3.5">
                 <div>
                     <div class="flex items-center justify-between mb-1.5">
@@ -137,14 +132,13 @@
                             <span>Quên mã PIN?</span>
                         </button>
                     </div>
-                    <input type="password" id="admin-pin-input" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required placeholder="••••••" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-center text-lg font-bold tracking-[0.4em] text-slate-800 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500 transition">
+                    <input type="password" id="admin-pin-input" inputmode="numeric" autocomplete="off" maxlength="6" pattern="[0-9]{6}" required placeholder="••••••" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-center text-lg font-bold tracking-[0.4em] text-slate-800 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500 transition">
                     <p class="text-[11px] text-slate-500 mt-2 flex items-center gap-1.5 bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-200/70">
                         <i data-lucide="info" class="w-3.5 h-3.5 text-amber-600 shrink-0"></i>
                         <span>PIN gồm đúng <strong>6 chữ số</strong>, đồng bộ trên <strong class="text-slate-700">CauHinh_Admin</strong></span>
                     </p>
                 </div>
 
-                <!-- Thông báo trạng thái gửi email reset PIN -->
                 <div id="reset-pin-feedback" class="hidden text-xs p-3 rounded-xl border leading-relaxed"></div>
 
                 <div class="flex items-center justify-between text-xs text-slate-600 bg-slate-50 px-3 py-2 rounded-xl border border-slate-200/70">
@@ -162,7 +156,6 @@
         </div>
     </div>
 
-    <!-- Modal Cấu hình danh sách Loại dịch vụ & Đơn giá (Chỉ Admin) -->
     <div id="service-config-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
         <div class="bg-white rounded-2xl shadow-xl max-w-2xl w-full p-4 sm:p-5 transform transition-all flex flex-col max-h-[94vh]">
             <div class="flex items-center justify-between pb-3 border-b border-slate-100">
@@ -210,7 +203,6 @@
             </div>
             <div class="mt-1.5 flex-1 overflow-y-auto pr-1 space-y-1.5" id="service-config-list"></div>
 
-            <!-- Khu vực bảo mật Admin: Đổi PIN & Email nhận khôi phục PIN -->
             <div class="mt-2.5 pt-2.5 border-t border-slate-100 space-y-2">
                 <form id="change-pin-form" class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-amber-50/60 border border-amber-200/70 px-3.5 py-2.5 rounded-xl">
                     <div class="flex items-center gap-2 text-xs text-amber-900">
@@ -247,7 +239,6 @@
         </div>
     </div>
 
-    <!-- Modal thông tin chi tiết thành phần cần giặt -->
     <div id="service-components-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-[60] hidden items-center justify-center p-4">
         <div class="bg-white rounded-2xl shadow-xl max-w-md w-full p-5">
             <div class="flex items-center justify-between pb-3 border-b border-slate-100">
@@ -266,10 +257,9 @@
         </div>
     </div>
 
-    <!-- Header -->
     <header class="bg-white border-b border-slate-200/80 sticky top-0 z-30 shadow-sm">
         <div class="w-full px-3 sm:px-5 xl:px-6 h-16 flex items-center justify-between gap-2">
-            <!-- Brand (không bị ép xuống dòng) -->
+            
             <div class="flex items-center gap-2.5 shrink-0">
                 <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center text-white shadow-md shadow-brand-500/20 shrink-0">
                     <i data-lucide="washing-machine" class="w-5 h-5 sm:w-6 sm:h-6"></i>
@@ -285,9 +275,8 @@
                 </div>
             </div>
 
-            <!-- Action & Nav Bar -->
             <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                <!-- Navigation Desktop: Bảng kê | Chi phí (Admin) | Report (Admin) -->
+                
                 <nav id="desktop-main-nav" class="hidden md:flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200/60 shrink-0">
                     <button id="tab-btn-bangke" onclick="switchTab('bangke')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-brand-700 shadow-sm transition cursor-pointer whitespace-nowrap">
                         <i data-lucide="clipboard-list" class="w-4 h-4"></i>
@@ -303,7 +292,6 @@
                     </button>
                 </nav>
 
-                <!-- Hiển thị tài khoản đang đăng nhập + Nút Đổi tài khoản / Đăng nhập -->
                 <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200/80 shrink-0">
                     <div id="active-account-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-800 shadow-sm whitespace-nowrap">
                         <i id="active-account-icon" data-lucide="user" class="w-3.5 h-3.5 text-brand-600"></i>
@@ -342,7 +330,6 @@
             </div>
         </div>
 
-        <!-- Navigation Mobile: Bảng kê | Chi phí (Admin) | Report (Admin) -->
         <div id="mobile-main-nav" class="md:hidden border-t border-slate-100 bg-slate-50/80 px-4 py-2 flex items-center justify-between gap-2">
             <div id="mobile-nav-grid" class="grid grid-cols-1 w-full bg-slate-200/70 p-1 rounded-xl">
                 <button id="tab-btn-bangke-mobile" onclick="switchTab('bangke')" class="flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-brand-700 shadow-sm transition">
@@ -363,7 +350,6 @@
 
     <main class="flex-1 w-full max-w-none mx-auto px-3 sm:px-4 xl:px-5 py-4 sm:py-6">
 
-        <!-- TAB 1: BẢNG KÊ -->
         <div id="view-bangke" class="space-y-6">
             <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 xl:gap-5 items-start">
 
@@ -487,7 +473,7 @@
                                 </h2>
                                 <p class="text-xs text-slate-500 mt-0.5 flex items-center gap-1.5">
                                     <span>Quyền hiện tại:</span>
-                                    <span class="role-banner-text font-semibold text-brand-700">Nhân viên (Sửa đơn trong ngày và đơn Chờ TT ngày cũ)</span>
+                                    <span class="role-banner-text font-semibold text-brand-700">Nhân viên (Chỉ sửa đơn trong ngày)</span>
                                 </p>
                             </div>
                             <div class="text-xs font-medium text-slate-600 bg-slate-100 px-3 py-1.5 rounded-xl self-start sm:self-auto">
@@ -554,11 +540,9 @@
             </section>
         </div>
 
-        <!-- TAB 2: CHI PHÍ -->
         <div id="view-chiphi" class="hidden space-y-6">
             <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 xl:gap-5 items-start">
 
-                <!-- Form nhập / chỉnh sửa khoản chi (3 cột trên desktop) -->
                 <div id="cost-form-card" class="lg:col-span-3 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm lg:sticky lg:top-24">
                     <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
                         <div class="flex items-center gap-2.5">
@@ -640,7 +624,6 @@
                     </form>
                 </div>
 
-                <!-- Bảng danh sách chi phí (9 cột trên desktop) -->
                 <div class="lg:col-span-9 bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden flex flex-col">
                     <div class="p-5 sm:p-6 border-b border-slate-100 space-y-4">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -724,7 +707,6 @@
             </section>
         </div>
 
-        <!-- TAB 3: REPORT -->
         <div id="view-report" class="hidden space-y-6 sm:space-y-8">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm">
                 <div class="flex items-center gap-2.5">
@@ -742,9 +724,8 @@
                 </div>
             </div>
 
-            <!-- 4 Thẻ KPI Tài chính & Vận hành -->
             <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-                <!-- Thẻ 1: Doanh thu tháng này -->
+                
                 <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md transition relative overflow-hidden">
                     <div class="flex items-start justify-between">
                         <div>
@@ -766,7 +747,6 @@
                     </div>
                 </div>
 
-                <!-- Thẻ 2: Tổng chi phí tháng này -->
                 <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md transition relative overflow-hidden">
                     <div class="flex items-start justify-between">
                         <div>
@@ -787,7 +767,6 @@
                     </div>
                 </div>
 
-                <!-- Thẻ 3: Lợi nhuận ròng tháng này -->
                 <div id="stat-profit-card" class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md transition relative overflow-hidden">
                     <div class="flex items-start justify-between">
                         <div>
@@ -807,7 +786,6 @@
                     </div>
                 </div>
 
-                <!-- Thẻ 4: Tổng tích lũy toàn kỳ (Thu - Chi - Lợi nhuận) -->
                 <div class="bg-gradient-to-br from-brand-600 to-brand-800 rounded-2xl p-5 text-white shadow-md shadow-brand-600/15">
                     <div class="flex items-start justify-between">
                         <div>
@@ -831,7 +809,6 @@
                 </div>
             </section>
 
-            <!-- Biểu đồ xu hướng Thu - Chi - Lợi nhuận -->
             <section class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm flex flex-col">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
                     <div>
@@ -851,9 +828,8 @@
                 </div>
             </section>
 
-            <!-- Hai biểu đồ cơ cấu: Cơ cấu Doanh thu dịch vụ & Cơ cấu Danh mục Chi phí -->
             <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <!-- Cơ cấu Doanh thu theo loại dịch vụ -->
+                
                 <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm flex flex-col">
                     <div class="flex items-center justify-between gap-2 mb-4">
                         <div>
@@ -877,7 +853,6 @@
                     <div id="service-legend" class="mt-4 pt-3 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs"></div>
                 </div>
 
-                <!-- Cơ cấu Chi phí theo danh mục -->
                 <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm flex flex-col">
                     <div class="flex items-center justify-between gap-2 mb-4">
                         <div>
@@ -902,7 +877,6 @@
                 </div>
             </section>
 
-            <!-- Top khách hàng theo số lần sử dụng dịch vụ -->
             <section class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
                     <div>
@@ -1005,9 +979,7 @@
             if (!tx) return false;
             const today = getTodayYMD();
             const txDate = normalizeDateStr(tx.date || tx.receivedDate, '');
-            const isPast = !!txDate && txDate < today;
-            const isPending = normalizePaymentStatus(tx.status) === 'Chờ thanh toán';
-            return txDate === today || (isPast && isPending);
+            return txDate === today;
         }
 
         function canEditExpense(exp) {
@@ -1026,7 +998,6 @@
         function sendStaffSessionAction(action, payload) {
             if (!isScriptConfigured()) return;
             const body = JSON.stringify({ action, shop: DEFAULT_SHOP_NAME, ...payload });
-            // text/plain avoids a CORS preflight against the Apps Script web app.
             fetch(SCRIPT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body, keepalive: true })
                 .catch(err => console.warn('Không ghi được lịch sử phiên nhân viên:', err));
         }
@@ -1163,7 +1134,6 @@
             modal.classList.remove('flex');
         }
 
-        // XỬ LÝ QUÊN MÃ PIN -> GỬI PIN MỚI VỀ EMAIL ADMIN
         async function handleForgotAdminPin() {
             const btn = document.getElementById('forgot-pin-btn');
             const feedback = document.getElementById('reset-pin-feedback');
@@ -1233,33 +1203,52 @@
             showToast(`Đã đăng nhập tài khoản Nhân viên${staffName ? ` (${staffName})` : ''}!`);
         });
 
+        // Chỉ cho nhập chữ số, giữ nguyên số 0 ở đầu mã PIN.
+        const adminPinInput = document.getElementById('admin-pin-input');
+        if (adminPinInput) {
+            adminPinInput.addEventListener('input', function() {
+                this.value = this.value.replace(/[^0-9]/g, '').slice(0, 6);
+            });
+        }
+
         document.getElementById('admin-pin-form').addEventListener('submit', async function(e) {
             e.preventDefault();
-            const enteredPin = document.getElementById('admin-pin-input').value.trim();
-            const remember = document.getElementById('remember-admin-checkbox').checked;
-            let verified = false;
-
-            if (isScriptConfigured()) {
-                try {
-                    const result = await luuDuLieu({ action: 'verify_admin_pin', pin: enteredPin });
-                    if (result && result.verified && result.token) {
-                        sessionStorage.setItem(ADMIN_TOKEN_STORAGE_KEY, result.token);
-                        verified = true;
-                    }
-                } catch (err) {
-                    console.error('Không xác minh được PIN trên máy chủ:', err);
-                }
-            } else {
-                verified = enteredPin === getAdminPin();
+            const form = this;
+            const button = form.querySelector('button[type="submit"]');
+            const input = document.getElementById('admin-pin-input');
+            const pin = input.value.trim();
+            if (!/^\d{6}$/.test(pin)) {
+                showToast('Mã PIN phải gồm đúng 6 chữ số!', 'error');
+                input.focus();
+                return;
             }
-
-            if (verified) {
-                completeAccountLogin('admin', '', remember);
+            if (button.disabled) return;
+            const original = button.innerHTML;
+            button.disabled = true;
+            button.innerHTML = '<span>Đang xác thực...</span>';
+            try {
+                let token = '';
+                if (isScriptConfigured()) {
+                    const result = await luuDuLieu({ action: 'verify_admin_pin', pin });
+                    if (!result || result.ok !== true || result.verified !== true || !result.token) {
+                        throw new Error(result?.error || 'Mã PIN không chính xác hoặc Apps Script chưa được cập nhật phiên bản mới.');
+                    }
+                    token = result.token;
+                    sessionStorage.setItem(ADMIN_TOKEN_STORAGE_KEY, token);
+                } else if (pin !== getAdminPin()) {
+                    throw new Error('Mã PIN Admin không chính xác!');
+                }
+                completeAccountLogin('admin', '', document.getElementById('remember-admin-checkbox').checked);
                 closeAdminPinModal();
-                showToast('Đăng nhập tài khoản Admin thành công! Đã mở khóa đầy đủ chức năng.');
-            } else {
-                showToast(isScriptConfigured() ? 'Mã PIN Admin không chính xác hoặc máy chủ không phản hồi!' : 'Mã PIN Admin không chính xác!', 'error');
-                document.getElementById('admin-pin-input').select();
+                showToast('Đăng nhập Admin thành công!');
+            } catch (err) {
+                sessionStorage.removeItem(ADMIN_TOKEN_STORAGE_KEY);
+                showToast(err.message || 'Không thể xác thực Admin. Vui lòng thử lại.', 'error');
+                input.select();
+            } finally {
+                button.disabled = false;
+                button.innerHTML = original;
+                renderIcons(button);
             }
         });
 
@@ -1298,7 +1287,7 @@
                 if (badgeName) badgeName.textContent = activeStaffDisplayName ? `NV: ${activeStaffDisplayName}` : 'Nhân viên';
                 if (mobileNavGrid) mobileNavGrid.className = 'grid grid-cols-1 w-full bg-slate-200/70 p-1 rounded-xl';
                 banners.forEach(b => {
-                    b.textContent = 'Nhân viên (Sửa đơn trong ngày và đơn Chờ TT ngày cũ)';
+                    b.textContent = 'Nhân viên (Chỉ sửa đơn trong ngày)';
                     b.className = 'role-banner-text font-semibold text-brand-700';
                 });
                 if (activeTab !== 'bangke') {
@@ -1834,15 +1823,21 @@
             }
 
             try {
-                setAdminPin(newPin);
-                input.value = '';
                 if (isScriptConfigured()) {
                     const res = await pushCloudAction('update_pin', { newPin: newPin });
-                    if (!res) throw new Error('Không thể đồng bộ PIN lên Google Sheets.');
-                    showToast('Đã cập nhật & đồng bộ mã PIN Admin lên CauHinh_Admin!');
+                    if (!res || res.ok === false) {
+                        throw new Error('Không thể đồng bộ PIN lên Google Sheets. PIN cũ vẫn được giữ nguyên.');
+                    }
+                    setAdminPin(newPin);
+                    input.value = '';
+                    showToast('Đã cập nhật & xác nhận đồng bộ mã PIN Admin lên CauHinh_Admin!');
                 } else {
-                    showToast('Đã cập nhật mã PIN Admin thành công!');
+                    setAdminPin(newPin);
+                    input.value = '';
+                    showToast('Đã cập nhật mã PIN Admin trên thiết bị. Chưa kết nối Google Sheets.');
                 }
+            } catch (err) {
+                showToast(err.message || 'Không thể cập nhật mã PIN Admin.', 'error');
             } finally {
                 if (submitBtn) {
                     submitBtn.disabled = false;
@@ -1887,7 +1882,6 @@
             }
         });
 
-        // CHUYỂN TAB: 'bangke' | 'chiphi' | 'report'
         function switchTab(tabName) {
             if (!isAdmin() && (tabName === 'chiphi' || tabName === 'report')) {
                 tabName = 'bangke';
@@ -2145,8 +2139,6 @@
             try {
                 let resJson = await taiDuLieu();
 
-                // One-time migration: merge this browser's legacy local records into Sheets
-                // before replacing localStorage with the cloud snapshot.
                 if (localStorage.getItem(INITIAL_CLOUD_IMPORT_KEY) !== 'done') {
                     const cloudTx = extractTransactionsList(resJson) || [];
                     const cloudExp = extractExpensesList(resJson) || [];
@@ -2174,7 +2166,6 @@
                     saveServicesLocalOnly();
                     renderServiceDropdowns();
                 }
-
 
                 const remoteList = extractTransactionsList(resJson);
                 if (Array.isArray(remoteList)) {
@@ -2288,9 +2279,6 @@
             modal.classList.add('flex');
         }
 
-        // ==========================================
-        // CẬP NHẬT DASHBOARD & BÁO CÁO TÀI CHÍNH (THU - CHI - LỢI NHUẬN)
-        // ==========================================
         function updateDashboard() {
             const selectedYM = document.getElementById('dashboard-month-select').value || getCurrentYM();
             const [selYear, selMonth] = selectedYM.split('-').map(Number);
@@ -2298,7 +2286,6 @@
             const prevDate = new Date(selYear, selMonth - 2, 1);
             const prevYM = `${prevDate.getFullYear()}-${String(prevDate.getMonth() + 1).padStart(2, '0')}`;
 
-            // Dữ liệu Doanh thu kỳ chọn & kỳ trước
             const monthTxs = transactions.filter(t => t.date && t.date.startsWith(selectedYM));
             const prevMonthTxs = transactions.filter(t => t.date && t.date.startsWith(prevYM));
 
@@ -2309,7 +2296,6 @@
             const monthWeight = monthTxs.reduce((sum, t) => sum + Number(t.weight || 0), 0);
             const unpaidCount = monthTxs.filter(t => t.status === 'Chờ thanh toán').length;
 
-            // Dữ liệu Chi phí kỳ chọn & kỳ trước
             const monthExps = expenses.filter(e => e.date && e.date.startsWith(selectedYM));
             const prevMonthExps = expenses.filter(e => e.date && e.date.startsWith(prevYM));
 
@@ -2317,16 +2303,13 @@
             const prevMonthExpenseTotal = prevMonthExps.reduce((sum, e) => sum + Number(e.amount || 0), 0);
             const expenseUnpaidCount = monthExps.filter(e => e.status === 'Chờ thanh toán').length;
 
-            // Lợi nhuận ròng tháng chọn
             const monthProfit = monthRevenue - monthExpenseTotal;
             const profitMargin = monthRevenue > 0 ? ((monthProfit / monthRevenue) * 100) : (monthExpenseTotal > 0 ? -100 : 0);
 
-            // Toàn kỳ
             const allRevenue = transactions.reduce((sum, t) => sum + Number(t.amount || 0), 0);
             const allExpense = expenses.reduce((sum, e) => sum + Number(e.amount || 0), 0);
             const allProfit = allRevenue - allExpense;
 
-            // Dịch vụ phổ biến nhất tháng
             let topService = 'Chưa có';
             if (monthCount > 0) {
                 const counts = {};
@@ -2336,7 +2319,6 @@
                 topService = Object.entries(counts).sort((a, b) => b[1] - a[1])[0][0];
             }
 
-            // Danh mục chi lớn nhất tháng
             let topExpenseCat = 'Chưa có';
             if (monthExps.length > 0) {
                 const catSums = {};
@@ -2347,7 +2329,6 @@
                 topExpenseCat = `${topEntry[0]} (${formatVND(topEntry[1])})`;
             }
 
-            // Render Thẻ 1: Doanh thu
             document.getElementById('stat-month-cost').textContent = formatVND(monthRevenue);
             document.getElementById('stat-month-count').textContent = `${monthCount} đơn`;
             document.getElementById('stat-avg-cost').textContent = `TB: ${formatVND(avgCost)}`;
@@ -2375,7 +2356,6 @@
                 unpaidBadge.classList.add('hidden');
             }
 
-            // Render Thẻ 2: Chi phí
             document.getElementById('stat-month-expense').textContent = formatVND(monthExpenseTotal);
             document.getElementById('stat-top-expense-cat').textContent = `Chi lớn nhất: ${topExpenseCat}`;
 
@@ -2401,7 +2381,6 @@
                 expUnpaidBadge.classList.add('hidden');
             }
 
-            // Render Thẻ 3: Lợi nhuận ròng tháng
             const profitValEl = document.getElementById('stat-month-profit');
             const profitMarginEl = document.getElementById('stat-profit-margin');
             const profitStatusEl = document.getElementById('stat-profit-status');
@@ -2426,7 +2405,6 @@
                 profitIconBox.className = 'p-2.5 bg-rose-50 text-rose-600 rounded-xl';
             }
 
-            // Render Thẻ 4: Tích lũy toàn kỳ
             document.getElementById('stat-all-time-profit').textContent = formatVND(allProfit);
             document.getElementById('stat-all-time-cost').textContent = formatVND(allRevenue);
             document.getElementById('stat-all-time-count').textContent = transactions.length;
@@ -2782,9 +2760,6 @@
             }).join('');
         }
 
-        // ==========================================
-        // QUẢN LÝ ĐƠN HÀNG (TAB BẢNG KÊ)
-        // ==========================================
         function scrollToForm() {
             const formCard = document.getElementById('transaction-form-card');
             formCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -2819,7 +2794,7 @@
             if (!tx) return;
 
             if (!canEditTransaction(tx)) {
-                showToast('Nhân viên chỉ được sửa đơn ngày cũ khi đơn đang ở trạng thái Chờ thanh toán.', 'error');
+                showToast('Nhân viên chỉ được sửa đơn trong ngày.', 'error');
                 return;
             }
 
@@ -2948,23 +2923,13 @@
                 const idx = transactions.findIndex(t => t.id === editId);
                 if (idx !== -1) {
                     if (!canEditTransaction(transactions[idx])) {
-                        showToast('Nhân viên không có quyền lưu chỉnh sửa đơn ngày cũ đã thanh toán.', 'error');
+                        showToast('Nhân viên chỉ được sửa đơn trong ngày.', 'error');
                         resetForm();
                         renderTransactionsTable();
                         return;
                     }
-                    const today = getTodayYMD();
-                    const original = transactions[idx];
-                    const originalDate = normalizeDateStr(original.date || original.receivedDate, '');
-                    const originalReceivedDate = normalizeDateStr(original.receivedDate || original.date, '');
-                    const isPastPending = !isAdmin() && originalDate < today && normalizePaymentStatus(original.status) === 'Chờ thanh toán';
-                    if (!isAdmin() && isPastPending) {
-                        if (date !== originalDate || receivedDate !== originalReceivedDate) {
-                            showToast('Nhân viên được chỉnh sửa đơn Chờ TT ngày cũ nhưng không được thay đổi ngày của đơn.', 'error');
-                            return;
-                        }
-                    } else if (!isAdmin() && date !== today && receivedDate !== today) {
-                        showToast('Nhân viên không được chuyển ngày đơn hàng sang ngày khác hôm nay!', 'error');
+                    if (!isAdmin() && date !== getTodayYMD()) {
+                        showToast('Nhân viên chỉ được cập nhật đơn trong ngày.', 'error');
                         return;
                     }
                     transactions[idx] = {
@@ -3023,15 +2988,9 @@
         async function togglePaymentStatus(id) {
             const tx = transactions.find(t => t.id === id);
             if (!tx) return;
-            const txPaymentDate = normalizeDateStr(tx.date || '', '');
-            const isPastDue = !!txPaymentDate && txPaymentDate < getTodayYMD();
             const currentStatus = normalizePaymentStatus(tx.status);
-            if (!isAdmin() && isPastDue && currentStatus === 'Đã thanh toán') {
-                showToast('Đơn ngày cũ đã thanh toán không được phép chỉnh sửa.', 'error');
-                return;
-            }
-            if (!isAdmin() && !canEditTransaction(tx)) {
-                showToast('Nhân viên chỉ được thay đổi trạng thái của đơn trong ngày hoặc đơn Chờ TT ngày cũ.', 'error');
+            if (!canEditTransaction(tx)) {
+                showToast('Nhân viên chỉ được thay đổi trạng thái đơn trong ngày.', 'error');
                 return;
             }
             tx.status = currentStatus === 'Đã thanh toán' ? 'Chờ thanh toán' : 'Đã thanh toán';
@@ -3291,9 +3250,6 @@
                 </tr>`).join('');
         }
 
-        // ==========================================
-        // QUẢN LÝ CHI PHÍ (TAB CHI PHÍ)
-        // ==========================================
         function renderCostHistory() {
             const titles = new Set();
             expenses.forEach(exp => {
@@ -3630,9 +3586,6 @@
             renderIcons();
         }
 
-        // ==========================================
-        // XUẤT EXCEL / CSV & XÓA DỮ LIỆU
-        // ==========================================
         function exportToCSV() {
             if (!requireAdminPermission('Xuất file Excel / CSV')) return;
 
