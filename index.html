@@ -1992,10 +1992,10 @@
             const normalizedDate = normalizeDateStr(safeItem.date || safeItem.ngayThanhToan, today);
             const normalizedReceivedDate = normalizeDateStr(safeItem.receivedDate || safeItem.ngayNhan, normalizedDate);
 
-            const rawStatus = String(safeItem.status || safeItem.trangThai || 'Đã thanh toán').trim();
-            const statusKey = rawStatus.toLocaleLowerCase('vi').replace(/[.\s]/g, '');
-            const normalizedStatus = ['chờthanh toán','chờtt','chothanhtoan','pending','unpaid'].includes(statusKey) || /chờ\s*tt/i.test(rawStatus)
-                ? 'Chờ thanh toán' : 'Đã thanh toán';
+            // Dùng chung một hàm chuẩn hóa để tránh sai khác giữa dữ liệu
+            // tải từ Google Sheets, LocalStorage và dữ liệu nhập từ biểu mẫu.
+            const rawStatus = safeItem.status || safeItem.trangThai || safeItem.trangThaiThanhToan || 'Đã thanh toán';
+            const normalizedStatus = normalizePaymentStatus(rawStatus);
 
             return {
                 id: String(safeItem.id || `tx_remote_${Date.now()}_${index}`),
