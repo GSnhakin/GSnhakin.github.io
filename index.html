@@ -17,6 +17,7 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"
             onerror="this.onerror=null;this.src='https://unpkg.com/chart.js@4.4.7/dist/chart.umd.min.js';"></script>
     <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"
             onerror="this.onerror=null;this.src='https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js';"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -161,14 +162,23 @@
         <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-5">
             <div class="flex items-center justify-between pb-3 border-b border-slate-100">
                 <div>
-                    <h3 class="text-base font-bold text-slate-800">Xuất báo cáo Excel</h3>
-                    <p class="text-xs text-slate-500 mt-1">Chọn kiểu báo cáo cần xuất</p>
+                    <h3 class="text-base font-bold text-slate-800">Xuất báo cáo</h3>
+                    <p class="text-xs text-slate-500 mt-1">Chọn định dạng và kiểu báo cáo cần xuất</p>
                 </div>
                 <button type="button" onclick="closeReportExportModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100" aria-label="Đóng">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
-            <div class="pt-4 space-y-2.5">
+            <div class="pt-4 space-y-3">
+                <div>
+                    <label for="report-export-format" class="block text-xs font-semibold text-slate-600 mb-1.5">Định dạng xuất</label>
+                    <select id="report-export-format" class="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-300">
+                        <option value="excel">Excel (.xlsx)</option>
+                        <option value="png">Hình ảnh PNG (.png)</option>
+                        <option value="jpg">Hình ảnh JPG (.jpg)</option>
+                    </select>
+                </div>
+                <div class="text-xs font-semibold text-slate-600">Chọn loại báo cáo</div>
                 <button type="button" onclick="openReportColumnModal('customer')" class="w-full flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-brand-400 hover:bg-brand-50/50 text-left transition">
                     <span class="p-2.5 rounded-lg bg-brand-50 text-brand-700"><i data-lucide="users" class="w-5 h-5"></i></span>
                     <span><strong class="block text-sm text-slate-800">Report from tên khách hàng</strong><small class="text-xs text-slate-500">Bảng kê chi tiết theo khách hàng</small></span>
@@ -188,8 +198,8 @@
         <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full p-5 max-h-[90vh] flex flex-col">
             <div class="flex items-center justify-between pb-3 border-b border-slate-100">
                 <div>
-                    <h3 class="text-base font-bold text-slate-800">Tùy chọn cột xuất Excel</h3>
-                    <p class="text-xs text-slate-500 mt-1">Bỏ chọn các cột không muốn hiển thị trong file Excel.</p>
+                    <h3 id="report-column-modal-title" class="text-base font-bold text-slate-800">Tùy chọn cột xuất</h3>
+                    <p id="report-column-modal-desc" class="text-xs text-slate-500 mt-1">Bỏ chọn các cột không muốn hiển thị trong báo cáo.</p>
                 </div>
                 <button type="button" onclick="closeReportColumnModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100" aria-label="Đóng">
                     <i data-lucide="x" class="w-5 h-5"></i>
@@ -205,7 +215,7 @@
             <div id="report-column-options" class="grid grid-cols-1 sm:grid-cols-2 gap-2 overflow-y-auto py-1"></div>
             <div class="flex justify-end gap-2 pt-4 mt-3 border-t border-slate-100">
                 <button type="button" onclick="closeReportColumnModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Hủy</button>
-                <button type="button" onclick="confirmReportColumnExport()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-brand-600 text-white hover:bg-brand-700">Xuất Excel</button>
+                <button type="button" onclick="confirmReportColumnExport()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-brand-600 text-white hover:bg-brand-700"><span id="report-column-export-label">Xuất báo cáo</span></button>
             </div>
         </div>
     </div>
@@ -3655,10 +3665,16 @@
             { key: 'note', label: 'Ghi chú' }
         ];
         let pendingReportType = 'customer';
+        let pendingReportFormat = 'excel';
 
         function openReportColumnModal(reportType) {
             pendingReportType = reportType;
+            pendingReportFormat = document.getElementById('report-export-format')?.value || 'excel';
             closeReportExportModal();
+            const formatLabel = pendingReportFormat === 'excel' ? 'Excel' : pendingReportFormat.toUpperCase();
+            document.getElementById('report-column-modal-title').textContent = `Tùy chọn cột xuất ${formatLabel}`;
+            document.getElementById('report-column-modal-desc').textContent = `Bỏ chọn các cột không muốn hiển thị trong file ${formatLabel}.`;
+            document.getElementById('report-column-export-label').textContent = `Xuất ${formatLabel}`;
             const container = document.getElementById('report-column-options');
             container.innerHTML = REPORT_EXPORT_COLUMNS.map((column, index) => `
                 <label class="flex items-center gap-2.5 p-2.5 rounded-lg border border-slate-200 hover:bg-brand-50/50 cursor-pointer text-sm">
@@ -3689,7 +3705,8 @@
                 return;
             }
             closeReportColumnModal();
-            exportLaundryReport(pendingReportType, selected);
+            if (pendingReportFormat === 'excel') exportLaundryReport(pendingReportType, selected);
+            else exportLaundryReportImage(pendingReportType, selected, pendingReportFormat);
         }
 
         function openReportExportModal() {
@@ -3954,6 +3971,124 @@
             } catch (error) {
                 console.error('Excel export error:', error);
                 showToast('Xuất Excel thất bại: ' + (error?.message || 'Lỗi không xác định'), 'error');
+            }
+        }
+
+        async function exportLaundryReportImage(reportType, visibleColumns, imageFormat = 'png') {
+            if (!requireAdminPermission('Xuất báo cáo')) return;
+            const list = getFilteredTransactions();
+            if (!list.length) {
+                showToast('Không có dữ liệu đơn hàng để xuất file!', 'error');
+                return;
+            }
+            if (!window.html2canvas) {
+                showToast('Không tải được thư viện xuất hình ảnh. Vui lòng kiểm tra kết nối Internet.', 'error');
+                return;
+            }
+            let container;
+            try {
+                const monthLabel = reportMonthLabel(list);
+                const headers = [
+                    'STT', reportType === 'customer' ? 'Tên khách hàng' : 'Địa điểm',
+                    reportType === 'customer' ? 'Ngày thanh toán' : 'Ngày giao', 'Loại dịch vụ',
+                    'Số lượng / Khối lượng', 'Đơn vị tính', 'Đơn giá', 'Chiết khấu (%)', 'Thành Tiền', 'Ghi chú'
+                ];
+                // Giữ cột Loại dịch vụ để nhãn TỔNG CỘNG luôn xuất hiện, giống Excel.
+                const selected = [...new Set([...(visibleColumns || []), 4])]
+                    .filter(col => Number.isInteger(col) && col >= 1 && col <= headers.length)
+                    .sort((a, b) => a - b);
+                const rows = getReportRows(list, reportType);
+                const money = value => Number(value || 0).toLocaleString('vi-VN', { maximumFractionDigits: 0 }) + ' đ';
+                const qty = value => Number(value || 0).toLocaleString('vi-VN', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+                const dateText = value => {
+                    const normalized = normalizeDateStr(value, '');
+                    if (!/^\d{4}-\d{2}-\d{2}$/.test(normalized)) return value || '';
+                    const [y, m, d] = normalized.split('-'); return `${d}/${m}/${y}`;
+                };
+                const values = (item, index) => [
+                    index + 1, item.group || '', dateText(item.date), item.service || '', qty(item.quantity), item.unit || '',
+                    money(item.unitPrice), `${Number(item.discount || 0)}%`, money(item.net), item.note || ''
+                ];
+                // Độ rộng theo đúng thứ tự cột và tỷ lệ của file Excel.
+                const excelWidths = [8, 27, 16, 32, 19, 13, 18, 16, 21, 30];
+                const alignments = ['center', 'left', 'center', 'left', 'center', 'center', 'right', 'center', 'right', 'left'];
+                const selectedWidth = selected.reduce((sum, col) => sum + excelWidths[col - 1], 0);
+                const pxPerExcelUnit = 7.2;
+                const tableWidth = Math.round(selectedWidth * pxPerExcelUnit);
+                const totalAmount = rows.reduce((sum, item) => sum + Number(item.net || 0), 0);
+                const esc = value => escapeHtml(String(value ?? ''));
+
+                container = document.createElement('div');
+                container.style.cssText = `position:fixed;left:-100000px;top:0;width:${tableWidth + 80}px;box-sizing:border-box;background:#fff;padding:34px 40px;color:#111827;font-family:Arial,sans-serif;`;
+                const colgroup = selected.map(col => `<col style="width:${Math.round(excelWidths[col - 1] * pxPerExcelUnit)}px">`).join('');
+                const tableRows = rows.map((item, index) => {
+                    const cells = values(item, index);
+                    return `<tr>${selected.map(col => `<td style="text-align:${alignments[col - 1]};">${esc(cells[col - 1])}</td>`).join('')}</tr>`;
+                }).join('');
+                const totalCells = selected.map(col => {
+                    const content = col === 4 ? 'TỔNG CỘNG' : col === 9 ? money(totalAmount) : '';
+                    const align = col === 4 ? 'center' : col === 9 ? 'right' : 'center';
+                    return `<td style="font-weight:700;background:#f1f5f9;text-align:${align};">${content}</td>`;
+                }).join('');
+
+                container.innerHTML = `
+                    <div style="display:grid;grid-template-columns:35fr 67fr 98fr;align-items:center;gap:18px;border-bottom:2px solid #0f4c81;padding-bottom:18px;margin-bottom:22px;">
+                        <div style="display:flex;align-items:center;justify-content:center;min-width:0;">
+                            <img src="${KIN_REPORT_LOGO_BASE64}" style="width:100%;max-width:210px;height:105px;object-fit:contain;" />
+                        </div>
+                        <div style="text-align:center;min-width:0;">
+                            <div style="font-size:24px;font-weight:700;color:#111827;white-space:nowrap;">GIẶT SẤY NHÀ KIN</div>
+                            <div style="font-size:21px;font-weight:700;margin-top:10px;">BẢNG TỔNG HỢP THÁNG ${esc(monthLabel || '')}</div>
+                        </div>
+                        <div style="text-align:right;font-size:15px;line-height:1.8;min-width:0;">
+                            <div>Địa chỉ: K580/1b Núi Thành, Hòa Cường, Đà Nẵng</div>
+                            <div>SĐT: 0901.981.434</div>
+                        </div>
+                    </div>
+                    <table style="width:${tableWidth}px;table-layout:fixed;border-collapse:collapse;font-size:14px;">
+                        <colgroup>${colgroup}</colgroup>
+                        <thead><tr>${selected.map(col => `<th style="background:#e8f1f8;border:1px solid #111827;padding:10px 6px;font-weight:700;text-align:center;vertical-align:middle;overflow-wrap:anywhere;">${esc(headers[col - 1])}</th>`).join('')}</tr></thead>
+                        <tbody>${tableRows}<tr>${totalCells}</tr></tbody>
+                    </table>
+                    <div style="text-align:right;color:#64748b;font-size:12px;margin-top:16px;">Ngày xuất: ${new Date().toLocaleDateString('vi-VN')}</div>`;
+
+                // Đồng bộ chiều cao, viền, font và căn lề dữ liệu với bảng Excel.
+                container.querySelectorAll('th, td').forEach(cell => {
+                    cell.style.border = '1px solid #111827';
+                    cell.style.padding = '7px 6px';
+                    cell.style.verticalAlign = 'middle';
+                    cell.style.lineHeight = '1.35';
+                    cell.style.overflowWrap = 'anywhere';
+                });
+                container.querySelectorAll('tbody tr').forEach((tr, rowIndex) => {
+                    tr.style.height = rowIndex === rows.length ? '36px' : '31px';
+                    if (rowIndex < rows.length && rowIndex % 2 === 1) {
+                        tr.querySelectorAll('td').forEach(td => td.style.background = '#fafafa');
+                    }
+                });
+
+                document.body.appendChild(container);
+                // Chờ logo và font được render đầy đủ trước khi chụp.
+                const logo = container.querySelector('img');
+                if (logo && !logo.complete) await new Promise(resolve => { logo.onload = resolve; logo.onerror = resolve; });
+                const canvas = await html2canvas(container, { scale: 2, backgroundColor: '#ffffff', useCORS: true, logging: false });
+                document.body.removeChild(container);
+                container = null;
+                const isJpg = imageFormat === 'jpg';
+                const mime = isJpg ? 'image/jpeg' : 'image/png';
+                const blob = await new Promise(resolve => canvas.toBlob(resolve, mime, isJpg ? 0.95 : undefined));
+                if (!blob) throw new Error('Không thể tạo hình ảnh báo cáo.');
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = `GiatSayNhaKin_Report_${reportType === 'customer' ? 'KhachHang' : 'DiaDiem'}_${getTodayYMD()}.${isJpg ? 'jpg' : 'png'}`;
+                document.body.appendChild(link); link.click(); document.body.removeChild(link);
+                setTimeout(() => URL.revokeObjectURL(url), 1500);
+                showToast(`Đã xuất báo cáo ${rows.length} dòng ra file ${isJpg ? 'JPG' : 'PNG'}!`);
+            } catch (error) {
+                if (container?.parentNode) container.parentNode.removeChild(container);
+                console.error('Image report export error:', error);
+                showToast('Xuất hình ảnh thất bại: ' + (error?.message || 'Lỗi không xác định'), 'error');
             }
         }
 
