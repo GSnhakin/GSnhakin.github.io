@@ -1000,7 +1000,7 @@
             <div class="flex items-center justify-between gap-3 mb-4">
                 <div>
                     <h2 class="text-lg font-bold text-slate-900">Bảng giá dịch vụ — Giặt sấy Nhà Kin</h2>
-                    <p class="text-xs text-slate-500 mt-1">Dữ liệu lấy trực tiếp từ cấu hình dịch vụ & đơn giá hiện hành</p>
+                    
                 </div>
                 <button type="button" onclick="closeServicePriceListModal()" class="rounded-lg p-2 text-slate-500 hover:bg-slate-100" aria-label="Đóng"><i data-lucide="x" class="w-5 h-5"></i></button>
             </div>
@@ -1008,15 +1008,15 @@
                 <div class="text-center border-b-2 border-sky-700 pb-5 mb-5">
                     <div class="text-2xl sm:text-3xl font-extrabold tracking-wide text-sky-800">GIẶT SẤY NHÀ KIN</div>
                     <div class="text-lg sm:text-xl font-bold text-slate-900 mt-2">BẢNG GIÁ DỊCH VỤ</div>
-                    <p class="text-xs sm:text-sm text-slate-500 mt-2">Sạch thơm mỗi ngày • Chăm sóc quần áo và đồ dùng gia đình</p>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-2">Nhanh chóng - Sạch thơm - Gấp gọn</p>
                 </div>
                 <div class="text-sm font-bold text-sky-800 mb-2">BẢNG GIÁ NIÊM YẾT</div>
                 <div id="service-price-table-host"></div>
                 <div class="mt-6 rounded-lg bg-slate-50 p-4 text-xs text-slate-600 leading-6">
                     <div class="font-bold text-slate-800 mb-1">LƯU Ý</div>
-                    <div>• Đơn giá được tính theo đơn vị tương ứng.</div>
-                    <div>• Dịch vụ có đơn giá 0 đồng được hiển thị là “Liên hệ” để báo giá cụ thể.</div>
-                    <div>• Giá niêm yết được cập nhật theo cấu hình dịch vụ tại hệ thống KIN Laundry.</div>
+                    <div>• Đơn giá được niêm yết và tính theo đơn vị tương ứng.</div>
+                    <div>• Miễn phí giao nhận đối với khối lượng &gt;5kg và trong bán kính &lt;2km; phụ thu phí ship nếu khối lượng thấp hơn hoặc bán kính di chuyển lớn hơn.</div>
+                    <div>• Cam kết giặt riêng đối với từng khách hàng.</div>
                 </div>
                 <div class="text-center mt-7">
                     <div class="font-bold text-sky-800">GIẶT SẤY NHÀ KIN • KIN LAUNDRY</div>
@@ -3197,7 +3197,7 @@
             const content = document.getElementById('payment-receipt-content');
             content.innerHTML = `
                 <div id="printable-payment-receipt" class="receipt-layout grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px] gap-3 sm:gap-4 text-xs leading-5 text-slate-700">
-                    <section class="min-w-0 space-y-3">
+                    <section class="order-last min-w-0 space-y-3 lg:order-first">
                         <div class="text-center"><div class="text-base font-extrabold tracking-wide text-slate-900">GIẶT SẤY NHÀ KIN</div><div class="text-xs font-semibold text-slate-600">Biên nhận thanh toán</div></div>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-2 rounded-lg border border-slate-200 p-3">
                             <div><b>Mã biên nhận:</b> ${escapeHtml(receipt.receiptNo || '')}</div>
@@ -3210,7 +3210,7 @@
                         <div class="overflow-x-auto rounded-lg border border-slate-200"><table class="w-full min-w-[420px] text-[11px]"><thead class="bg-slate-50"><tr><th class="p-1.5 text-left">Dịch vụ</th><th class="p-1.5 text-right">SL</th><th class="p-1.5 text-right">Đơn giá</th><th class="p-1.5 text-right">Thành tiền</th></tr></thead><tbody>${lines.map(line => { const qty=Number(line.quantity || line.qty || 1); const price=Number(line.unitPrice || line.price || 0); return `<tr class="border-t border-slate-100"><td class="p-1.5">${escapeHtml(line.service || line.name || '')}</td><td class="p-1.5 text-right">${qty} ${escapeHtml(line.unit || '')}</td><td class="p-1.5 text-right">${formatVND(price)}</td><td class="p-1.5 text-right">${formatVND(qty*price)}</td></tr>`; }).join('')}</tbody></table></div>
                         <div class="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-slate-50 p-2"><div><div class="text-[10px] text-slate-500">Tổng thanh toán</div><b class="text-sm text-emerald-700">${formatVND(tx.amount)}</b></div><div><div class="text-[10px] text-slate-500">Phương thức</div><b>${escapeHtml(tx.method || 'Tiền mặt')}</b></div><div><div class="text-[10px] text-slate-500">Trạng thái</div><b class="${normalizePaymentStatus(tx.status) === 'Đã thanh toán' ? 'text-emerald-700' : 'text-amber-700'}">${escapeHtml(normalizePaymentStatus(tx.status))}</b></div></div>
                     </section>
-                    <aside class="flex min-w-0 flex-col items-center justify-center rounded-lg border border-slate-200 p-3 text-center">
+                    <aside class="order-first flex min-w-0 flex-col items-center justify-center rounded-lg border border-slate-200 p-3 text-center lg:order-last">
                         <div class="text-[10px] font-bold text-slate-800">QUÉT QR THANH TOÁN</div>
                         <div class="mt-0.5 text-[9px] text-slate-500">MB Bank • 6868580580</div>
                         <img src="${getDefaultPaymentQrUrl(tx.amount, receipt.receiptNo)}" alt="Mã QR MB chuyển khoản ${formatVND(tx.amount)}" class="my-2 aspect-square w-[min(72vw,280px)] max-w-[280px] lg:w-[320px] lg:max-w-[320px] max-h-[38vh] lg:max-h-none object-contain" loading="eager" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden')">
@@ -3235,7 +3235,7 @@
             if (!receipt) return;
             const win = window.open('', '_blank', 'width=760,height=800');
             if (!win) { showToast('Trình duyệt đang chặn cửa sổ in. Vui lòng cho phép pop-up.', 'error'); return; }
-            win.document.write(`<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>Biên nhận thanh toán</title><style>body{font-family:Arial,sans-serif;padding:12px;color:#1e293b;font-size:12px;line-height:1.45}.receipt-layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px;align-items:start}.text-center{text-align:center}.text-right{text-align:right}.font-bold,.font-extrabold,b{font-weight:bold}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #ddd;padding:6px}.rounded-lg{border:1px solid #ddd;border-radius:8px;padding:10px}.receipt-layout img{display:block;width:300px;height:300px;max-width:100%;object-fit:contain;margin:8px auto}.bg-slate-50{background:#f8fafc}img{display:block;object-fit:contain;margin:6px auto}@media(max-width:640px){body{padding:8px}.receipt-layout{grid-template-columns:1fr}.receipt-layout img{width:240px;height:240px}}.text-emerald-700{color:#047857}.text-slate-500{color:#64748b}</style></head><body>${receipt.innerHTML}</body></html>`);
+            win.document.write(`<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>Biên nhận thanh toán</title><style>body{font-family:Arial,sans-serif;padding:12px;color:#1e293b;font-size:12px;line-height:1.45}.receipt-layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px;align-items:start}.text-center{text-align:center}.text-right{text-align:right}.font-bold,.font-extrabold,b{font-weight:bold}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #ddd;padding:6px}.rounded-lg{border:1px solid #ddd;border-radius:8px;padding:10px}.receipt-layout img{display:block;width:300px;height:300px;max-width:100%;object-fit:contain;margin:8px auto}.bg-slate-50{background:#f8fafc}img{display:block;object-fit:contain;margin:6px auto}@media(max-width:640px){body{padding:8px}.receipt-layout{grid-template-columns:1fr}.receipt-layout aside{order:-1}.receipt-layout section{order:1}.receipt-layout img{width:240px;height:240px}}.text-emerald-700{color:#047857}.text-slate-500{color:#64748b}</style></head><body>${receipt.innerHTML}</body></html>`);
             win.document.close(); win.focus(); win.print();
         }
 
