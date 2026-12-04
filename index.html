@@ -372,6 +372,11 @@
                     <span id="sync-status-text" class="hidden 2xl:inline">Đồng bộ</span>
                 </button>
 
+                <button type="button" id="header-price-list-btn" onclick="openServicePriceListModal()" class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-medium text-brand-700 bg-brand-50 border border-brand-200 hover:bg-brand-100 transition shadow-sm whitespace-nowrap shrink-0" title="Xem và xuất bảng giá dịch vụ">
+                    <i data-lucide="clipboard-list" class="w-4 h-4"></i>
+                    <span class="hidden xl:inline">Bảng giá</span>
+                </button>
+
                 <button type="button" id="header-config-btn" onclick="openServiceConfigModal()" class="admin-only-control hidden inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 hover:border-slate-300 transition shadow-sm whitespace-nowrap shrink-0" title="Cấu hình loại dịch vụ & đơn giá">
                     <i data-lucide="settings" class="w-4 h-4 text-brand-600"></i>
                     <span class="hidden xl:inline">Cấu hình</span>
@@ -417,7 +422,7 @@
         <div id="view-bangke" class="space-y-6">
             <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 xl:gap-5 items-start">
 
-                <div id="transaction-form-card" class="lg:col-span-4 bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm lg:sticky lg:top-24">
+                <div id="transaction-form-card" class="lg:col-span-3 bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm lg:sticky lg:top-24">
                     <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
                         <div class="flex items-center gap-2.5">
                             <div id="form-icon-box" class="p-2 rounded-xl bg-brand-50 text-brand-600">
@@ -527,7 +532,7 @@
                     </form>
                 </div>
 
-                <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden flex flex-col">
+                <div class="lg:col-span-9 min-w-0 bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden flex flex-col">
                     <div class="p-5 sm:p-6 border-b border-slate-100 space-y-4">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                             <div>
@@ -574,17 +579,17 @@
                         </div>
                     </div>
 
-                    <div class="overflow-x-hidden">
-                        <table class="w-full table-fixed text-left border-collapse hidden md:table">
+                    <div class="w-full min-w-0 overflow-x-hidden">
+                        <table class="w-full min-w-0 table-fixed text-left border-collapse hidden md:table">
                             <thead>
                                 <tr class="bg-slate-50/80 border-b border-slate-200/80 text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                                    <th class="py-3 px-2.5 w-[17%]">Khách hàng</th>
-                                    <th class="py-3 px-2.5 w-[14%]">Ngày nhận / TT</th>
-                                    <th class="py-3 px-2.5 w-[30%]">Dịch vụ</th>
-                                    <th class="py-3 px-2.5 w-[13%]">Thanh toán</th>
-                                    <th class="py-3 px-2.5 w-[11%] text-right">Thành tiền</th>
-                                    <th class="py-3 px-2.5 w-[8%] text-center">Trạng thái</th>
-                                    <th class="py-3 px-2.5 w-[7%] text-right">Thao tác</th>
+                                    <th class="py-2 px-1.5 w-[15%]">Khách hàng</th>
+                                    <th class="py-2 px-1.5 w-[12%]">Ngày nhận / TT</th>
+                                    <th class="py-2 px-1.5 w-[30%]">Dịch vụ</th>
+                                    <th class="py-2 px-1 w-[8%]">Thanh toán</th>
+                                    <th class="py-2 px-1.5 w-[12%] text-right">Thành tiền</th>
+                                    <th class="py-2 px-1 w-[11%] text-center">Trạng thái</th>
+                                    <th class="py-2 px-1 w-[12%] text-right">Thao tác</th>
                                 </tr>
                             </thead>
                             <tbody id="tx-table-body" class="divide-y divide-slate-100 text-sm"></tbody>
@@ -748,8 +753,8 @@
                                     <th class="py-3 px-2.5 w-[24%]">Khoản chi / Ghi chú</th>
                                     <th class="py-3 px-2.5 w-[20%]">Danh mục</th>
                                     <th class="py-3 px-2.5 w-[12%]">Ngày chi</th>
-                                    <th class="py-3 px-2.5 w-[13%]">Thanh toán</th>
-                                    <th class="py-3 px-2.5 w-[13%] text-right">Số tiền</th>
+                                    <th class="py-3 px-2.5 w-[8%]">Thanh toán</th>
+                                    <th class="py-3 px-2.5 w-[18%] text-right">Số tiền</th>
                                     <th class="py-3 px-2.5 w-[8%] text-center">Trạng thái</th>
                                     <th class="py-3 px-2.5 w-[7%] text-right">Thao tác</th>
                                 </tr>
@@ -808,6 +813,10 @@
                         <span id="stat-month-count" class="font-semibold text-slate-700">0 đơn</span>
                         <span id="stat-avg-cost">TB: 0 ₫/đơn</span>
                         <span id="stat-month-weight">0.0 kg</span>
+                    </div>
+                    <div class="mt-2 grid grid-cols-2 gap-2 text-[11px]">
+                        <div class="rounded-lg bg-emerald-50 px-2.5 py-2"><div class="font-semibold text-emerald-700">Đã TT</div><div id="stat-month-paid" class="font-bold text-emerald-800">0 ₫</div></div>
+                        <div class="rounded-lg bg-amber-50 px-2.5 py-2"><div class="font-semibold text-amber-700">Chờ TT</div><div id="stat-month-pending" class="font-bold text-amber-800">0 ₫</div></div>
                     </div>
                 </div>
 
@@ -972,6 +981,57 @@
 
     </main>
 
+    <div id="payment-receipt-modal" class="fixed inset-0 z-[90] hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-2 sm:p-3">
+        <div class="w-full max-w-4xl h-[88vh] max-h-[90vh] min-h-[320px] overflow-y-auto rounded-xl bg-white p-3 sm:p-4 shadow-2xl">
+            <div class="sticky top-0 z-10 flex items-center justify-between border-b border-slate-100 bg-white pb-2">
+                <div class="flex-1 text-left"><h3 class="text-base font-bold text-slate-800">BIÊN NHẬN THANH TOÁN</h3></div>
+                <button type="button" onclick="closePaymentReceipt()" class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100" aria-label="Đóng"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </div>
+            <div id="payment-receipt-content" class="py-2"></div>
+            <div class="sticky bottom-0 flex justify-end gap-2 border-t border-slate-100 bg-white pt-2">
+                <button type="button" onclick="closePaymentReceipt()" class="rounded-lg bg-slate-100 px-3 py-1.5 text-[11px] font-semibold text-slate-700">Đóng</button>
+                <button type="button" onclick="printPaymentReceipt()" class="inline-flex items-center gap-1 rounded-lg bg-brand-600 px-3 py-1.5 text-[11px] font-semibold text-white"><i data-lucide="printer" class="w-3 h-3"></i> In biên nhận</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="service-price-list-modal" class="fixed inset-0 z-[95] hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-3 sm:p-5">
+        <div class="w-full max-w-4xl max-h-[94vh] overflow-y-auto rounded-2xl bg-white p-4 sm:p-6 shadow-2xl">
+            <div class="flex items-center justify-between gap-3 mb-4">
+                <div>
+                    <h2 class="text-lg font-bold text-slate-900">Bảng giá dịch vụ — Giặt sấy Nhà Kin</h2>
+                    <p class="text-xs text-slate-500 mt-1">Dữ liệu lấy trực tiếp từ cấu hình dịch vụ & đơn giá hiện hành</p>
+                </div>
+                <button type="button" onclick="closeServicePriceListModal()" class="rounded-lg p-2 text-slate-500 hover:bg-slate-100" aria-label="Đóng"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div id="service-price-print-area" class="mx-auto max-w-3xl border border-slate-200 rounded-xl p-5 sm:p-8 bg-white">
+                <div class="text-center border-b-2 border-sky-700 pb-5 mb-5">
+                    <div class="text-2xl sm:text-3xl font-extrabold tracking-wide text-sky-800">GIẶT SẤY NHÀ KIN</div>
+                    <div class="text-lg sm:text-xl font-bold text-slate-900 mt-2">BẢNG GIÁ DỊCH VỤ</div>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-2">Sạch thơm mỗi ngày • Chăm sóc quần áo và đồ dùng gia đình</p>
+                </div>
+                <div class="text-sm font-bold text-sky-800 mb-2">BẢNG GIÁ NIÊM YẾT</div>
+                <div id="service-price-table-host"></div>
+                <div class="mt-6 rounded-lg bg-slate-50 p-4 text-xs text-slate-600 leading-6">
+                    <div class="font-bold text-slate-800 mb-1">LƯU Ý</div>
+                    <div>• Đơn giá được tính theo đơn vị tương ứng.</div>
+                    <div>• Dịch vụ có đơn giá 0 đồng được hiển thị là “Liên hệ” để báo giá cụ thể.</div>
+                    <div>• Giá niêm yết được cập nhật theo cấu hình dịch vụ tại hệ thống KIN Laundry.</div>
+                </div>
+                <div class="text-center mt-7">
+                    <div class="font-bold text-sky-800">GIẶT SẤY NHÀ KIN • KIN LAUNDRY</div>
+                    <div class="text-xs text-slate-500 mt-1">Cảm ơn Quý khách đã tin tưởng và sử dụng dịch vụ!</div>
+                </div>
+            </div>
+            <div class="flex flex-wrap justify-end gap-2 mt-4">
+                <button type="button" onclick="exportServicePriceList('pdf')" class="rounded-xl bg-slate-800 px-4 py-2.5 text-xs font-semibold text-white hover:bg-slate-900">In / Lưu PDF</button>
+                <button type="button" onclick="exportServicePriceList('png')" class="rounded-xl bg-brand-600 px-4 py-2.5 text-xs font-semibold text-white hover:bg-brand-700">Xuất PNG</button>
+                <button type="button" onclick="exportServicePriceList('jpg')" class="rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-semibold text-white hover:bg-emerald-700">Xuất JPG</button>
+                <button type="button" onclick="closeServicePriceListModal()" class="rounded-xl bg-slate-100 px-4 py-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-200">Đóng</button>
+            </div>
+        </div>
+    </div>
+
     <footer class="bg-white border-t border-slate-200/80 py-5 mt-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
             <p>© 2026 <strong>KIN Laundry</strong> — Hệ thống quản lý tiệm <strong>Giặt sấy Nhà Kin</strong>.</p>
@@ -1044,6 +1104,13 @@
             const today = getTodayYMD();
             const txDate = normalizeDateStr(tx.date || tx.receivedDate, '');
             return txDate === today;
+        }
+
+        function canDeleteTransaction(tx) {
+            if (!tx) return false;
+            if (isAdmin()) return true;
+            const txDate = normalizeDateStr(tx.date || tx.receivedDate, '');
+            return normalizePaymentStatus(tx.status) === 'Chờ thanh toán' && txDate === getTodayYMD();
         }
 
         function canEditExpense(exp) {
@@ -2081,6 +2148,7 @@
                 discountPercent: Math.min(100, Math.max(0, Number(safeItem.discountPercent ?? safeItem.discount ?? 0) || 0)),
                 method: String(safeItem.method || safeItem.phuongThuc || 'Tiền mặt').trim(),
                 status: normalizedStatus,
+                paymentReceipt: safeItem.paymentReceipt && typeof safeItem.paymentReceipt === 'object' ? safeItem.paymentReceipt : null,
                 note: String(safeItem.note || safeItem.ghiChu || '').trim()
             };
         }
@@ -2121,6 +2189,9 @@
                         ? parsed.map((item, idx) => normalizeTransactionItem(item, idx))
                         : [];
                 }
+                let migratedReceipts = false;
+                transactions.forEach(tx => { if (!tx.paymentReceipt) { tx.paymentReceipt = createOrderReceipt(tx); migratedReceipts = true; } });
+                if (migratedReceipts) saveLocalOnly();
             } catch (e) {
                 console.error('Lỗi đọc localStorage đơn hàng:', e);
                 transactions = [];
@@ -2234,6 +2305,7 @@
                 const remoteList = extractTransactionsList(resJson);
                 if (Array.isArray(remoteList)) {
                     transactions = remoteList.map((item, idx) => normalizeTransactionItem(item, idx));
+                    transactions.forEach(tx => { if (!tx.paymentReceipt) tx.paymentReceipt = createOrderReceipt(tx); });
                     saveLocalOnly();
                 }
 
@@ -2354,6 +2426,8 @@
             const prevMonthTxs = transactions.filter(t => t.date && t.date.startsWith(prevYM));
 
             const monthRevenue = monthTxs.reduce((sum, t) => sum + Number(t.amount || 0), 0);
+            const monthPaidRevenue = monthTxs.filter(t => normalizePaymentStatus(t.status) === 'Đã thanh toán').reduce((sum, t) => sum + Number(t.amount || 0), 0);
+            const monthPendingRevenue = monthTxs.filter(t => normalizePaymentStatus(t.status) === 'Chờ thanh toán').reduce((sum, t) => sum + Number(t.amount || 0), 0);
             const prevMonthRevenue = prevMonthTxs.reduce((sum, t) => sum + Number(t.amount || 0), 0);
             const monthCount = monthTxs.length;
             const avgCost = monthCount > 0 ? monthRevenue / monthCount : 0;
@@ -2394,6 +2468,8 @@
             }
 
             document.getElementById('stat-month-cost').textContent = formatVND(monthRevenue);
+            document.getElementById('stat-month-paid').textContent = formatVND(monthPaidRevenue);
+            document.getElementById('stat-month-pending').textContent = formatVND(monthPendingRevenue);
             document.getElementById('stat-month-count').textContent = `${monthCount} đơn`;
             document.getElementById('stat-avg-cost').textContent = `TB: ${formatVND(avgCost)}`;
             document.getElementById('stat-month-weight').textContent = `${monthWeight.toFixed(1)} kg`;
@@ -2996,10 +3072,15 @@
                         showToast('Nhân viên chỉ được cập nhật đơn trong ngày.', 'error');
                         return;
                     }
+                    const previousTx = transactions[idx];
                     transactions[idx] = {
-                        ...transactions[idx],
+                        ...previousTx,
                         customerName, phone, receivedDate, date, weight, shop, service, lineItems, amount, subtotalAmount, discountPercent, method, status, note
                     };
+                    transactions[idx].paymentReceipt = createOrderReceipt(transactions[idx], previousTx.paymentReceipt);
+                    if (normalizePaymentStatus(status) === 'Đã thanh toán') {
+                        transactions[idx].paymentReceipt = createPaymentReceipt(transactions[idx], transactions[idx].paymentReceipt);
+                    }
                     targetTx = transactions[idx];
                     actionType = 'update';
                     showToast('Đã cập nhật đơn giặt sấy thành công!');
@@ -3009,6 +3090,10 @@
                     id: 'tx_' + Date.now() + '_' + Math.random().toString(36).substring(2, 6),
                     customerName, phone, receivedDate, date, weight, shop, service, lineItems, amount, subtotalAmount, discountPercent, method, status, note
                 };
+                newTx.paymentReceipt = createOrderReceipt(newTx);
+                if (normalizePaymentStatus(status) === 'Đã thanh toán') {
+                    newTx.paymentReceipt = createPaymentReceipt(newTx, newTx.paymentReceipt);
+                }
                 transactions.unshift(newTx);
                 targetTx = newTx;
                 actionType = 'create';
@@ -3018,6 +3103,7 @@
             resetForm();
             refreshAllViews();
             await pushCloudAction(actionType, { item: targetTx });
+            if (!editId && targetTx && targetTx.paymentReceipt) openPaymentReceipt(targetTx.id);
         });
 
         function getFilteredTransactions() {
@@ -3049,6 +3135,110 @@
             renderTransactionsTable();
         }
 
+        function getOverdueDays(tx) {
+            if (normalizePaymentStatus(tx.status) !== 'Chờ thanh toán') return 0;
+            const received = normalizeDateStr(tx.receivedDate || tx.date, '');
+            if (!received) return 0;
+            const start = new Date(received + 'T00:00:00');
+            const today = new Date(getTodayYMD() + 'T00:00:00');
+            const elapsedDays = Math.floor((today - start) / 86400000);
+            return Math.max(0, elapsedDays - 15);
+        }
+
+        function getPaymentActor() {
+            return isAdmin() ? 'Admin' : (activeStaffDisplayName || 'Nhân viên');
+        }
+
+        function createOrderReceipt(tx, existingReceipt = null) {
+            const now = new Date();
+            if (existingReceipt && existingReceipt.receiptNo) {
+                return { ...existingReceipt, receiptNo: String(existingReceipt.receiptNo).replace(/^KIN[-_]/, 'TT_'), amount: Number(tx.amount || 0), method: tx.method || existingReceipt.method || 'Tiền mặt' };
+            }
+            return {
+                receiptNo: 'TT_' + now.getFullYear() + String(now.getMonth()+1).padStart(2,'0') + String(now.getDate()).padStart(2,'0') + '-' + String(now.getTime()).slice(-6),
+                issuedAt: now.toISOString(),
+                issuedAtDisplay: now.toLocaleString('vi-VN', { dateStyle: 'short', timeStyle: 'short' }),
+                amount: Number(tx.amount || 0),
+                method: tx.method || 'Tiền mặt',
+                status: 'Chờ thanh toán'
+            };
+        }
+
+        function createPaymentReceipt(tx, existingReceipt = null) {
+            const now = new Date();
+            const receipt = createOrderReceipt(tx, existingReceipt);
+            if (!receipt.paidAt) {
+                receipt.paidAt = now.toISOString();
+                receipt.paidAtDisplay = now.toLocaleString('vi-VN', { dateStyle: 'short', timeStyle: 'short' });
+                receipt.paidBy = getPaymentActor();
+            }
+            receipt.status = 'Đã thanh toán';
+            receipt.amount = Number(tx.amount || 0);
+            receipt.method = tx.method || receipt.method || 'Tiền mặt';
+            return receipt;
+        }
+
+        // VietQR động: giữ nguyên tài khoản MB mặc định, thay đổi số tiền theo đơn.
+        function getDefaultPaymentQrUrl(amount, receiptNo = '') {
+            const value = Math.max(0, Math.round(Number(amount) || 0));
+            const addInfo = receiptNo ? String(receiptNo).trim() : 'Thanh toan don giat say';
+            return `https://img.vietqr.io/image/MB-6868580580-compact2.png?amount=${value}&addInfo=${encodeURIComponent(addInfo)}&accountName=${encodeURIComponent('HO KINH DOANH GIAT SAY NHA KIN')}`;
+        }
+
+        function openPaymentReceipt(id) {
+            const tx = transactions.find(item => String(item.id) === String(id));
+            if (!tx || !tx.paymentReceipt) {
+                showToast('Đơn này chưa có biên nhận thanh toán.', 'info');
+                return;
+            }
+            const receipt = tx.paymentReceipt;
+            if (receipt && receipt.receiptNo) receipt.receiptNo = String(receipt.receiptNo).replace(/^KIN[-_]/, 'TT_');
+            const lines = Array.isArray(tx.lineItems) && tx.lineItems.length ? tx.lineItems : [{service: tx.service || 'Dịch vụ', quantity: tx.weight || 1, unit: ''}];
+            const content = document.getElementById('payment-receipt-content');
+            content.innerHTML = `
+                <div id="printable-payment-receipt" class="receipt-layout grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px] gap-3 sm:gap-4 text-xs leading-5 text-slate-700">
+                    <section class="min-w-0 space-y-3">
+                        <div class="text-center"><div class="text-base font-extrabold tracking-wide text-slate-900">GIẶT SẤY NHÀ KIN</div><div class="text-xs font-semibold text-slate-600">Biên nhận thanh toán</div></div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-2 rounded-lg border border-slate-200 p-3">
+                            <div><b>Mã biên nhận:</b> ${escapeHtml(receipt.receiptNo || '')}</div>
+                            <div><b>Ngày nhận:</b> ${formatDateVN(tx.receivedDate || tx.date)}</div>
+                            <div><b>Tạo đơn:</b> ${escapeHtml(receipt.issuedAtDisplay || receipt.issuedAt || '—')}</div>
+                            <div><b>Thanh toán:</b> ${escapeHtml(receipt.paidAtDisplay || receipt.paidAt || 'Chưa thanh toán')}</div>
+                            <div><b>Khách hàng:</b> ${escapeHtml(tx.customerName || 'Khách lẻ')}</div>
+                            <div><b>SĐT:</b> ${escapeHtml(tx.phone || '—')}</div>
+                        </div>
+                        <div class="overflow-x-auto rounded-lg border border-slate-200"><table class="w-full min-w-[420px] text-[11px]"><thead class="bg-slate-50"><tr><th class="p-1.5 text-left">Dịch vụ</th><th class="p-1.5 text-right">SL</th><th class="p-1.5 text-right">Đơn giá</th><th class="p-1.5 text-right">Thành tiền</th></tr></thead><tbody>${lines.map(line => { const qty=Number(line.quantity || line.qty || 1); const price=Number(line.unitPrice || line.price || 0); return `<tr class="border-t border-slate-100"><td class="p-1.5">${escapeHtml(line.service || line.name || '')}</td><td class="p-1.5 text-right">${qty} ${escapeHtml(line.unit || '')}</td><td class="p-1.5 text-right">${formatVND(price)}</td><td class="p-1.5 text-right">${formatVND(qty*price)}</td></tr>`; }).join('')}</tbody></table></div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-slate-50 p-2"><div><div class="text-[10px] text-slate-500">Tổng thanh toán</div><b class="text-sm text-emerald-700">${formatVND(tx.amount)}</b></div><div><div class="text-[10px] text-slate-500">Phương thức</div><b>${escapeHtml(tx.method || 'Tiền mặt')}</b></div><div><div class="text-[10px] text-slate-500">Trạng thái</div><b class="${normalizePaymentStatus(tx.status) === 'Đã thanh toán' ? 'text-emerald-700' : 'text-amber-700'}">${escapeHtml(normalizePaymentStatus(tx.status))}</b></div></div>
+                    </section>
+                    <aside class="flex min-w-0 flex-col items-center justify-center rounded-lg border border-slate-200 p-3 text-center">
+                        <div class="text-[10px] font-bold text-slate-800">QUÉT QR THANH TOÁN</div>
+                        <div class="mt-0.5 text-[9px] text-slate-500">MB Bank • 6868580580</div>
+                        <img src="${getDefaultPaymentQrUrl(tx.amount, receipt.receiptNo)}" alt="Mã QR MB chuyển khoản ${formatVND(tx.amount)}" class="my-2 aspect-square w-[min(72vw,280px)] max-w-[280px] lg:w-[320px] lg:max-w-[320px] max-h-[38vh] lg:max-h-none object-contain" loading="eager" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden')">
+                        <div class="hidden text-[10px] text-rose-600">Không tải được mã QR. Kiểm tra kết nối Internet.</div>
+                        <div class="text-xs font-extrabold text-emerald-700">${formatVND(tx.amount)}</div>
+                        <div class="mt-2 w-full break-all text-[11px] text-slate-600"><b>Nội dung chuyển khoản:</b> ${escapeHtml(receipt.receiptNo || '')}</div>
+                    </aside>
+                </div>
+                <p class="pt-1 text-center text-[9px] text-slate-500">Cảm ơn Quý khách đã sử dụng dịch vụ!</p>`;
+            document.getElementById('payment-receipt-modal').classList.remove('hidden');
+            document.getElementById('payment-receipt-modal').classList.add('flex');
+            renderIcons();
+        }
+
+        function closePaymentReceipt() {
+            const modal = document.getElementById('payment-receipt-modal');
+            modal.classList.add('hidden'); modal.classList.remove('flex');
+        }
+
+        function printPaymentReceipt() {
+            const receipt = document.getElementById('printable-payment-receipt');
+            if (!receipt) return;
+            const win = window.open('', '_blank', 'width=760,height=800');
+            if (!win) { showToast('Trình duyệt đang chặn cửa sổ in. Vui lòng cho phép pop-up.', 'error'); return; }
+            win.document.write(`<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>Biên nhận thanh toán</title><style>body{font-family:Arial,sans-serif;padding:12px;color:#1e293b;font-size:12px;line-height:1.45}.receipt-layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px;align-items:start}.text-center{text-align:center}.text-right{text-align:right}.font-bold,.font-extrabold,b{font-weight:bold}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #ddd;padding:6px}.rounded-lg{border:1px solid #ddd;border-radius:8px;padding:10px}.receipt-layout img{display:block;width:300px;height:300px;max-width:100%;object-fit:contain;margin:8px auto}.bg-slate-50{background:#f8fafc}img{display:block;object-fit:contain;margin:6px auto}@media(max-width:640px){body{padding:8px}.receipt-layout{grid-template-columns:1fr}.receipt-layout img{width:240px;height:240px}}.text-emerald-700{color:#047857}.text-slate-500{color:#64748b}</style></head><body>${receipt.innerHTML}</body></html>`);
+            win.document.close(); win.focus(); win.print();
+        }
+
         async function togglePaymentStatus(id) {
             const tx = transactions.find(t => t.id === id);
             if (!tx) return;
@@ -3057,17 +3247,30 @@
                 showToast('Nhân viên chỉ được thay đổi trạng thái đơn trong ngày.', 'error');
                 return;
             }
-            tx.status = currentStatus === 'Đã thanh toán' ? 'Chờ thanh toán' : 'Đã thanh toán';
-            refreshAllViews();
-            showToast(`Đã chuyển sang trạng thái: ${tx.status}`);
-            await pushCloudAction('update', { item: tx });
+            if (currentStatus === 'Chờ thanh toán') {
+                tx.status = 'Đã thanh toán';
+                tx.paymentReceipt = createPaymentReceipt(tx, tx.paymentReceipt);
+                refreshAllViews();
+                await pushCloudAction('update', { item: tx });
+                showToast('Đã xác nhận thanh toán và lưu biên nhận vào bảng kê.');
+                openPaymentReceipt(id);
+            } else {
+                tx.status = 'Chờ thanh toán';
+                // Giữ lại biên nhận cũ để tra cứu lịch sử xác nhận; trạng thái hiện tại vẫn là chưa thanh toán.
+                refreshAllViews();
+                showToast('Đã chuyển đơn về trạng thái chờ thanh toán.');
+                await pushCloudAction('update', { item: tx });
+            }
         }
 
         function deleteTransaction(id) {
-            if (!requireAdminPermission('Xóa đơn hàng')) return;
             const tx = transactions.find(t => t.id === id);
+            if (!tx || !isAdmin()) {
+                showToast('Chỉ Admin được xóa đơn hàng.', 'error');
+                return;
+            }
+            if (!requireAdminPermission('Xóa đơn hàng')) return;
             const ym = tx && tx.date ? tx.date.slice(0, 7) : '';
-
             openConfirmModal(
                 'Xóa đơn giặt sấy',
                 'Bạn có chắc muốn xóa đơn hàng này khỏi bảng kê? Thao tác này không thể hoàn tác.',
@@ -3076,6 +3279,39 @@
                     refreshAllViews();
                     showToast('Đã xóa đơn hàng khỏi bảng kê');
                     await pushCloudAction('delete', { id, ym });
+                }
+            );
+        }
+
+        function removeOrderLine(id, lineIndex) {
+            const tx = transactions.find(item => String(item.id) === String(id));
+            if (!tx || !isAdmin()) return;
+            if (!requireAdminPermission('Xóa dòng chi tiết đơn hàng')) return;
+            const lines = Array.isArray(tx.lineItems) ? tx.lineItems : [];
+            if (lines.length <= 1) {
+                showToast('Đơn hàng phải có ít nhất một dòng dịch vụ.', 'error');
+                return;
+            }
+            if (!Number.isInteger(lineIndex) || lineIndex < 0 || lineIndex >= lines.length) return;
+            const removedLine = lines[lineIndex];
+            openConfirmModal(
+                'Xóa dòng chi tiết đơn hàng',
+                `Bạn có chắc muốn xóa dịch vụ "${removedLine.service || 'Dịch vụ'}" khỏi đơn của ${tx.customerName || 'khách hàng'}?`,
+                async () => {
+                    const remaining = lines.filter((_, index) => index !== lineIndex);
+                    const subtotalAmount = remaining.reduce((sum, line) => sum + Math.round(Number(line.quantity || 0) * Number(line.unitPrice || 0)), 0);
+                    const discountPercent = Math.min(100, Math.max(0, Number(tx.discountPercent || 0)));
+                    const amount = Math.round((subtotalAmount * (1 - discountPercent / 100)) / 1000) * 1000;
+                    const serviceNames = [...new Set(remaining.map(line => String(line.service || '').trim()).filter(Boolean))];
+                    tx.lineItems = remaining;
+                    tx.service = serviceNames.join(' + ');
+                    tx.weight = remaining.length === 1 ? Number(remaining[0].quantity || 0) : remaining.reduce((sum, line) => sum + Number(line.quantity || 0), 0);
+                    tx.subtotalAmount = subtotalAmount;
+                    tx.amount = amount;
+                    if (tx.paymentReceipt) tx.paymentReceipt = { ...tx.paymentReceipt, amount };
+                    refreshAllViews();
+                    await pushCloudAction('update', { item: tx });
+                    showToast('Đã xóa dòng chi tiết và cập nhật tổng tiền đơn hàng.');
                 }
             );
         }
@@ -3152,7 +3388,7 @@
                        </span>`;
 
                 const deleteBtnDesktop = adminMode
-                    ? `<button onclick="deleteTransaction('${tx.id}')" title="Xóa đơn hàng (Admin)" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition">
+                    ? `<button onclick="deleteTransaction('${tx.id}')" title="Xóa đơn hàng" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition">
                         <i data-lucide="trash-2" class="w-4 h-4"></i>
                        </button>`
                     : '';
@@ -3160,7 +3396,7 @@
                 return `
                     <tr class="hover:bg-slate-50/90 transition group">
                         <td class="py-3 px-2.5 max-w-[210px]">
-                            <div class="font-semibold text-slate-800 truncate" title="${customerName}">${customerName}</div>
+                            <div class="font-semibold text-slate-800 truncate flex items-center gap-1.5" title="${customerName}">${customerName}${getOverdueDays(tx) > 0 ? `<span class="inline-flex items-center gap-1 rounded-full bg-rose-50 px-1.5 py-0.5 text-[10px] font-bold text-rose-600" title="Đơn quá hạn thanh toán hơn 15 ngày"><i data-lucide="alert-circle" class="h-3 w-3"></i>Quá hạn ${getOverdueDays(tx)} ngày</span>` : ''}</div>
                             <div class="flex flex-col gap-0.5 mt-0.5">
                                 ${phoneDisplay}
                                 ${tx.note ? `<span class="text-[11px] text-slate-500 truncate" title="${tx.note}">Ghi chú: ${tx.note}</span>` : ''}
@@ -3172,12 +3408,13 @@
                         </td>
                         <td class="py-2 px-2.5 align-top">
                             <div class="space-y-1 text-[11px] leading-snug">
-                                ${(Array.isArray(tx.lineItems) && tx.lineItems.length ? tx.lineItems : [{service: tx.service || ''}]).map(line => {
+                                ${(Array.isArray(tx.lineItems) && tx.lineItems.length ? tx.lineItems : [{service: tx.service || ''}]).map((line, lineIndex) => {
                                     const lineName = line.service || '';
                                     return `<div class="flex items-center gap-1.5 min-w-0">
                                         <span class="w-1.5 h-1.5 rounded-full shrink-0" style="background-color: ${getServiceColor(lineName)}"></span>
                                         <span class="font-semibold text-slate-700 break-words min-w-0">${escapeHtml(lineName)}</span>
                                         ${serviceInfoButton(lineName)}
+                                        
                                     </div>`;
                                 }).join('')}
                             </div>
@@ -3191,9 +3428,11 @@
                         </td>
                         <td class="py-3 px-2.5 whitespace-nowrap text-center">
                             ${statusBtn}
+                            ${tx.paymentReceipt ? `<div class="mt-1 text-[10px] leading-tight text-slate-400" title="${escapeHtml(tx.paymentReceipt.paidBy || '')}">${escapeHtml(tx.paymentReceipt.paidAtDisplay || '')}</div>` : ''}
                         </td>
                         <td class="py-3 px-2.5 whitespace-nowrap text-right">
                             <div class="inline-flex items-center justify-end gap-1">
+                                ${tx.paymentReceipt ? `<button onclick="openPaymentReceipt('${tx.id}')" title="Xem biên nhận thanh toán" class="p-1.5 rounded-lg text-emerald-600 hover:bg-emerald-50"><i data-lucide="file-check" class="w-4 h-4"></i></button>` : ''}
                                 ${editBtnDesktop}
                                 ${deleteBtnDesktop}
                             </div>
@@ -3240,13 +3479,14 @@
                             <div>
                                 <div class="font-bold text-slate-800 text-sm flex items-center gap-1.5">
                                     <span>${customerName}</span>
+                                    ${getOverdueDays(tx) > 0 ? `<span class="inline-flex items-center gap-1 rounded-full bg-rose-50 px-1.5 py-0.5 text-[10px] font-bold text-rose-600"><i data-lucide="alert-circle" class="h-3 w-3"></i>Quá hạn ${getOverdueDays(tx)} ngày</span>` : ''}
                                     ${tx.phone ? `<span class="text-xs font-normal text-slate-500">(${tx.phone})</span>` : ''}
                                 </div>
                                 <div class="text-xs text-slate-500 mt-0.5">
                                     Nhận: ${formatDateVN(tx.receivedDate || tx.date)} • TT: ${formatDateVN(tx.date)}
                                 </div>
                                 <div class="text-xs font-medium text-slate-700 mt-0.5">
-                                    <div class="flex flex-wrap items-center gap-2">${(Array.isArray(tx.lineItems) && tx.lineItems.length ? tx.lineItems : [{service: tx.service || ''}]).map(line => `<span class="inline-flex items-center gap-1">${escapeHtml(line.service || '')}${serviceInfoButton(line.service || '')}</span>`).join('')}</div>
+                                    <div class="flex flex-wrap items-center gap-2">${(Array.isArray(tx.lineItems) && tx.lineItems.length ? tx.lineItems : [{service: tx.service || ''}]).map((line, lineIndex) => `<span class="inline-flex items-center gap-1">${escapeHtml(line.service || '')}${serviceInfoButton(line.service || '')}</span>`).join('')}</div>
                                     ${tx.note ? `<div class="text-[11px] text-slate-500 mt-0.5">Ghi chú: ${tx.note}</div>` : ''}
                                 </div>
                             </div>
@@ -3254,11 +3494,13 @@
                                 <div class="font-bold text-brand-700 text-sm">${formatVND(tx.amount)}</div>
                                 ${tx.discountPercent ? `<div class="text-[10px] font-medium text-emerald-600">CK ${tx.discountPercent}%</div>` : ''}
                                 <div class="mt-1">${statusBadge}</div>
+                                ${tx.paymentReceipt ? `<div class="mt-1 text-[10px] text-slate-400">${escapeHtml(tx.paymentReceipt.paidAtDisplay || '')}</div>` : ''}
                             </div>
                         </div>
                         <div class="flex items-center justify-between pt-1">
                             <div>${getMethodBadge(tx.method)}</div>
                             <div class="flex items-center gap-2">
+                                ${tx.paymentReceipt ? `<button onclick="openPaymentReceipt('${tx.id}')" class="inline-flex items-center gap-1 rounded-lg bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-700"><i data-lucide="file-check" class="h-3.5 w-3.5"></i>Biên nhận</button>` : ''}
                                 ${editBtnMobile}
                                 ${deleteBtnMobile}
                             </div>
@@ -4289,6 +4531,94 @@
 
             await syncFromCloud(false);
         });
-    </script>
+    
+        function renderServicePriceList() {
+            const host = document.getElementById('service-price-table-host');
+            if (!host) return;
+            const rows = (Array.isArray(servicesList) ? servicesList : []).filter(s => s && String(s.name || '').trim());
+            if (!rows.length) {
+                host.innerHTML = '<p class="text-sm text-slate-500 py-6 text-center">Chưa có dịch vụ được cấu hình.</p>';
+                return;
+            }
+            host.innerHTML = `
+                <table class="w-full border-collapse text-sm">
+                    <thead><tr class="bg-sky-100 text-sky-900">
+                        <th class="border border-slate-300 px-2 py-3 text-center w-12">STT</th>
+                        <th class="border border-slate-300 px-3 py-3 text-left">Tên dịch vụ</th>
+                        <th class="border border-slate-300 px-3 py-3 text-right whitespace-nowrap">Đơn giá</th>
+                        <th class="border border-slate-300 px-3 py-3 text-center whitespace-nowrap">Đơn vị</th>
+                    </tr></thead>
+                    <tbody>${rows.map((s, i) => `<tr class="${i % 2 ? 'bg-slate-50' : 'bg-white'}">
+                        <td class="border border-slate-300 px-2 py-3 text-center">${i + 1}</td>
+                        <td class="border border-slate-300 px-3 py-3">${escapeHtml(s.name)}</td>
+                        <td class="border border-slate-300 px-3 py-3 text-right font-bold text-sky-800">${Number(s.price) > 0 ? formatVND(s.price) : 'Liên hệ'}</td>
+                        <td class="border border-slate-300 px-3 py-3 text-center">/ ${escapeHtml(s.unit || 'đơn')}</td>
+                    </tr>`).join('')}</tbody>
+                </table>`;
+        }
+
+        function openServicePriceListModal() {
+            renderServicePriceList();
+            const modal = document.getElementById('service-price-list-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            renderIcons(modal);
+        }
+
+        function closeServicePriceListModal() {
+            const modal = document.getElementById('service-price-list-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        async function exportServicePriceList(format) {
+            const target = document.getElementById('service-price-print-area');
+            if (!target) return;
+            renderServicePriceList();
+            if (format === 'pdf') {
+                const printWindow = window.open('', '_blank');
+                if (!printWindow) {
+                    showToast('Trình duyệt đang chặn cửa sổ in. Vui lòng cho phép pop-up và thử lại.', 'error');
+                    return;
+                }
+                const css = `
+                    @page { size: A4; margin: 16mm; }
+                    * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+                    body { margin: 0; font-family: Arial, sans-serif; color: #1e293b; }
+                    #service-price-print-area { width: 100%; max-width: 100%; border: 0; padding: 0; }
+                    table { width: 100%; border-collapse: collapse; font-size: 12pt; }
+                    th, td { border: 1px solid #cbd5e1; padding: 11px 10px; }
+                    th { background: #e0f2fe !important; color: #075985; }
+                    tr:nth-child(even) { background: #f8fafc !important; }
+                `;
+                printWindow.document.write(`<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>Bảng giá dịch vụ - Giặt sấy Nhà Kin</title><style>${css}</style></head><body>${target.outerHTML}<script>window.onload=()=>{window.focus();window.print();};<\/script></body></html>`);
+                printWindow.document.close();
+                return;
+            }
+            if (!window.html2canvas) {
+                showToast('Không tải được thư viện xuất ảnh. Vui lòng kiểm tra kết nối Internet.', 'error');
+                return;
+            }
+            try {
+                const canvas = await html2canvas(target, { scale: 3, backgroundColor: '#ffffff', useCORS: true, logging: false });
+                const isJpg = format === 'jpg';
+                const blob = await new Promise(resolve => canvas.toBlob(resolve, isJpg ? 'image/jpeg' : 'image/png', isJpg ? 0.95 : undefined));
+                if (!blob) throw new Error('Không thể tạo ảnh bảng giá.');
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = `Bang_gia_dich_vu_Nha_Kin_${getTodayYMD()}.${isJpg ? 'jpg' : 'png'}`;
+                document.body.appendChild(link);
+                link.click();
+                link.remove();
+                setTimeout(() => URL.revokeObjectURL(url), 1500);
+                showToast(`Đã xuất bảng giá ${isJpg ? 'JPG' : 'PNG'} thành công!`);
+            } catch (error) {
+                console.error('Lỗi xuất bảng giá:', error);
+                showToast('Xuất bảng giá thất bại: ' + (error?.message || 'Lỗi không xác định'), 'error');
+            }
+        }
+
+</script>
 </body>
 </html>
